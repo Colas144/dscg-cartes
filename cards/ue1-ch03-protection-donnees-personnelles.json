@@ -49,80 +49,150 @@
   {
    "id": "ue1-ch03-001",
    "theme": "champ",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce qu'une donnée à caractère personnel ?",
+   "choix": [
+    "Toute information confidentielle détenue par une entreprise",
+    "Toute information se rapportant à une personne physique identifiée ou identifiable, directement ou indirectement",
+    "Les seules informations sensibles : santé, religion, opinions",
+    "Toute information sur une personne physique ou morale"
+   ],
+   "bonne": 1,
    "reponse": "Toute information se rapportant à une **personne physique identifiée ou identifiable**, directement ou indirectement : nom, numéro client, identifiant en ligne, localisation, photo.",
    "source": "RGPD, art. 4, 1)"
   },
   {
    "id": "ue1-ch03-002",
    "theme": "champ",
-   "type": "regle",
+   "type": "qcm",
    "question": "La raison sociale et le numéro SIREN d'une société sont-ils des données personnelles ? Et l'e-mail prenom.nom@societe.fr ?",
+   "choix": [
+    "Les deux sont des données personnelles",
+    "Aucun des deux n'est une donnée personnelle",
+    "Raison sociale et SIREN : non (personne morale) ; e-mail prenom.nom@societe.fr : oui",
+    "Raison sociale et SIREN : oui ; e-mail professionnel : non"
+   ],
+   "bonne": 2,
    "reponse": "Les données d'une **personne morale** ne sont pas protégées par le RGPD.\nL'e-mail nominatif d'un salarié l'est : il identifie une personne physique.",
    "source": "RGPD, art. 4, 1) ; consid. 14"
   },
   {
    "id": "ue1-ch03-003",
    "theme": "champ",
-   "type": "regle",
+   "type": "qcm",
    "question": "Une donnée pseudonymisée reste-t-elle soumise au RGPD ? Et une donnée anonymisée ?",
+   "choix": [
+    "Pseudonymisée : non ; anonymisée : oui",
+    "Les deux restent soumises au RGPD",
+    "Aucune des deux n'est soumise au RGPD",
+    "Pseudonymisée : oui, la personne reste identifiable ; anonymisée : non"
+   ],
+   "bonne": 3,
    "reponse": "Pseudonymisée (nom remplacé par un code, correspondance conservée) : **oui**, la personne reste identifiable.\nAnonymisée (ré-identification impossible) : **non**.",
    "source": "RGPD, art. 4, 5) ; consid. 26"
   },
   {
    "id": "ue1-ch03-004",
    "theme": "champ",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce qu'un traitement de données personnelles ?",
+   "choix": [
+    "Toute opération, automatisée ou non (collecte, conservation, consultation…) ; le simple stockage suffit",
+    "Seulement une opération informatique automatisée",
+    "Seulement une utilisation commerciale des données",
+    "Seulement la transmission des données à un tiers"
+   ],
+   "bonne": 0,
    "reponse": "**Toute opération**, automatisée ou non : collecte, enregistrement, conservation, consultation, transmission, effacement.\nLe simple stockage suffit, sans usage commercial.",
    "source": "RGPD, art. 4, 2)"
   },
   {
    "id": "ue1-ch03-005",
    "theme": "champ",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quel traitement de données personnelles échappe au RGPD par nature ?",
+   "choix": [
+    "Celui fait par une PME de moins de 10 salariés",
+    "Celui fait par une personne physique pour une activité strictement personnelle ou domestique",
+    "Celui fait sur papier, sans ordinateur",
+    "Celui portant sur moins de 100 personnes"
+   ],
+   "bonne": 1,
    "reponse": "Celui fait par une personne physique pour une activité **strictement personnelle ou domestique** : le carnet d'adresses familial, les photos de vacances.",
    "source": "RGPD, art. 2, 2, c)"
   },
   {
    "id": "ue1-ch03-006",
    "theme": "champ",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qui est le responsable du traitement ?",
+   "choix": [
+    "Celui qui traite les données pour le compte d'un autre",
+    "Le salarié qui saisit les données",
+    "Celui qui détermine les finalités et les moyens du traitement",
+    "Le délégué à la protection des données (DPO)"
+   ],
+   "bonne": 2,
    "reponse": "Celui qui détermine les **finalités** (le pourquoi) et les **moyens** (le comment) du traitement. C'est lui qui répond de la conformité.",
    "source": "RGPD, art. 4, 7) et 24"
   },
   {
    "id": "ue1-ch03-007",
    "theme": "champ",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce qu'un sous-traitant au sens du RGPD ?",
+   "choix": [
+    "Celui qui détermine les finalités et les moyens du traitement",
+    "Toute entreprise qui reçoit des données d'un partenaire",
+    "Un salarié de l'entreprise chargé du fichier clients",
+    "Celui qui traite les données pour le compte du responsable, sur ses instructions, avec un contrat écrit obligatoire"
+   ],
+   "bonne": 3,
    "reponse": "Celui qui traite les données **pour le compte** du responsable, sur ses instructions. Un **contrat écrit** est obligatoire.\nEx. : l'hébergeur du logiciel de paie.",
    "source": "RGPD, art. 4, 8) et 28"
   },
   {
    "id": "ue1-ch03-008",
    "theme": "champ",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que retient l'arrêt Wirtschaftsakademie (CJUE, 5 juin 2018) ?",
+   "choix": [
+    "L'administrateur d'une page sur un réseau social est responsable conjoint avec le réseau des données de ses visiteurs",
+    "Seul le réseau social est responsable des données des visiteurs d'une page",
+    "L'administrateur d'une page est simple sous-traitant du réseau social",
+    "Les réseaux sociaux échappent au RGPD"
+   ],
+   "bonne": 0,
    "reponse": "La notion de responsable est **large** : l'administrateur d'une page sur un réseau social est **responsable conjoint** avec le réseau des données de ses visiteurs.",
    "source": "CJUE, 5 juin 2018, C-210/16 ; RGPD, art. 26"
   },
   {
    "id": "ue1-ch03-009",
    "theme": "champ",
-   "type": "regle",
+   "type": "qcm",
    "question": "Une entreprise établie en France fait traiter ses fichiers sur des serveurs aux États-Unis. Le RGPD s'applique-t-il ?",
+   "choix": [
+    "Non : le traitement a lieu hors de l'Union",
+    "Oui : le critère est l'établissement du responsable ou du sous-traitant dans l'Union",
+    "Seulement si les serveurs sont dans l'Union",
+    "Seulement si la CNIL a donné son accord au transfert"
+   ],
+   "bonne": 1,
    "reponse": "Oui. Le critère est l'**établissement** du responsable ou du sous-traitant dans l'Union, peu importe où le traitement a lieu.",
    "source": "RGPD, art. 3, 1"
   },
   {
    "id": "ue1-ch03-010",
    "theme": "champ",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quand le RGPD s'applique-t-il à une entreprise établie hors de l'Union ?",
+   "choix": [
+    "Jamais : le RGPD ne vise que les entreprises établies dans l'Union",
+    "Seulement si elle a une filiale dans l'Union",
+    "Quand elle offre des biens ou services à des personnes dans l'Union, ou suit leur comportement dans l'Union",
+    "Seulement si ses services sont payants"
+   ],
+   "bonne": 2,
    "reponse": "Quand elle **offre des biens ou services**, même gratuits, à des personnes dans l'Union, ou **suit leur comportement** dans l'Union (critère du ciblage).",
    "source": "RGPD, art. 3, 2"
   },
@@ -137,96 +207,180 @@
   {
    "id": "ue1-ch03-012",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que faut-il pour qu'un traitement de données soit licite ?",
+   "choix": [
+    "Une finalité déterminée, explicite et légitime, et l'une des six bases légales, choisie avant le traitement",
+    "Le consentement de la personne, dans tous les cas",
+    "Une déclaration préalable à la CNIL",
+    "Une autorisation du DPO"
+   ],
+   "bonne": 0,
    "reponse": "Une **finalité** déterminée, explicite et légitime, et l'une des **six bases légales** du RGPD, choisie avant le traitement.",
    "source": "RGPD, art. 5, 1, b) et 6"
   },
   {
    "id": "ue1-ch03-013",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelles sont les trois bases légales tirées de la volonté de la personne ou de la loi ?",
+   "choix": [
+    "Le consentement, l'intérêt légitime, l'intérêt public",
+    "Le consentement, l'exécution d'un contrat, une obligation légale",
+    "Le contrat, les intérêts vitaux, la mission d'intérêt public",
+    "L'obligation légale, l'autorisation CNIL, l'intérêt commercial"
+   ],
+   "bonne": 1,
    "reponse": "Le **consentement** de la personne.\nL'exécution d'un **contrat** (ou de mesures précontractuelles) auquel elle est partie.\nUne **obligation légale** du responsable.",
    "source": "RGPD, art. 6, 1, a) à c)"
   },
   {
    "id": "ue1-ch03-014",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelles sont les trois autres bases légales d'un traitement ?",
+   "choix": [
+    "Le consentement, le contrat, l'obligation légale",
+    "L'intérêt commercial, la recherche, la statistique",
+    "Les intérêts vitaux d'une personne, une mission d'intérêt public, les intérêts légitimes du responsable",
+    "L'autorisation CNIL, l'accord du DPO, la décision du dirigeant"
+   ],
+   "bonne": 2,
    "reponse": "La sauvegarde des **intérêts vitaux** d'une personne.\nUne **mission d'intérêt public**.\nLes **intérêts légitimes** du responsable, sauf si les droits de la personne prévalent.",
    "source": "RGPD, art. 6, 1, d) à f)"
   },
   {
    "id": "ue1-ch03-015",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "À quelle condition un responsable peut-il invoquer son intérêt légitime ?",
+   "choix": [
+    "Il suffit que l'intérêt soit commercial",
+    "Il faut aussi le consentement de la personne",
+    "Il faut une autorisation préalable de la CNIL",
+    "Un intérêt réel, mis en balance avec les droits et attentes raisonnables de la personne"
+   ],
+   "bonne": 3,
    "reponse": "Un intérêt réel (sécurité, prévention de la fraude…), mis en **balance** avec les droits de la personne et ses attentes raisonnables. Il est écarté si ces droits prévalent.",
    "source": "RGPD, art. 6, 1, f)"
   },
   {
    "id": "ue1-ch03-016",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Un employeur doit-il obtenir le consentement de ses salariés pour gérer leur paie ?",
+   "choix": [
+    "Non : la paie repose sur le contrat de travail et sur des obligations légales",
+    "Oui : le consentement est toujours exigé",
+    "Oui, mais un consentement oral suffit",
+    "Non, mais il doit obtenir une autorisation de la CNIL"
+   ],
+   "bonne": 0,
    "reponse": "Non. Le traitement repose sur le **contrat** de travail et sur des **obligations légales** (déclarations sociales). Le consentement n'est qu'une base parmi six.",
    "source": "RGPD, art. 6, 1, b) et c)"
   },
   {
    "id": "ue1-ch03-017",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que signifie le principe de limitation des finalités ?",
+   "choix": [
+    "Les données ne peuvent être conservées plus d'un an",
+    "Le but est fixé avant ou au moment de la collecte ; pas de réutilisation pour un but incompatible",
+    "Seules les données nécessaires sont collectées",
+    "Le nombre de personnes concernées est limité"
+   ],
+   "bonne": 1,
    "reponse": "Le but de la collecte est fixé **avant** ou au moment de la collecte. Les données ne peuvent pas être réutilisées pour un but **incompatible**.\nEx. : adresses de livraison revendues à un annonceur.",
    "source": "RGPD, art. 5, 1, b)"
   },
   {
    "id": "ue1-ch03-018",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que signifie le principe de minimisation ?",
+   "choix": [
+    "Conserver les données le moins longtemps possible, au plus un an",
+    "Réduire le nombre de traitements de l'entreprise",
+    "Seulement les données adéquates, pertinentes et nécessaires à la finalité",
+    "Collecter le minimum de 3 données par personne"
+   ],
+   "bonne": 2,
    "reponse": "Seulement les données **adéquates, pertinentes et nécessaires** à la finalité. Il vaut aussi en interne : seuls ceux qui en ont besoin y accèdent.",
    "source": "RGPD, art. 5, 1, c)"
   },
   {
    "id": "ue1-ch03-019",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que signifie le principe d'exactitude ?",
+   "choix": [
+    "Les données sont vérifiées chaque année par la CNIL",
+    "Les données sont recopiées à l'identique, sans modification possible",
+    "Seules les données certifiées par un tiers sont collectées",
+    "Les données sont exactes et tenues à jour ; les données inexactes sont rectifiées ou effacées sans tarder"
+   ],
+   "bonne": 3,
    "reponse": "Les données sont **exactes** et, si nécessaire, tenues à jour. Les données inexactes sont rectifiées ou effacées sans tarder.",
    "source": "RGPD, art. 5, 1, d)"
   },
   {
    "id": "ue1-ch03-020",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Combien de temps une entreprise peut-elle conserver des données personnelles ?",
+   "choix": [
+    "Pas plus que nécessaire à la finalité, puis suppression, anonymisation ou archivage légal",
+    "Toujours 10 ans",
+    "Sans limite, tant que la personne ne demande pas l'effacement",
+    "Toujours 3 ans après le dernier contact"
+   ],
+   "bonne": 0,
    "reponse": "Pas plus que nécessaire à la **finalité**. Ensuite : suppression, anonymisation, ou archivage si la loi l'impose. Jamais une conservation illimitée.",
    "source": "RGPD, art. 5, 1, e)"
   },
   {
    "id": "ue1-ch03-021",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que recouvre le principe d'intégrité et de confidentialité ?",
+   "choix": [
+    "L'interdiction de transmettre les données à quiconque",
+    "La sécurité : mesures techniques et organisationnelles contre l'accès non autorisé, la perte, la destruction ou l'altération",
+    "L'obligation de chiffrer toutes les données",
+    "Le secret professionnel du DPO"
+   ],
+   "bonne": 1,
    "reponse": "La **sécurité** : des mesures techniques et organisationnelles contre l'accès non autorisé, la perte, la destruction ou l'altération des données.",
    "source": "RGPD, art. 5, 1, f) et 32"
   },
   {
    "id": "ue1-ch03-022",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce que le principe d'accountability ?",
+   "choix": [
+    "Tenir une comptabilité des traitements en euros",
+    "Faire certifier les traitements par la CNIL",
+    "Respecter le RGPD et pouvoir le démontrer : documentation, registre, analyses d'impact, contrats",
+    "Désigner un commissaire aux comptes pour les données"
+   ],
+   "bonne": 2,
    "reponse": "Le responsable doit respecter le RGPD **et pouvoir le démontrer** : documentation, registre, analyses d'impact, contrats.",
    "source": "RGPD, art. 5, 2 et 24"
   },
   {
    "id": "ue1-ch03-023",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'exigent la loyauté et la transparence d'un traitement ?",
+   "choix": [
+    "Publier une longue politique de confidentialité, même éparpillée",
+    "Obtenir le consentement pour tout traitement",
+    "Déclarer chaque traitement à la CNIL",
+    "Pas de collecte cachée ; une information concise, claire et aisément accessible"
+   ],
+   "bonne": 3,
    "reponse": "Pas de collecte cachée. Une information **concise, claire et aisément accessible** : une longue politique de confidentialité éparpillée ne suffit pas.",
    "source": "RGPD, art. 5, 1, a) et 12"
   },
@@ -241,56 +395,105 @@
   {
    "id": "ue1-ch03-025",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelles sont les qualités d'un consentement valable au sens du RGPD ?",
+   "choix": [
+    "Écrit et signé, par lettre recommandée",
+    "Libre, spécifique, éclairé et univoque, par une déclaration ou un acte positif clair",
+    "Tacite : le silence vaut accord",
+    "Global, donné une fois pour toutes les finalités"
+   ],
+   "bonne": 1,
    "reponse": "**Libre, spécifique, éclairé et univoque**, exprimé par une **déclaration** ou un **acte positif clair** (cocher, cliquer). Le silence ou l'inaction ne valent pas consentement.",
    "source": "RGPD, art. 4, 11) ; consid. 32"
   },
   {
    "id": "ue1-ch03-026",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qui doit prouver que le consentement a été donné ?",
+   "choix": [
+    "La personne concernée",
+    "La CNIL",
+    "Le responsable du traitement",
+    "Le sous-traitant"
+   ],
+   "bonne": 2,
    "reponse": "Le **responsable du traitement**.",
    "source": "RGPD, art. 7, 1"
   },
   {
    "id": "ue1-ch03-027",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "La personne peut-elle retirer son consentement, et avec quel effet ?",
+   "choix": [
+    "Non, le consentement est définitif",
+    "Oui, et le traitement passé devient illicite",
+    "Oui, mais seulement avec un préavis d'un mois",
+    "Oui, à tout moment et aussi simplement : le retrait vaut pour l'avenir, sans rendre illicite le traitement passé"
+   ],
+   "bonne": 3,
    "reponse": "Oui, **à tout moment**, aussi simplement qu'elle l'a donné. Le retrait vaut pour l'avenir : il ne rend pas illicite le traitement antérieur.",
    "source": "RGPD, art. 7, 3"
   },
   {
    "id": "ue1-ch03-028",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quand un consentement n'est-il pas libre ?",
+   "choix": [
+    "Quand le service est subordonné à un consentement inutile à son exécution, ou en cas de déséquilibre marqué",
+    "Quand il est donné en ligne",
+    "Quand il est donné par un mineur de plus de 15 ans",
+    "Quand il porte sur des données non sensibles"
+   ],
+   "bonne": 0,
    "reponse": "Quand le service ou le contrat est **subordonné** à un consentement inutile à son exécution, ou en cas de **déséquilibre** marqué (employeur face au salarié).",
    "source": "RGPD, art. 7, 4 ; consid. 43"
   },
   {
    "id": "ue1-ch03-029",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que retient l'arrêt Planet49 (CJUE, 1er octobre 2019) ?",
+   "choix": [
+    "Une case précochée vaut consentement si l'utilisateur ne la décoche pas",
+    "Une case précochée ne permet pas de recueillir un consentement valable",
+    "Le consentement n'est jamais nécessaire pour les cookies",
+    "Le consentement peut être global pour toutes les finalités"
+   ],
+   "bonne": 1,
    "reponse": "Une **case précochée** ne permet pas de recueillir un consentement valable : il faut un acte actif de la personne.",
    "source": "CJUE, 1er oct. 2019, C-673/17"
   },
   {
    "id": "ue1-ch03-030",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que retient la décision Google LLC (Conseil d'État, 19 juin 2020) ?",
+   "choix": [
+    "Annulation de l'amende CNIL : Google n'est pas établi en France",
+    "Confirmation d'une amende de 150 M€ pour refus de déréférencement",
+    "Confirmation de l'amende CNIL de 50 M€ : information éparpillée et consentement à la publicité ni spécifique ni univoque",
+    "Google a valablement recueilli un consentement global"
+   ],
+   "bonne": 2,
    "reponse": "Elle confirme l'amende CNIL de **50 M€** : information éparpillée et peu accessible, consentement à la publicité ciblée ni spécifique ni univoque (cases précochées, accord global).",
    "source": "CE, 19 juin 2020, n° 430810"
   },
   {
    "id": "ue1-ch03-031",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "À partir de quel âge un mineur peut-il consentir seul au traitement de ses données par un service en ligne ?",
+   "choix": [
+    "13 ans",
+    "16 ans",
+    "18 ans",
+    "15 ans"
+   ],
+   "bonne": 3,
    "reponse": "**15 ans**. Avant, il faut le consentement conjoint du mineur et du titulaire de l'autorité parentale.",
    "source": "Loi 78-17, art. 45 ; RGPD, art. 8"
   },
@@ -305,32 +508,60 @@
   {
    "id": "ue1-ch03-033",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quel est le régime des données sensibles ?",
+   "choix": [
+    "Libre traitement avec le seul consentement implicite",
+    "Interdiction de principe, sauf exceptions limitatives (consentement explicite, droit du travail, intérêts vitaux…)",
+    "Interdiction absolue, sans aucune exception",
+    "Libre traitement après déclaration à la CNIL"
+   ],
+   "bonne": 1,
    "reponse": "**Interdiction de principe**, sauf exceptions limitatives : consentement **explicite**, obligations du droit du travail, intérêts vitaux, données **manifestement** rendues publiques par la personne, défense en justice, médecine du travail…",
    "source": "RGPD, art. 9"
   },
   {
    "id": "ue1-ch03-034",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelles données sensibles touchent aux opinions et aux appartenances ?",
+   "choix": [
+    "Nom, adresse, téléphone, e-mail",
+    "Revenus, patrimoine, dettes",
+    "Origine raciale ou ethnique, opinions politiques, convictions religieuses ou philosophiques, appartenance syndicale",
+    "Condamnations pénales et infractions"
+   ],
+   "bonne": 2,
    "reponse": "L'origine raciale ou ethnique, les opinions politiques, les convictions religieuses ou philosophiques, l'appartenance syndicale.",
    "source": "RGPD, art. 9, 1"
   },
   {
    "id": "ue1-ch03-035",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelles données sensibles touchent au corps et à l'intimité ?",
+   "choix": [
+    "Taille, poids, couleur des yeux sur une carte de fidélité",
+    "Date de naissance et lieu de naissance",
+    "Photos de vacances publiées sur un réseau social",
+    "Données génétiques, biométriques (pour identifier), de santé, sur la vie ou l'orientation sexuelle"
+   ],
+   "bonne": 3,
    "reponse": "Les données génétiques, biométriques (pour identifier une personne), de santé, et celles sur la vie ou l'orientation sexuelle.",
    "source": "RGPD, art. 9, 1"
   },
   {
    "id": "ue1-ch03-036",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Une entreprise peut-elle tenir un fichier des condamnations pénales de ses clients ?",
+   "choix": [
+    "Non, sauf texte : seulement sous le contrôle de l'autorité publique ou si la loi l'autorise",
+    "Oui, avec le consentement explicite du client",
+    "Oui : ce ne sont pas des données sensibles, donc le régime est libre",
+    "Oui, après déclaration à la CNIL"
+   ],
+   "bonne": 0,
    "reponse": "Non, sauf texte. Ces données ne sont pas « sensibles », mais leur traitement n'est possible que sous le **contrôle de l'autorité publique** ou si la **loi** l'autorise.",
    "source": "RGPD, art. 10"
   },
@@ -345,104 +576,195 @@
   {
    "id": "ue1-ch03-038",
    "theme": "droits",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelles informations donner à la personne lors de la collecte de ses données ?",
+   "choix": [
+    "Seulement l'identité du responsable",
+    "Le chiffre d'affaires du responsable et ses sous-traitants",
+    "Identité du responsable, finalités et base légale, destinataires et durée de conservation, droits (dont réclamation CNIL)",
+    "Rien, sauf si la personne le demande"
+   ],
+   "bonne": 2,
    "reponse": "L'identité du responsable, les finalités et la base légale, les destinataires et la durée de conservation, ses droits (dont la réclamation à la CNIL).\nCollecte indirecte : dans un délai d'un mois au plus.",
    "source": "RGPD, art. 13 et 14"
   },
   {
    "id": "ue1-ch03-039",
    "theme": "droits",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que permet le droit d'accès ?",
+   "choix": [
+    "Faire corriger les données inexactes",
+    "Faire supprimer toutes ses données",
+    "Accéder aux données des autres clients",
+    "Savoir si des données sont traitées, en obtenir une copie et connaître finalités, destinataires, durée et origine"
+   ],
+   "bonne": 3,
    "reponse": "Savoir si des données sont traitées, en obtenir une **copie** et connaître les finalités, destinataires, durée de conservation et origine des données.",
    "source": "RGPD, art. 15"
   },
   {
    "id": "ue1-ch03-040",
    "theme": "droits",
-   "type": "regle",
+   "type": "qcm",
    "question": "Dans quel délai et à quel prix le responsable répond-il à une demande d'exercice d'un droit ?",
+   "choix": [
+    "Un mois, prolongeable de deux mois si complexe ; gratuitement, sauf demande manifestement infondée ou excessive",
+    "72 heures, gratuitement",
+    "Trois mois, contre des frais fixes",
+    "Quinze jours, contre des frais de dossier"
+   ],
+   "bonne": 0,
    "reponse": "**Un mois**, prolongeable de **deux mois** si la demande est complexe, en prévenant la personne dans le premier mois. **Gratuitement**, sauf demande manifestement infondée ou excessive.",
    "source": "RGPD, art. 12, 3 et 5"
   },
   {
    "id": "ue1-ch03-041",
    "theme": "droits",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que permet le droit de rectification ?",
+   "choix": [
+    "Obtenir une copie de ses données",
+    "Faire corriger sans tarder les données inexactes et compléter les données incomplètes",
+    "Faire geler ses données",
+    "Faire transmettre ses données à un autre responsable"
+   ],
+   "bonne": 1,
    "reponse": "Faire **corriger** sans tarder les données inexactes et **compléter** les données incomplètes.",
    "source": "RGPD, art. 16"
   },
   {
    "id": "ue1-ch03-042",
    "theme": "droits",
-   "type": "regle",
+   "type": "qcm",
    "question": "Dans quels cas principaux peut-on obtenir l'effacement de ses données ?",
+   "choix": [
+    "Dans tous les cas, sur simple demande",
+    "Seulement après une décision de justice",
+    "Données plus nécessaires, consentement retiré sans autre base, opposition fondée, traitement illicite",
+    "Seulement si les données sont sensibles"
+   ],
+   "bonne": 2,
    "reponse": "Données **plus nécessaires** ; **consentement retiré** sans autre base ; **opposition** fondée ; traitement **illicite**.",
    "source": "RGPD, art. 17, 1"
   },
   {
    "id": "ue1-ch03-043",
    "theme": "droits",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quand le responsable peut-il refuser l'effacement ?",
+   "choix": [
+    "Jamais : l'effacement est un droit absolu",
+    "Si les données ont une valeur commerciale",
+    "Si la demande arrive plus d'un an après la collecte",
+    "Si la conservation est nécessaire à la liberté d'expression, à une obligation légale, aux archives ou à la défense en justice"
+   ],
+   "bonne": 3,
    "reponse": "Si la conservation est nécessaire à la liberté d'expression et d'information, au respect d'une **obligation légale**, à des archives ou à la recherche, ou à la **défense de droits en justice**.",
    "source": "RGPD, art. 17, 3"
   },
   {
    "id": "ue1-ch03-044",
    "theme": "droits",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que retient l'arrêt Google Spain (CJUE, 13 mai 2014) ?",
+   "choix": [
+    "Un moteur de recherche peut devoir déréférencer des liens sur le nom d'une personne, après mise en balance (droit à l'oubli)",
+    "Les moteurs de recherche échappent au RGPD",
+    "Le site source doit toujours supprimer l'article",
+    "Le droit à l'oubli est absolu, sans mise en balance"
+   ],
+   "bonne": 0,
    "reponse": "Un moteur de recherche peut devoir **déréférencer** des liens affichés sur le nom d'une personne, après mise en balance avec le droit du public à l'information : le droit à l'oubli.",
    "source": "CJUE, 13 mai 2014, C-131/12"
   },
   {
    "id": "ue1-ch03-045",
    "theme": "droits",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce que le droit à la limitation du traitement ?",
+   "choix": [
+    "Faire supprimer les données",
+    "Faire geler les données : conservées mais plus utilisées, le temps d'une vérification ou à la place d'un effacement",
+    "Limiter le nombre de destinataires à trois",
+    "Limiter la durée de conservation à un an"
+   ],
+   "bonne": 1,
    "reponse": "Faire **geler** les données : conservées mais plus utilisées, le temps de vérifier leur exactitude ou une opposition, ou à la place d'un effacement.",
    "source": "RGPD, art. 18"
   },
   {
    "id": "ue1-ch03-046",
    "theme": "droits",
-   "type": "regle",
+   "type": "qcm",
    "question": "À quelles conditions joue le droit à la portabilité ?",
+   "choix": [
+    "Tout traitement, quelle que soit sa base légale",
+    "Seulement les traitements fondés sur l'intérêt légitime",
+    "Traitement automatisé fondé sur le consentement ou le contrat, portant sur des données fournies par la personne",
+    "Seulement les données de santé"
+   ],
+   "bonne": 2,
    "reponse": "Traitement **automatisé** fondé sur le **consentement** ou le **contrat**, et données que la personne a **elle-même fournies**. Elle les reçoit dans un format lisible par machine et peut les faire transmettre à un autre responsable.",
    "source": "RGPD, art. 20"
   },
   {
    "id": "ue1-ch03-047",
    "theme": "droits",
-   "type": "regle",
+   "type": "qcm",
    "question": "Comment s'opposer à un traitement fondé sur l'intérêt légitime du responsable ?",
+   "choix": [
+    "Sans motif, et le traitement cesse toujours",
+    "Impossible : l'intérêt légitime l'emporte toujours",
+    "Seulement en saisissant le juge",
+    "Pour un motif tenant à sa situation particulière ; le responsable continue seulement s'il prouve des motifs impérieux"
+   ],
+   "bonne": 3,
    "reponse": "Pour un motif tenant à sa **situation particulière**. Le responsable ne continue que s'il prouve des motifs légitimes **impérieux** qui prévalent, ou la défense de droits en justice.",
    "source": "RGPD, art. 21, 1"
   },
   {
    "id": "ue1-ch03-048",
    "theme": "droits",
-   "type": "regle",
+   "type": "qcm",
    "question": "Un client peut-il s'opposer à recevoir de la prospection commerciale ?",
+   "choix": [
+    "Oui, à tout moment et sans motif : le droit est absolu",
+    "Oui, mais seulement pour un motif légitime",
+    "Non, s'il a accepté les CGV",
+    "Oui, mais seulement à l'échéance du contrat"
+   ],
+   "bonne": 0,
    "reponse": "Oui, **à tout moment et sans motif** : le droit est absolu. Le traitement à cette fin doit cesser.",
    "source": "RGPD, art. 21, 2 et 3"
   },
   {
    "id": "ue1-ch03-049",
    "theme": "droits",
-   "type": "regle",
+   "type": "qcm",
    "question": "Une personne peut-elle subir une décision prise uniquement par un algorithme ?",
+   "choix": [
+    "Oui, toujours, si l'algorithme est fiable",
+    "Non si elle a des effets juridiques ou importants, sauf contrat, loi ou consentement explicite, avec intervention humaine",
+    "Non, jamais, aucune exception",
+    "Oui, si la CNIL a validé l'algorithme"
+   ],
+   "bonne": 1,
    "reponse": "Non si elle produit des effets juridiques ou importants, sauf **contrat**, **loi** ou **consentement explicite**. En cas de contrat ou de consentement, elle a droit à une **intervention humaine** et peut contester.",
    "source": "RGPD, art. 22"
   },
   {
    "id": "ue1-ch03-050",
    "theme": "droits",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que retient l'arrêt SCHUFA (CJUE, 7 décembre 2023) ?",
+   "choix": [
+    "Le score de solvabilité est un simple calcul, hors du RGPD",
+    "Les agences de notation sont exclues du RGPD",
+    "Le calcul d'un score de solvabilité est une décision automatisée encadrée s'il joue un rôle déterminant dans l'octroi d'un crédit",
+    "Le score de solvabilité est une donnée sensible"
+   ],
+   "bonne": 2,
    "reponse": "Le calcul d'un **score de solvabilité** est une décision automatisée encadrée lorsqu'il joue un **rôle déterminant** dans l'octroi d'un crédit par un tiers.",
    "source": "CJUE, 7 déc. 2023, C-634/21 ; RGPD, art. 22"
   },
@@ -457,64 +779,120 @@
   {
    "id": "ue1-ch03-052",
    "theme": "conformite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que signifie la protection des données dès la conception et par défaut ?",
+   "choix": [
+    "Intégrer la protection dès le projet, et ne traiter par défaut que les données nécessaires, sans action de l'utilisateur",
+    "Désigner un DPO dès la création de l'entreprise",
+    "Chiffrer toutes les données par défaut, sans autre mesure",
+    "Demander le consentement par défaut pour tout traitement"
+   ],
+   "bonne": 0,
    "reponse": "Intégrer la protection **dès le projet** (pseudonymisation, minimisation), et ne traiter **par défaut** que les données nécessaires, sans action de l'utilisateur.\nEx. : géolocalisation désactivée par défaut.",
    "source": "RGPD, art. 25"
   },
   {
    "id": "ue1-ch03-053",
    "theme": "conformite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce que le registre des activités de traitement ?",
+   "choix": [
+    "La liste des violations de données notifiées à la CNIL",
+    "La liste écrite des traitements (finalités, données, destinataires, durées, sécurité) ; presque toutes les entreprises y sont soumises",
+    "Le registre du commerce des entreprises qui traitent des données",
+    "Une obligation réservée aux entreprises de plus de 250 salariés, sans exception"
+   ],
+   "bonne": 1,
    "reponse": "La liste écrite des traitements : finalités, données et personnes concernées, destinataires, durées, sécurité. Tenu par le responsable et le sous-traitant ; en pratique, presque toutes les entreprises y sont soumises.",
    "source": "RGPD, art. 30"
   },
   {
    "id": "ue1-ch03-054",
    "theme": "conformite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que doit faire le responsable pour la sécurité des données ?",
+   "choix": [
+    "Rien tant qu'aucune fuite n'a eu lieu",
+    "Une assurance contre le piratage",
+    "Des mesures techniques et organisationnelles adaptées au risque ; le manquement existe même sans fuite",
+    "Une certification annuelle par la CNIL"
+   ],
+   "bonne": 2,
    "reponse": "Prendre des mesures techniques et organisationnelles **adaptées au risque** : chiffrement, pseudonymisation, habilitations, sauvegardes, tests réguliers. Le manquement existe même sans fuite.",
    "source": "RGPD, art. 32"
   },
   {
    "id": "ue1-ch03-055",
    "theme": "conformite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que doit prévoir le contrat entre le responsable et son sous-traitant ?",
+   "choix": [
+    "Seulement le prix et la durée de la prestation",
+    "Le transfert de la responsabilité du traitement au sous-traitant",
+    "La désignation du DPO du sous-traitant comme responsable",
+    "Traitement sur instructions documentées, confidentialité, sécurité, restitution ou destruction en fin de contrat"
+   ],
+   "bonne": 3,
    "reponse": "Traitement sur **instructions** documentées ; **confidentialité** ; **sécurité** ; restitution ou destruction des données en **fin de contrat**.",
    "source": "RGPD, art. 28, 3"
   },
   {
    "id": "ue1-ch03-056",
    "theme": "conformite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce qu'une violation de données personnelles ?",
+   "choix": [
+    "Une atteinte à la sécurité entraînant destruction, perte, altération, divulgation ou accès non autorisé à des données",
+    "Uniquement un piratage informatique",
+    "Le non-respect d'un droit d'accès",
+    "Uniquement la vente illégale de fichiers"
+   ],
+   "bonne": 0,
    "reponse": "Une atteinte à la sécurité qui entraîne la **destruction**, la **perte**, l'**altération**, la **divulgation** ou l'**accès non autorisé** à des données.\nEx. : piratage, ordinateur volé, e-mail mal adressé.",
    "source": "RGPD, art. 4, 12)"
   },
   {
    "id": "ue1-ch03-057",
    "theme": "conformite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quand et dans quel délai notifier une violation de données à la CNIL ?",
+   "choix": [
+    "Dans un délai d'un mois",
+    "Dans les 72 heures après en avoir pris connaissance, sauf risque improbable ; au-delà, retard motivé",
+    "Dans les 24 heures, pour toute violation",
+    "Seulement si les personnes portent plainte"
+   ],
+   "bonne": 1,
    "reponse": "Sauf si elle est **peu susceptible** d'engendrer un risque, dans les **72 heures** après en avoir pris connaissance. Au-delà, le retard doit être motivé.",
    "source": "RGPD, art. 33, 1"
   },
   {
    "id": "ue1-ch03-058",
    "theme": "conformite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que doit faire le sous-traitant qui découvre une violation de données ?",
+   "choix": [
+    "Notifier lui-même la CNIL dans les 72 heures",
+    "Informer directement toutes les personnes concernées",
+    "Prévenir le responsable du traitement dans les meilleurs délais ; c'est le responsable qui notifie la CNIL",
+    "Rien : seule la sécurité incombe au responsable"
+   ],
+   "bonne": 2,
    "reponse": "Prévenir le **responsable du traitement** dans les meilleurs délais. C'est le responsable qui notifie la CNIL.",
    "source": "RGPD, art. 33, 2"
   },
   {
    "id": "ue1-ch03-059",
    "theme": "conformite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quand faut-il informer les personnes touchées par une violation, et quand en est-on dispensé ?",
+   "choix": [
+    "Toujours, pour toute violation",
+    "Jamais : seule la CNIL est informée",
+    "Seulement si la CNIL l'ordonne",
+    "En cas de risque élevé, sans tarder ; dispense si données chiffrées, risque neutralisé ou efforts disproportionnés"
+   ],
+   "bonne": 3,
    "reponse": "En cas de **risque élevé**, sans tarder. Dispense : données chiffrées, risque neutralisé, ou efforts disproportionnés (alors communication publique).",
    "source": "RGPD, art. 34"
   },
@@ -537,40 +915,75 @@
   {
    "id": "ue1-ch03-062",
    "theme": "conformite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quand une analyse d'impact (AIPD) est-elle obligatoire ?",
+   "choix": [
+    "Pour tout traitement de données",
+    "Après une violation de données",
+    "Avant un traitement à risque élevé : profilage à effets importants, données sensibles à grande échelle, surveillance d'un lieu public",
+    "Seulement pour les entreprises de plus de 250 salariés"
+   ],
+   "bonne": 2,
    "reponse": "Avant un traitement à **risque élevé**, notamment : profilage produisant des effets importants ; données sensibles ou pénales à **grande échelle** ; surveillance systématique à grande échelle d'un lieu public.",
    "source": "RGPD, art. 35, 1 et 3"
   },
   {
    "id": "ue1-ch03-063",
    "theme": "conformite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que contient une AIPD, et que faire si le risque reste élevé ?",
+   "choix": [
+    "Un simple tableau des données ; aucune démarche si le risque reste élevé",
+    "Le registre des traitements ; notification à la CNIL sous 72 heures",
+    "Une attestation du DPO ; publication sur le site",
+    "Description, nécessité et proportionnalité, risques, mesures ; si le risque reste élevé, consulter la CNIL avant"
+   ],
+   "bonne": 3,
    "reponse": "Description, nécessité et proportionnalité, évaluation des risques, mesures prévues. Risque résiduel élevé : **consulter la CNIL avant** de lancer le traitement.",
    "source": "RGPD, art. 35, 7 et 36"
   },
   {
    "id": "ue1-ch03-064",
    "theme": "conformite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quand la désignation d'un délégué à la protection des données (DPO) est-elle obligatoire ?",
+   "choix": [
+    "Organisme public ; suivi régulier et systématique à grande échelle ; données sensibles ou pénales à grande échelle",
+    "Pour toute entreprise de plus de 50 salariés",
+    "Pour toute entreprise qui a un site internet",
+    "Jamais : la désignation est toujours facultative"
+   ],
+   "bonne": 0,
    "reponse": "Autorité ou organisme **public** ; activité de base de **suivi régulier et systématique** à grande échelle ; données **sensibles ou pénales** à grande échelle.",
    "source": "RGPD, art. 37, 1"
   },
   {
    "id": "ue1-ch03-065",
    "theme": "conformite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelles sont les missions et les garanties du DPO ?",
+   "choix": [
+    "Décider des finalités des traitements à la place du dirigeant",
+    "Informer, conseiller, contrôler la conformité, coopérer avec la CNIL ; indépendant, pas d'instructions ni de sanction",
+    "Sanctionner les salariés qui violent le RGPD",
+    "Représenter la CNIL dans l'entreprise"
+   ],
+   "bonne": 1,
    "reponse": "Informer, conseiller (dont sur les AIPD), contrôler la conformité, coopérer avec la CNIL. Il est **indépendant** : pas d'instructions, pas de sanction pour ses missions.",
    "source": "RGPD, art. 38 et 39"
   },
   {
    "id": "ue1-ch03-066",
    "theme": "conformite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Le DPO est-il responsable de la conformité de l'entreprise ?",
+   "choix": [
+    "Oui : il répond personnellement des manquements",
+    "Oui, conjointement avec le dirigeant",
+    "Non : le responsable du traitement reste seul responsable ; le DPO conseille et contrôle",
+    "Oui, s'il est salarié de l'entreprise"
+   ],
+   "bonne": 2,
    "reponse": "Non. Le **responsable du traitement** reste seul responsable. Le DPO conseille et contrôle.",
    "source": "RGPD, art. 24 et 39"
   },
@@ -585,128 +998,240 @@
   {
    "id": "ue1-ch03-068",
    "theme": "conformite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Sur quels mécanismes peut reposer un transfert de données hors de l'Espace économique européen ?",
+   "choix": [
+    "Décision d'adéquation ; garanties appropriées (clauses types, règles d'entreprise contraignantes) ; à défaut, dérogations limitées",
+    "Une simple déclaration à la CNIL",
+    "Le seul consentement implicite des personnes",
+    "Aucun : tout transfert hors de l'EEE est interdit"
+   ],
+   "bonne": 0,
    "reponse": "Une **décision d'adéquation** de la Commission ; des **garanties appropriées** (clauses contractuelles types, règles d'entreprise contraignantes) ; à défaut, des **dérogations** limitées (consentement explicite, exécution d'un contrat).",
    "source": "RGPD, art. 44 à 49"
   },
   {
    "id": "ue1-ch03-069",
    "theme": "sanctions",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce que la CNIL, et quelles sont ses missions ?",
+   "choix": [
+    "Un service du ministère de l'Intérieur",
+    "Une autorité administrative indépendante : informer, accompagner, contrôler et sanctionner, anticiper les innovations",
+    "Une juridiction pénale spécialisée",
+    "Une association de défense des consommateurs"
+   ],
+   "bonne": 1,
    "reponse": "Une **autorité administrative indépendante**, autorité de contrôle française du RGPD. Elle informe et protège, accompagne et conseille, contrôle et sanctionne, anticipe les innovations.",
    "source": "Loi 78-17, art. 8"
   },
   {
    "id": "ue1-ch03-070",
    "theme": "sanctions",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelle différence entre une mise en demeure de la CNIL et une sanction ?",
+   "choix": [
+    "Aucune : ce sont deux noms pour la même mesure",
+    "La mise en demeure est une amende ; la sanction est un avertissement",
+    "La mise en demeure, décidée par le président, ordonne de se conformer : ce n'est pas une sanction ; la sanction vient de la formation restreinte",
+    "Les deux sont prononcées par le juge pénal"
+   ],
+   "bonne": 2,
    "reponse": "La **mise en demeure**, décidée par le président de la CNIL, ordonne de se conformer dans un délai : ce n'est pas une sanction. La **sanction** est prononcée par la formation restreinte.",
    "source": "Loi 78-17, art. 20"
   },
   {
    "id": "ue1-ch03-071",
    "theme": "sanctions",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelles mesures la formation restreinte de la CNIL peut-elle prononcer ?",
+   "choix": [
+    "Emprisonnement et amende pénale",
+    "Dissolution de la société",
+    "Uniquement un avertissement",
+    "Rappel à l'ordre, injonction sous astreinte, limitation ou interdiction du traitement, amende administrative"
+   ],
+   "bonne": 3,
    "reponse": "Rappel à l'ordre ; **injonction** sous astreinte (jusqu'à 100 000 € par jour) ; **limitation ou interdiction** du traitement ; **amende** administrative.",
    "source": "Loi 78-17, art. 20"
   },
   {
    "id": "ue1-ch03-072",
    "theme": "sanctions",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quels manquements sont punis jusqu'à 10 M€ ou 2 % du chiffre d'affaires mondial ?",
+   "choix": [
+    "Les obligations d'organisation : registre, sécurité, notification de violation, AIPD, DPO, sous-traitance",
+    "Les principes, la base légale et les droits des personnes",
+    "Le défaut de déclaration à la CNIL",
+    "Toutes les violations, quelles qu'elles soient"
+   ],
+   "bonne": 0,
    "reponse": "Les obligations d'organisation : registre, sécurité, notification de violation, AIPD, DPO, sous-traitance. Le montant le plus élevé des deux est retenu.",
    "source": "RGPD, art. 83, 4"
   },
   {
    "id": "ue1-ch03-073",
    "theme": "sanctions",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quels manquements sont punis jusqu'à 20 M€ ou 4 % du chiffre d'affaires mondial ?",
+   "choix": [
+    "Registre, sécurité, notification de violation, DPO",
+    "Principes, base légale, consentement, données sensibles, droits des personnes, transferts, non-respect d'une injonction",
+    "Le seul défaut de désignation d'un DPO",
+    "Les seuls manquements commis par des sous-traitants"
+   ],
+   "bonne": 1,
    "reponse": "Principes, base légale, consentement, données sensibles, **droits des personnes**, transferts, non-respect d'une injonction. Le montant le plus élevé est retenu.",
    "source": "RGPD, art. 83, 5 et 6"
   },
   {
    "id": "ue1-ch03-074",
    "theme": "sanctions",
-   "type": "regle",
+   "type": "qcm",
    "question": "Comment la CNIL fixe-t-elle le montant d'une amende ?",
+   "choix": [
+    "Selon un barème fixe par type de manquement",
+    "Selon le seul chiffre d'affaires",
+    "Selon la gravité, la durée, le nombre de personnes, le caractère intentionnel ou négligent et les mesures prises",
+    "Selon le nombre de plaintes reçues"
+   ],
+   "bonne": 2,
    "reponse": "Selon la **gravité** et la **durée** du manquement, le nombre de personnes touchées, son caractère **intentionnel ou négligent**, et les mesures prises pour réduire le dommage et coopérer.",
    "source": "RGPD, art. 83, 2"
   },
   {
    "id": "ue1-ch03-075",
    "theme": "sanctions",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce que la procédure de sanction simplifiée de la CNIL ?",
+   "choix": [
+    "Affaires graves : amende jusqu'à 20 M€, publication obligatoire",
+    "Médiation sans sanction possible",
+    "Procédure pénale accélérée devant le tribunal",
+    "Affaires simples : rappel à l'ordre, amende jusqu'à 20 000 €, astreinte limitée ; sanction non publique"
+   ],
+   "bonne": 3,
    "reponse": "Pour les affaires simples : rappel à l'ordre, amende jusqu'à **20 000 €**, astreinte jusqu'à 100 € par jour (**100 000 €** et 500 € par jour si le CA mondial dépasse 50 M€). La sanction n'est pas rendue publique.",
    "source": "Loi 78-17, art. 22-1"
   },
   {
    "id": "ue1-ch03-076",
    "theme": "sanctions",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelle autorité est compétente pour un traitement transfrontalier dans l'Union ?",
+   "choix": [
+    "L'autorité de l'établissement principal du responsable, chef de file (guichet unique)",
+    "L'autorité de chaque pays où vivent les personnes concernées, séparément",
+    "Le Comité européen de la protection des données uniquement",
+    "La CNIL dans tous les cas"
+   ],
+   "bonne": 0,
    "reponse": "L'autorité de l'**établissement principal** du responsable, dite **chef de file** (guichet unique). Elle coopère avec les autres autorités concernées.",
    "source": "RGPD, art. 56 et 60"
   },
   {
    "id": "ue1-ch03-077",
    "theme": "sanctions",
-   "type": "regle",
+   "type": "qcm",
    "question": "À quelles conditions la victime d'une violation du RGPD obtient-elle des dommages-intérêts ?",
+   "choix": [
+    "La simple violation du RGPD suffit",
+    "Une violation du RGPD, un dommage matériel ou moral, un lien de causalité",
+    "Un dommage moral d'une gravité particulière",
+    "Une condamnation préalable par la CNIL"
+   ],
+   "bonne": 1,
    "reponse": "Une **violation du RGPD**, un **dommage** matériel ou moral, un **lien de causalité**. Le responsable s'exonère s'il prouve que le dommage ne lui est pas imputable.",
    "source": "RGPD, art. 82"
   },
   {
    "id": "ue1-ch03-078",
    "theme": "sanctions",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que retient l'arrêt Österreichische Post (CJUE, 4 mai 2023) ?",
+   "choix": [
+    "La simple violation du RGPD suffit à obtenir réparation",
+    "Le dommage moral doit atteindre un seuil de gravité",
+    "La simple violation ne suffit pas : il faut un dommage, mais le dommage moral n'a pas à atteindre un seuil de gravité",
+    "Seul le dommage matériel est réparable"
+   ],
+   "bonne": 2,
    "reponse": "La simple violation du RGPD **ne suffit pas** : il faut prouver un dommage. Mais le dommage moral n'a pas à atteindre un **seuil de gravité**.",
    "source": "CJUE, 4 mai 2023, C-300/21"
   },
   {
    "id": "ue1-ch03-079",
    "theme": "sanctions",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quand le sous-traitant doit-il réparer le dommage causé par un traitement ?",
+   "choix": [
+    "Jamais : seul le responsable répond",
+    "Toujours, à parts égales avec le responsable",
+    "Seulement s'il est établi hors de l'Union",
+    "S'il a manqué à ses obligations propres ou agi hors des instructions du responsable"
+   ],
+   "bonne": 3,
    "reponse": "S'il a manqué à ses **obligations propres** (sécurité, notification au responsable…) ou agi **hors des instructions** du responsable.",
    "source": "RGPD, art. 82, 2"
   },
   {
    "id": "ue1-ch03-080",
    "theme": "sanctions",
-   "type": "regle",
+   "type": "qcm",
    "question": "Une personne peut-elle confier la défense de ses droits à une association ?",
+   "choix": [
+    "Oui : elle mandate une association à but non lucratif pour réclamer à la CNIL, agir en justice et demander réparation",
+    "Non : l'action est strictement personnelle",
+    "Oui, mais seulement un avocat",
+    "Oui, mais seulement pour une réclamation à la CNIL, jamais en justice"
+   ],
+   "bonne": 0,
    "reponse": "Oui : elle **mandate** une association à but non lucratif active dans la protection des données pour réclamer auprès de la CNIL, agir en justice et demander réparation.",
    "source": "RGPD, art. 80"
   },
   {
    "id": "ue1-ch03-081",
    "theme": "sanctions",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelle peine encourt l'auteur d'une collecte de données par un moyen frauduleux, déloyal ou illicite ?",
+   "choix": [
+    "1 an d'emprisonnement et 15 000 € d'amende",
+    "5 ans d'emprisonnement et 300 000 € d'amende (1,5 M€ pour une société)",
+    "3 ans d'emprisonnement et 45 000 € d'amende",
+    "Une amende administrative de 20 M€ seulement"
+   ],
+   "bonne": 1,
    "reponse": "**5 ans d'emprisonnement et 300 000 € d'amende**. Une société encourt une amende cinq fois plus élevée (1,5 M€).",
    "source": "C. pén., art. 226-18 et 131-38"
   },
   {
    "id": "ue1-ch03-082",
    "theme": "sanctions",
-   "type": "regle",
+   "type": "qcm",
    "question": "Le détournement de la finalité d'un fichier est-il pénalement sanctionné ?",
+   "choix": [
+    "Non : c'est seulement une faute civile",
+    "Non : seule la CNIL peut sanctionner",
+    "Oui : c'est un délit puni de 5 ans et 300 000 €",
+    "Oui, mais d'une simple contravention"
+   ],
+   "bonne": 2,
    "reponse": "Oui : utiliser les données pour un autre but que celui déclaré ou prévu est un délit puni de **5 ans et 300 000 €**.",
    "source": "C. pén., art. 226-21"
   },
   {
    "id": "ue1-ch03-083",
    "theme": "sanctions",
-   "type": "regle",
+   "type": "qcm",
    "question": "Hors RGPD, quel texte protège la vie privée, et avec quelles sanctions ?",
+   "choix": [
+    "Le Code pénal seulement : emprisonnement",
+    "Le Code de commerce : nullité des contrats",
+    "Aucun texte hors RGPD",
+    "Le Code civil (respect de la vie privée) : mesures pour faire cesser l'atteinte et dommages-intérêts"
+   ],
+   "bonne": 3,
    "reponse": "Le Code civil : chacun a droit au **respect de sa vie privée**. Le juge ordonne toute mesure pour faire cesser l'atteinte, et accorde des dommages-intérêts.",
    "source": "C. civ., art. 9"
   },
@@ -729,16 +1254,30 @@
   {
    "id": "ue1-ch03-086",
    "theme": "methode",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que retient l'arrêt de la chambre sociale du 25 novembre 2020 sur l'adresse IP ?",
+   "choix": [
+    "L'adresse IP n'est pas une donnée personnelle",
+    "Toute preuve illicite est écartée d'office",
+    "L'adresse IP est une donnée personnelle ; la preuve illicite est retenue si indispensable et l'atteinte proportionnée",
+    "L'adresse IP est une donnée sensible"
+   ],
+   "bonne": 2,
    "reponse": "L'adresse IP est une **donnée personnelle** et sa collecte un traitement. La preuve illicite n'est pas écartée d'office : retenue si **indispensable** et l'atteinte **proportionnée**.",
    "source": "Cass. soc., 25 nov. 2020, n° 17-19.523"
   },
   {
    "id": "ue1-ch03-087",
    "theme": "methode",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que retient l'arrêt Norra Stockholm Bygg (CJUE, 2 mars 2023) ?",
+   "choix": [
+    "Les données produites en justice échappent au RGPD",
+    "Le juge doit refuser toute donnée personnelle",
+    "Seules les données anonymisées peuvent être produites",
+    "Produire des données dans un procès est un traitement : le juge vérifie nécessité et proportionnalité"
+   ],
+   "bonne": 3,
    "reponse": "Produire des données personnelles dans un procès est un traitement : le juge vérifie la **nécessité** et la **proportionnalité** de la communication (minimisation).",
    "source": "CJUE, 2 mars 2023, C-268/21"
   },
@@ -753,24 +1292,45 @@
   {
    "id": "ue1-ch03-089",
    "theme": "droits",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que doit indiquer un formulaire de collecte sur les réponses obligatoires ?",
+   "choix": [
+    "Que toutes les réponses sont obligatoires",
+    "Quelles données sont obligatoires et les conséquences d'un refus (astérisque sur les champs obligatoires)",
+    "Que toutes les réponses sont facultatives",
+    "Rien : seule la politique de confidentialité compte"
+   ],
+   "bonne": 1,
    "reponse": "Quelles données sont **obligatoires** (exigées par la loi ou par le contrat) et les **conséquences d'un refus** de les fournir. En pratique : un astérisque sur chaque champ obligatoire, les autres étant facultatifs.",
    "source": "RGPD, art. 13, 2, e)"
   },
   {
    "id": "ue1-ch03-090",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que retient l'arrêt OT (CJUE, 1er août 2022) sur les données sensibles ?",
+   "choix": [
+    "Seule une donnée explicitement sensible est protégée",
+    "Le nom du conjoint n'est jamais une donnée personnelle",
+    "Une donnée banale qui permet de déduire une donnée sensible est elle-même sensible",
+    "Les données publiques échappent toujours au RGPD"
+   ],
+   "bonne": 2,
    "reponse": "Une donnée banale qui permet de **déduire** une donnée sensible est elle-même sensible.\nEx. : le nom du conjoint, qui révèle l'orientation sexuelle.",
    "source": "CJUE, gr. ch., 1er août 2022, C-184/20 ; RGPD, art. 9, 1"
   },
   {
    "id": "ue1-ch03-091",
    "theme": "licite",
-   "type": "regle",
+   "type": "qcm",
    "question": "La photo d'une personne est-elle une donnée biométrique, donc sensible ?",
+   "choix": [
+    "Oui, toujours : une photo est une donnée biométrique",
+    "Non, jamais : une photo n'est pas une donnée personnelle",
+    "Oui, dès qu'elle est publiée en ligne",
+    "Pas en soi ; elle devient biométrique si un traitement technique spécifique l'utilise pour identifier (reconnaissance faciale)"
+   ],
+   "bonne": 3,
    "reponse": "Pas en soi : c'est une donnée personnelle ordinaire. Elle devient **biométrique** si un **traitement technique spécifique** l'utilise pour identifier la personne de façon unique (reconnaissance faciale).",
    "source": "RGPD, art. 4, 14) ; consid. 51"
   },
