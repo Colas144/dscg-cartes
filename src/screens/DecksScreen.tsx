@@ -53,7 +53,7 @@ function Chapter({ ch, open, onToggle }: { ch: ChapterNode; open: boolean; onTog
         <ul id={panelId} className="rows fold-body">
           {quizCount >= QUIZ_MIN && (
             <li>
-              <QuizLink to={`/quiz/${ch.deck.id}`} title="Faire un quiz" hint={`${Math.min(quizCount, QUIZ_SIZE)} questions tirées au hasard, avec un score`} />
+              <QuizLink to={`/quiz/${ch.deck.id}`} title="Faire un quiz" hint={`${Math.min(quizCount, QUIZ_SIZE)} questions`} />
             </li>
           )}
           {ch.themes.map(({ theme, cards: themeCards }) => {
@@ -118,7 +118,7 @@ export function DecksScreen() {
               <ul id={panelId} className="rows">
                 {!chapterOpen && quizCount >= QUIZ_MIN && (
                   <li>
-                    <QuizLink to={`/quiz/matiere/${encodeURIComponent(ue.ue)}`} title="Faire un quiz sur toute la matière" hint={`${Math.min(quizCount, QUIZ_SIZE)} questions tirées au hasard dans les chapitres actifs, avec un score`} />
+                    <QuizLink to={`/quiz/matiere/${encodeURIComponent(ue.ue)}`} title="Faire un quiz sur toute la matière" hint={`${Math.min(quizCount, QUIZ_SIZE)} questions · chapitres actifs`} />
                   </li>
                 )}
                 {ue.chapters.map((ch) => (
