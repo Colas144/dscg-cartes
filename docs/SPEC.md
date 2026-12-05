@@ -192,7 +192,7 @@ La logique de planification et de composition de session est un module pur, sans
 
 - Conçue d'abord pour l'iPhone, en une colonne. Sur Mac, largeur de lecture limitée et raccourcis clavier.
 - Variables de couleur, clair et sombre : `docs/design-tokens.css`. Une couleur par thème, la même que dans les fiches.
-- Navigation par barre d'onglets en bas sur téléphone (Aujourd'hui, Paquets, Tableau de bord, Réglages), masquée pendant une session.
+- Navigation par barre d'onglets en bas sur téléphone (Aujourd'hui, Paquets, Matières, Suivi, Réglages ; « Suivi » s'appelait « Tableau de bord », renommé le 5 décembre 2026 pour tenir sur une ligne sur iPhone), masquée pendant une session.
 - Onglet « Matières » (décision du 5 décembre 2026, remplace l'onglet « Fiches ») : chaque UE se déplie sur ses chapitres ; un chapitre ouvre une page avec trois dossiers, Cours, Exercices et Fiche. La fiche s'ouvre en plein écran comme avant. Cours et exercices arriveront dans une étape suivante (stockage privé dans Supabase, lecture hors ligne) ; d'ici là, leurs dossiers affichent « Bientôt disponible ».
 - Zones tactiles d'au moins 44 px. Respect des zones sûres de l'iPhone (encoche, barre d'accueil).
 - Texte de carte lisible : 20 px minimum pour la question.

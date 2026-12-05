@@ -30,7 +30,7 @@ export function DashboardScreen() {
 
   return (
     <main className="screen dashboard">
-      <h1 className="screen-title">Tableau de bord</h1>
+      <h1 className="screen-title">Suivi</h1>
       <ProjectionPanel data={data} />
       <LoadPanel data={data} ids={ids} now={now} />
       <ActivityPanel data={data} now={now} />
