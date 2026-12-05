@@ -678,7 +678,7 @@ label.kv { cursor: pointer; }
 .subject-title { display: block; margin-top: 2px; font: 700 19px/1.25 var(--font-display); }
 .subject-chevron { font-size: 20px; }
 .subject-head[aria-expanded="true"] .subject-chevron { transform: rotate(90deg); }
-.subject-chapter { font-weight: 700; }
+.subject-chapter { font-weight: 400; }
 .theme-dots { display: flex; gap: 5px; margin-top: 6px; }
 .theme-dots .dot { width: 8px; height: 8px; background: var(--accent); }
 
