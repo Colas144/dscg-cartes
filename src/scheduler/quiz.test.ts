@@ -48,6 +48,13 @@ describe('pickQuiz', () => {
   it('is repeatable with the same random sequence', () => {
     expect(pickQuiz(cards, seeded(5))).toEqual(pickQuiz(cards, seeded(5)));
   });
+
+  it('draws a subject quiz from all its chapters, not only the first ones', () => {
+    const chapters = [1, 2, 3, 4].flatMap((ch) => Array.from({ length: 30 }, (_, i) => card(`ch${ch}-${i}`, 'qcm')));
+    const picked = pickQuiz(chapters, seeded(11));
+    expect(picked).toHaveLength(20);
+    expect(new Set(picked.map((id) => id.split('-')[0])).size).toBeGreaterThan(2);
+  });
 });
 
 describe('choiceOrder', () => {

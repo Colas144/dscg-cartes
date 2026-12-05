@@ -13,6 +13,19 @@ const cards = (n: number) => `${n} carte${n > 1 ? 's' : ''}`;
 const chapters = (n: number) => `${n} chapitre${n > 1 ? 's' : ''}`;
 const toggle = (list: string[], key: string) => (list.includes(key) ? list.filter((k) => k !== key) : [...list, key]);
 
+/** The blue "Faire un quiz" band, for a chapter or a whole subject. */
+function QuizLink({ to, title, hint }: { to: string; title: string; hint: string }) {
+  return (
+    <Link className="row quiz-row" to={to}>
+      <span className="row-main">
+        <span className="row-title">{title}</span>
+        <span className="mastery">{hint}</span>
+      </span>
+      <span className="chevron" aria-hidden="true">›</span>
+    </Link>
+  );
+}
+
 /** One chapter: a header that folds onto the quiz and the chapter's themes. */
 function Chapter({ ch, open, onToggle }: { ch: ChapterNode; open: boolean; onToggle: () => void }) {
   const { memory, settings, updateSettings } = useAppData();
@@ -40,13 +53,7 @@ function Chapter({ ch, open, onToggle }: { ch: ChapterNode; open: boolean; onTog
         <ul id={panelId} className="rows fold-body">
           {quizCount >= QUIZ_MIN && (
             <li>
-              <Link className="row quiz-row" to={`/quiz/${ch.deck.id}`}>
-                <span className="row-main">
-                  <span className="row-title">Faire un quiz</span>
-                  <span className="mastery">{Math.min(quizCount, QUIZ_SIZE)} questions tirées au hasard, avec un score</span>
-                </span>
-                <span className="chevron" aria-hidden="true">›</span>
-              </Link>
+              <QuizLink to={`/quiz/${ch.deck.id}`} title="Faire un quiz" hint={`${Math.min(quizCount, QUIZ_SIZE)} questions tirées au hasard, avec un score`} />
             </li>
           )}
           {ch.themes.map(({ theme, cards: themeCards }) => {
@@ -94,6 +101,9 @@ export function DecksScreen() {
       {catalog.tree.map((ue) => {
         const open = subjectFold.isOpen(ue.ue);
         const panelId = `tests-${ue.ue}`;
+        // The subject's quiz shows while no chapter of it is unfolded.
+        const chapterOpen = ue.chapters.some((ch) => chapterFold.isOpen(ch.deck.id));
+        const quizCount = quizCards(ue.chapters.flatMap((ch) => ch.themes.flatMap((t) => t.cards))).length;
         return (
           <section key={ue.ue} className="panel subject">
             <SubjectHead
@@ -106,6 +116,11 @@ export function DecksScreen() {
             />
             {open && (
               <ul id={panelId} className="rows">
+                {!chapterOpen && quizCount >= QUIZ_MIN && (
+                  <li>
+                    <QuizLink to={`/quiz/matiere/${encodeURIComponent(ue.ue)}`} title="Faire un quiz sur toute la matière" hint={`${Math.min(quizCount, QUIZ_SIZE)} questions tirées au hasard dans tous les chapitres, avec un score`} />
+                  </li>
+                )}
                 {ue.chapters.map((ch) => (
                   <Chapter key={ch.deck.id} ch={ch} open={chapterFold.isOpen(ch.deck.id)} onToggle={() => chapterFold.toggle(ch.deck.id)} />
                 ))}

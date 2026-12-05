@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { chapterLabel } from '../cards/catalog.ts';
 import { CardView } from '../components/CardView.tsx';
 import { RichText } from '../components/RichText.tsx';
+import type { Card } from '../cards/types.ts';
 import { useAppData } from '../data/AppData.tsx';
 import { choiceOrder, pickQuiz, quizScore, type QuizResult } from '../scheduler/quiz.ts';
 import { NotFound } from './NotFound.tsx';
@@ -13,13 +14,46 @@ export function QuizRoute() {
   return <QuizScreen key={location.key} />;
 }
 
-/** A one-off test on a deck: a score at the end, no effect on the revision schedule. */
+interface QuizScope {
+  /** Shown above the score: the chapter, or the whole subject. */
+  label: string;
+  /** Where "Refaire un quiz" goes. */
+  path: string;
+  /** "Ce chapitre" or "Cette matière", for the empty case. */
+  name: string;
+  cards: Card[];
+}
+
+/** A quiz is on one chapter (/quiz/:deckId) or on every chapter of a subject (/quiz/matiere/:ue). */
+function useQuizScope(): QuizScope | undefined {
+  const { deckId, ue } = useParams();
+  const { catalog } = useAppData();
+  return useMemo(() => {
+    if (ue !== undefined) {
+      const node = catalog.tree.find((u) => u.ue === ue);
+      return node && {
+        label: `${node.ue} · Toute la matière`,
+        path: `/quiz/matiere/${encodeURIComponent(node.ue)}`,
+        name: 'Cette matière',
+        cards: node.chapters.flatMap((ch) => ch.themes.flatMap((t) => t.cards)),
+      };
+    }
+    const chapter = catalog.tree.flatMap((u) => u.chapters).find((ch) => ch.deck.id === deckId);
+    return chapter && {
+      label: `${chapterLabel(chapter.deck.chapitre)} · ${chapter.deck.titre}`,
+      path: `/quiz/${chapter.deck.id}`,
+      name: 'Ce chapitre',
+      cards: chapter.themes.flatMap((t) => t.cards),
+    };
+  }, [catalog, deckId, ue]);
+}
+
+/** A one-off test on a chapter or a subject: a score at the end, no effect on the revision schedule. */
 function QuizScreen() {
-  const { deckId = '' } = useParams();
   const navigate = useNavigate();
   const { catalog } = useAppData();
-  const chapter = useMemo(() => catalog.tree.flatMap((ue) => ue.chapters).find((ch) => ch.deck.id === deckId), [catalog, deckId]);
-  const [ids] = useState(() => (chapter ? pickQuiz(chapter.themes.flatMap((t) => t.cards), Math.random) : []));
+  const scope = useQuizScope();
+  const [ids] = useState(() => (scope ? pickQuiz(scope.cards, Math.random) : []));
   const [results, setResults] = useState<QuizResult[]>([]);
   const [revealed, setRevealed] = useState(false);
   const [chosen, setChosen] = useState<number | null>(null);
@@ -59,12 +93,12 @@ function QuizScreen() {
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  if (!chapter) return <NotFound />;
+  if (!scope) return <NotFound />;
   if (ids.length === 0) {
     return (
       <main className="screen">
         <h1 className="screen-title">Pas de quiz ici</h1>
-        <p className="muted">Ce chapitre n’a pas encore de questions de quiz.</p>
+        <p className="muted">{scope.name} n’a pas encore de questions de quiz.</p>
         <Link className="primary block" to={exit}>Retour aux tests</Link>
       </main>
     );
@@ -75,7 +109,7 @@ function QuizScreen() {
     const pct = Math.round((score.right / score.total) * 100);
     return (
       <main className="screen">
-        <p className="label">{chapterLabel(chapter.deck.chapitre)} · {chapter.deck.titre}</p>
+        <p className="label">{scope.label}</p>
         <h1 className="screen-title">Quiz terminé</h1>
         <div className="panel quiz-score">
           <div className="stat-value">{score.right} / {score.total}</div>
@@ -103,7 +137,7 @@ function QuizScreen() {
             </ul>
           </>
         )}
-        <button className="primary block" onClick={() => navigate(`/quiz/${deckId}`)}>Refaire un quiz</button>
+        <button className="primary block" onClick={() => navigate(scope.path)}>Refaire un quiz</button>
         <Link className="secondary block" to={exit}>Retour aux tests</Link>
       </main>
     );
