@@ -1,5 +1,6 @@
 // The "Faire un quiz" mode: a one-off test on a deck, with a score. Pure: no storage, no clock,
 // and randomness comes from the caller, so it is covered by tests. A quiz never writes to the journal.
+import type { UeNode } from '../cards/catalog.ts';
 import type { Card, CardType } from '../cards/types.ts';
 
 /** Card types a quiz asks: the app checks a qcm, the learner marks the others right or wrong. */
@@ -22,6 +23,11 @@ export function shuffle<T>(items: readonly T[], random: Random): T[] {
 
 export function quizCards(cards: readonly Card[]): Card[] {
   return cards.filter((c) => QUIZ_TYPES.includes(c.type));
+}
+
+/** The cards a subject quiz draws from: every chapter of the UE whose switch is on (not paused). */
+export function subjectQuizCards(ue: UeNode, pausedDecks: readonly string[]): Card[] {
+  return quizCards(ue.chapters.filter((ch) => !pausedDecks.includes(ch.deck.id)).flatMap((ch) => ch.themes.flatMap((t) => t.cards)));
 }
 
 /** Picks up to `size` quiz cards at random, keeping about the deck's mix of qcm and other types. */

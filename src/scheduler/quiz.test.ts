@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { Card } from '../cards/types.ts';
-import { choiceOrder, pickQuiz, quizCards, quizScore, shuffle } from './quiz.ts';
+import type { UeNode } from '../cards/catalog.ts';
+import type { Card, Deck } from '../cards/types.ts';
+import { choiceOrder, pickQuiz, quizCards, quizScore, shuffle, subjectQuizCards } from './quiz.ts';
 
 const card = (id: string, type: Card['type']): Card => ({ id, theme: 't', type, question: 'Q', reponse: 'R' });
 
@@ -54,6 +55,25 @@ describe('pickQuiz', () => {
     const picked = pickQuiz(chapters, seeded(11));
     expect(picked).toHaveLength(20);
     expect(new Set(picked.map((id) => id.split('-')[0])).size).toBeGreaterThan(2);
+  });
+});
+
+describe('subjectQuizCards', () => {
+  const chapter = (id: string, cards: Card[]) => ({ deck: { id } as Deck, themes: [{ deck: { id } as Deck, theme: { id: 't' } as never, cards }], cardCount: cards.length });
+  const ue = {
+    ue: 'UE1',
+    ueTitre: 'Droit',
+    cardCount: 0,
+    chapters: [chapter('ch1', [card('a', 'qcm'), card('m', 'memo')]), chapter('ch2', [card('b', 'qcm')]), chapter('ch3', [card('c', 'calcul')])],
+  } as UeNode;
+
+  it('draws from every chapter when none is paused, quiz cards only', () => {
+    expect(subjectQuizCards(ue, []).map((c) => c.id)).toEqual(['a', 'b', 'c']);
+  });
+
+  it('leaves out the chapters whose switch is off', () => {
+    expect(subjectQuizCards(ue, ['ch2']).map((c) => c.id)).toEqual(['a', 'c']);
+    expect(subjectQuizCards(ue, ['ch1', 'ch2', 'ch3'])).toEqual([]);
   });
 });
 

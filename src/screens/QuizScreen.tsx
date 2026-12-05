@@ -5,7 +5,7 @@ import { CardView } from '../components/CardView.tsx';
 import { RichText } from '../components/RichText.tsx';
 import type { Card } from '../cards/types.ts';
 import { useAppData } from '../data/AppData.tsx';
-import { choiceOrder, pickQuiz, quizScore, type QuizResult } from '../scheduler/quiz.ts';
+import { choiceOrder, pickQuiz, quizScore, subjectQuizCards, type QuizResult } from '../scheduler/quiz.ts';
 import { NotFound } from './NotFound.tsx';
 
 /** A new quiz each time the route is entered, even from the quiz's own "Refaire" button. */
@@ -24,10 +24,10 @@ interface QuizScope {
   cards: Card[];
 }
 
-/** A quiz is on one chapter (/quiz/:deckId) or on every chapter of a subject (/quiz/matiere/:ue). */
+/** A quiz is on one chapter (/quiz/:deckId) or on the active chapters of a subject (/quiz/matiere/:ue). */
 function useQuizScope(): QuizScope | undefined {
   const { deckId, ue } = useParams();
-  const { catalog } = useAppData();
+  const { catalog, settings } = useAppData();
   return useMemo(() => {
     if (ue !== undefined) {
       const node = catalog.tree.find((u) => u.ue === ue);
@@ -35,7 +35,7 @@ function useQuizScope(): QuizScope | undefined {
         label: `${node.ue} · Toute la matière`,
         path: `/quiz/matiere/${encodeURIComponent(node.ue)}`,
         name: 'Cette matière',
-        cards: node.chapters.flatMap((ch) => ch.themes.flatMap((t) => t.cards)),
+        cards: subjectQuizCards(node, settings.pausedDecks),
       };
     }
     const chapter = catalog.tree.flatMap((u) => u.chapters).find((ch) => ch.deck.id === deckId);
@@ -45,7 +45,7 @@ function useQuizScope(): QuizScope | undefined {
       name: 'Ce chapitre',
       cards: chapter.themes.flatMap((t) => t.cards),
     };
-  }, [catalog, deckId, ue]);
+  }, [catalog, settings.pausedDecks, deckId, ue]);
 }
 
 /** A one-off test on a chapter or a subject: a score at the end, no effect on the revision schedule. */

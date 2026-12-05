@@ -6,7 +6,7 @@ import { PauseToggle } from '../components/PauseToggle.tsx';
 import { SubjectHead } from '../components/SubjectHead.tsx';
 import { themeStyle } from '../components/themeStyle.ts';
 import { useAppData } from '../data/AppData.tsx';
-import { QUIZ_MIN, QUIZ_SIZE, quizCards } from '../scheduler/quiz.ts';
+import { QUIZ_MIN, QUIZ_SIZE, quizCards, subjectQuizCards } from '../scheduler/quiz.ts';
 import { countMastery } from '../scheduler/stats.ts';
 
 const cards = (n: number) => `${n} carte${n > 1 ? 's' : ''}`;
@@ -90,7 +90,7 @@ function Chapter({ ch, open, onToggle }: { ch: ChapterNode; open: boolean; onTog
 }
 
 export function DecksScreen() {
-  const { catalog } = useAppData();
+  const { catalog, settings } = useAppData();
   const subjectFold = useFold('dscg-tests-open');
   const chapterFold = useFold('dscg-tests-chapter-open');
 
@@ -103,7 +103,7 @@ export function DecksScreen() {
         const panelId = `tests-${ue.ue}`;
         // The subject's quiz shows while no chapter of it is unfolded.
         const chapterOpen = ue.chapters.some((ch) => chapterFold.isOpen(ch.deck.id));
-        const quizCount = quizCards(ue.chapters.flatMap((ch) => ch.themes.flatMap((t) => t.cards))).length;
+        const quizCount = subjectQuizCards(ue, settings.pausedDecks).length;
         return (
           <section key={ue.ue} className="panel subject">
             <SubjectHead
@@ -118,7 +118,7 @@ export function DecksScreen() {
               <ul id={panelId} className="rows">
                 {!chapterOpen && quizCount >= QUIZ_MIN && (
                   <li>
-                    <QuizLink to={`/quiz/matiere/${encodeURIComponent(ue.ue)}`} title="Faire un quiz sur toute la matière" hint={`${Math.min(quizCount, QUIZ_SIZE)} questions tirées au hasard dans tous les chapitres, avec un score`} />
+                    <QuizLink to={`/quiz/matiere/${encodeURIComponent(ue.ue)}`} title="Faire un quiz sur toute la matière" hint={`${Math.min(quizCount, QUIZ_SIZE)} questions tirées au hasard dans les chapitres actifs, avec un score`} />
                   </li>
                 )}
                 {ue.chapters.map((ch) => (
