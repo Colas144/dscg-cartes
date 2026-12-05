@@ -679,6 +679,7 @@ label.kv { cursor: pointer; }
 .subject-chevron { font-size: 20px; }
 .subject-head[aria-expanded="true"] .subject-chevron { transform: rotate(90deg); }
 .subject-chapter { font-weight: 400; }
+.subject .rows .label, .chapter-label { color: var(--bleu); }
 
 /* A chapter: its three folders. */
 .chapter-title { margin-bottom: 8px; }

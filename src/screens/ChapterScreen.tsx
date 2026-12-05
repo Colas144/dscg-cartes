@@ -38,7 +38,7 @@ export function ChapterScreen() {
   return (
     <main className="screen">
       <Link className="back" to="/matieres">‹ Matières</Link>
-      <div className="label">{chapter.ue} · {chapterLabel(chapter.chapitre)}</div>
+      <div className="label chapter-label">{chapter.ue} · {chapterLabel(chapter.chapitre)}</div>
       <h1 className="screen-title chapter-title">{chapter.titre}</h1>
       <div className="folders">
         <Folder title="Cours" hint="Bientôt disponible" />
