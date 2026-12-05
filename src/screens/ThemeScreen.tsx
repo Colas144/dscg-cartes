@@ -19,7 +19,7 @@ export function ThemeScreen() {
 
   return (
     <main className="screen" style={themeStyle(theme.couleur)}>
-      <Link className="back" to="/paquets">‹ Paquets</Link>
+      <Link className="back" to="/paquets">‹ Tests</Link>
       <header className="theme-head">
         <div className="label">{deck.ue} · {chapterLabel(deck.chapitre)} · {deck.titre}</div>
         <h1 className="screen-title">{theme.titre}</h1>

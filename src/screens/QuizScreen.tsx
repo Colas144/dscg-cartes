@@ -65,7 +65,7 @@ function QuizScreen() {
       <main className="screen">
         <h1 className="screen-title">Pas de quiz ici</h1>
         <p className="muted">Ce chapitre n’a pas encore de questions de quiz.</p>
-        <Link className="primary block" to={exit}>Retour aux paquets</Link>
+        <Link className="primary block" to={exit}>Retour aux tests</Link>
       </main>
     );
   }
@@ -104,7 +104,7 @@ function QuizScreen() {
           </>
         )}
         <button className="primary block" onClick={() => navigate(`/quiz/${deckId}`)}>Refaire un quiz</button>
-        <Link className="secondary block" to={exit}>Retour aux paquets</Link>
+        <Link className="secondary block" to={exit}>Retour aux tests</Link>
       </main>
     );
   }

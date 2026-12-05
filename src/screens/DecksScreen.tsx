@@ -15,7 +15,7 @@ export function DecksScreen() {
 
   return (
     <main className="screen">
-      <h1 className="screen-title">Paquets</h1>
+      <h1 className="screen-title">Tests</h1>
       <p className="muted small intro">Coupe l’interrupteur pour mettre un thème en pause : il ne donne plus de nouvelles cartes, mais ses révisions continuent.</p>
       {catalog.tree.map((ue) => (
         <section key={ue.ue} className="ue">
