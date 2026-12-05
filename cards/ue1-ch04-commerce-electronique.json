@@ -49,128 +49,240 @@
   {
    "id": "ue1-ch04-001",
    "theme": "commande",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce qu'un contrat conclu à distance ?",
+   "choix": [
+    "Tout contrat conclu sur internet, même entre deux professionnels",
+    "Un contrat professionnel-consommateur conclu sans présence physique simultanée, par une technique de communication à distance",
+    "Un contrat conclu en présence du professionnel, hors de son établissement",
+    "Un contrat conclu par courrier postal uniquement, à l'exclusion d'internet"
+   ],
+   "bonne": 1,
    "reponse": "Un contrat entre un professionnel et un consommateur, conclu **sans leur présence physique simultanée**, par une ou plusieurs techniques de communication à distance, dans un système organisé de vente à distance.",
    "source": "C. consom., L. 221-1"
   },
   {
    "id": "ue1-ch04-002",
    "theme": "commande",
-   "type": "regle",
+   "type": "qcm",
    "question": "Le contrat conclu sur internet échappe-t-il au droit commun des contrats ?",
+   "choix": [
+    "Oui : il relève uniquement du Code de la consommation",
+    "Oui, sauf pour la capacité des parties",
+    "Non : le droit commun s'applique, et des règles propres à la voie électronique s'y ajoutent",
+    "Non, mais seuls les contrats de plus de 120 € y sont soumis"
+   ],
+   "bonne": 2,
    "reponse": "Non. Consentement, capacité, contenu licite et certain, force obligatoire restent exigés. Le Code civil et le Code de la consommation **ajoutent** des règles propres à la voie électronique.",
    "source": "Art. 1127-1 s. ; C. consom., L. 221-1 s."
   },
   {
    "id": "ue1-ch04-003",
    "theme": "commande",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que doit indiquer celui qui propose un contrat par voie électronique, selon le Code civil ?",
+   "choix": [
+    "Son chiffre d'affaires, ses statuts et le montant de son capital",
+    "Uniquement le prix et le délai de livraison",
+    "Le nom de son hébergeur et son numéro de déclaration CNIL",
+    "Les étapes de conclusion, la correction des erreurs de saisie, les langues proposées, l'archivage, les règles professionnelles"
+   ],
+   "bonne": 3,
    "reponse": "Les étapes de conclusion, les moyens de repérer et corriger ses erreurs de saisie, les langues proposées, l'archivage éventuel du contrat, les règles professionnelles applicables.",
    "source": "Art. 1127-1"
   },
   {
    "id": "ue1-ch04-004",
    "theme": "commande",
-   "type": "regle",
+   "type": "qcm",
    "question": "Sous quelle forme le vendeur en ligne doit-il mettre ses conditions contractuelles à disposition ?",
+   "choix": [
+    "D'une manière qui permet au client de les conserver et de les reproduire (ex. : PDF)",
+    "Oralement, au téléphone, sur simple demande",
+    "Sur une page web consultable, même si elle peut être modifiée",
+    "Uniquement par lettre recommandée"
+   ],
+   "bonne": 0,
    "reponse": "D'une manière qui permet au client de les **conserver et de les reproduire**, par exemple un PDF téléchargeable.",
    "source": "Art. 1127-1"
   },
   {
    "id": "ue1-ch04-005",
    "theme": "commande",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'exige la règle du « double clic » pour qu'un contrat électronique soit valablement conclu ?",
+   "choix": [
+    "Cliquer deux fois sur le même bouton en moins de 10 secondes",
+    "Pouvoir vérifier le détail de la commande et son prix total, corriger ses erreurs, puis confirmer",
+    "Recevoir deux courriels de confirmation avant le paiement",
+    "Signer la commande avec une signature électronique qualifiée"
+   ],
+   "bonne": 1,
    "reponse": "Avant de confirmer, le client doit avoir pu **vérifier le détail de sa commande et son prix total**, et **corriger ses erreurs**. Il confirme ensuite pour exprimer son acceptation définitive.",
    "source": "Art. 1127-2"
   },
   {
    "id": "ue1-ch04-006",
    "theme": "commande",
-   "type": "regle",
+   "type": "qcm",
    "question": "Un site enregistre la commande en un clic, sans récapitulatif ni possibilité de correction. Conséquence ?",
+   "choix": [
+    "Le contrat est valable : seule une amende est encourue",
+    "Le contrat est valable dès que le client a payé",
+    "Le contrat n'est pas valablement conclu",
+    "Le contrat est valable, mais le délai de rétractation est doublé"
+   ],
+   "bonne": 2,
    "reponse": "Le contrat n'est **pas valablement conclu** : la vérification et la correction sont une condition de validité du contrat électronique.",
    "source": "Art. 1127-2"
   },
   {
    "id": "ue1-ch04-007",
    "theme": "commande",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que doit faire le vendeur en ligne une fois la commande reçue ?",
+   "choix": [
+    "L'expédier sous 48 heures, à peine de nullité",
+    "Envoyer une confirmation par lettre recommandée",
+    "Rien : la commande vaut contrat sans autre formalité",
+    "En accuser réception par voie électronique, sans délai injustifié"
+   ],
+   "bonne": 3,
    "reponse": "En **accuser réception** par voie électronique, **sans délai injustifié**.",
    "source": "Art. 1127-2"
   },
   {
    "id": "ue1-ch04-008",
    "theme": "commande",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quand une commande ou un accusé de réception électronique est-il considéré comme reçu ?",
+   "choix": [
+    "Dès que son destinataire peut y avoir accès",
+    "Quand le destinataire l'a ouvert et lu",
+    "48 heures après son envoi",
+    "Quand le destinataire en accuse réception à son tour"
+   ],
+   "bonne": 0,
    "reponse": "Dès que son destinataire **peut y avoir accès**, même s'il ne l'a pas encore lu.",
    "source": "Art. 1127-2"
   },
   {
    "id": "ue1-ch04-009",
    "theme": "commande",
-   "type": "regle",
+   "type": "qcm",
    "question": "Deux sociétés concluent un contrat sur une plateforme en ligne. Peuvent-elles écarter les règles du double clic et d'information ?",
+   "choix": [
+    "Non : ces règles sont d'ordre public pour tous",
+    "Oui : entre professionnels, une convention peut y déroger",
+    "Oui, mais seulement pour un contrat de moins de 120 €",
+    "Non, sauf autorisation de la DGCCRF"
+   ],
+   "bonne": 1,
    "reponse": "Oui : **entre professionnels**, une convention peut y déroger. Jamais face à un consommateur.",
    "source": "Art. 1127-3"
   },
   {
    "id": "ue1-ch04-010",
    "theme": "commande",
-   "type": "regle",
+   "type": "qcm",
    "question": "Un contrat conclu uniquement par échange de courriels est-il soumis au double clic ?",
+   "choix": [
+    "Oui, comme tout contrat conclu par voie électronique",
+    "Non, mais seulement s'il est conclu entre professionnels",
+    "Non : les contrats conclus exclusivement par courriels y échappent",
+    "Oui, sauf si son montant est inférieur à 120 €"
+   ],
+   "bonne": 2,
    "reponse": "Non : les contrats conclus **exclusivement par courriels** échappent aux informations sur les étapes et au double clic.",
    "source": "Art. 1127-3"
   },
   {
    "id": "ue1-ch04-011",
    "theme": "commande",
-   "type": "regle",
+   "type": "qcm",
    "question": "Avant la commande en ligne, que doit rappeler le professionnel au consommateur ?",
+   "choix": [
+    "Ses marges et le coût d'achat du produit",
+    "Uniquement le prix TTC",
+    "Le nom du transporteur et le numéro de suivi du colis",
+    "Les caractéristiques essentielles, le prix, la durée du contrat et la durée minimale d'engagement"
+   ],
+   "bonne": 3,
    "reponse": "Les **caractéristiques essentielles**, le **prix**, la **durée** du contrat et, s'il y a lieu, la durée minimale d'engagement. De façon lisible et compréhensible.",
    "source": "C. consom., L. 221-14"
   },
   {
    "id": "ue1-ch04-012",
    "theme": "commande",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que doit indiquer le bouton qui valide une commande en ligne d'un consommateur ?",
+   "choix": [
+    "« Commande avec obligation de paiement » ou une formule analogue sans ambiguïté",
+    "« Valider » ou « Continuer »",
+    "« J'accepte les CGV »",
+    "Aucune mention imposée : seul le prix doit apparaître"
+   ],
+   "bonne": 0,
    "reponse": "Une mention claire : « **commande avec obligation de paiement** » ou une formule analogue, sans ambiguïté. Le consommateur doit reconnaître explicitement qu'il s'engage à payer.",
    "source": "C. consom., L. 221-14"
   },
   {
    "id": "ue1-ch04-013",
    "theme": "commande",
-   "type": "regle",
+   "type": "qcm",
    "question": "Un bouton « Continuer » ou « Valider » suffit-il à engager le consommateur à payer ?",
+   "choix": [
+    "Oui, si le prix total figure sur la page",
+    "Non : il faut « Payer », « Commander et payer » ou une formule analogue",
+    "Oui, si le client a coché la case des CGV",
+    "Non : il faut une signature électronique"
+   ],
+   "bonne": 1,
    "reponse": "Non : il ne lui fait pas comprendre que le clic déclenche un paiement. Il faut « Payer », « Commander et payer » ou une formule analogue.",
    "source": "C. consom., L. 221-14"
   },
   {
    "id": "ue1-ch04-014",
    "theme": "commande",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quand le site doit-il afficher les moyens de paiement acceptés et les restrictions de livraison ?",
+   "choix": [
+    "Dans le courriel de confirmation de la commande",
+    "Au moment de la livraison",
+    "Au plus tard au début du processus de commande",
+    "Seulement si le client le demande"
+   ],
+   "bonne": 2,
    "reponse": "Clairement et lisiblement, **au plus tard au début du processus de commande**.",
    "source": "C. consom., L. 221-14"
   },
   {
    "id": "ue1-ch04-015",
    "theme": "commande",
-   "type": "regle",
+   "type": "qcm",
    "question": "Dans un contrat à distance, quelles informations le professionnel ajoute-t-il aux informations générales dues à tout consommateur ?",
+   "choix": [
+    "Son chiffre d'affaires et le nombre de ses salariés",
+    "La liste de ses fournisseurs et de ses transporteurs",
+    "Le taux de marge appliqué à chaque produit",
+    "Le droit de rétractation (conditions, délai, formulaire) ou son absence, le coût du renvoi, ses coordonnées complètes"
+   ],
+   "bonne": 3,
    "reponse": "L'existence du **droit de rétractation** (conditions, délai, formulaire type) ou son absence, le coût du renvoi du bien à la charge du consommateur, et ses coordonnées complètes.",
    "source": "C. consom., L. 221-5"
   },
   {
    "id": "ue1-ch04-016",
    "theme": "commande",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelle sanction encourt le professionnel qui manque aux obligations d'information, de bouton de paiement ou de confirmation du contrat à distance ?",
+   "choix": [
+    "Une amende administrative de 15 000 € au plus (personne physique) ou 75 000 € (personne morale)",
+    "Une amende administrative de 3 000 € (personne physique) ou 15 000 € (personne morale)",
+    "Un an d'emprisonnement et 75 000 € d'amende",
+    "La nullité automatique de tous ses contrats"
+   ],
+   "bonne": 0,
    "reponse": "Une **amende administrative** (DGCCRF) de 15 000 € au plus pour une personne physique, 75 000 € pour une personne morale. S'y ajoutent les sanctions civiles propres à chaque règle.",
    "source": "C. consom., L. 242-10"
   },
@@ -193,24 +305,45 @@
   {
    "id": "ue1-ch04-019",
    "theme": "preuve",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelle est la valeur d'un écrit électronique comme preuve ?",
+   "choix": [
+    "Une force probante moindre : un simple commencement de preuve",
+    "Aucune valeur sans signature qualifiée",
+    "Une force probante supérieure à celle de l'écrit papier",
+    "La même force probante que l'écrit papier, si l'auteur est identifié et l'intégrité garantie"
+   ],
+   "bonne": 3,
    "reponse": "La **même force probante** que l'écrit papier, si l'on peut identifier la personne dont il émane et s'il est conservé de façon à en garantir l'**intégrité**.",
    "source": "Art. 1366"
   },
   {
    "id": "ue1-ch04-020",
    "theme": "preuve",
-   "type": "regle",
+   "type": "qcm",
    "question": "À quoi sert la signature d'un acte ?",
+   "choix": [
+    "Elle identifie son auteur et manifeste son consentement aux obligations de l'acte",
+    "Elle rend l'acte authentique",
+    "Elle donne à l'acte une date certaine",
+    "Elle est une condition de validité de tout contrat"
+   ],
+   "bonne": 0,
    "reponse": "Elle **identifie** son auteur et **manifeste son consentement** aux obligations qui découlent de l'acte.",
    "source": "Art. 1367"
   },
   {
    "id": "ue1-ch04-021",
    "theme": "preuve",
-   "type": "regle",
+   "type": "qcm",
    "question": "À quelle condition une signature électronique est-elle valable ?",
+   "choix": [
+    "Être certifiée par un notaire",
+    "Reposer sur un procédé fiable d'identification garantissant son lien avec l'acte",
+    "Être une signature qualifiée au sens du règlement eIDAS",
+    "Être doublée d'une signature manuscrite"
+   ],
+   "bonne": 1,
    "reponse": "Elle doit reposer sur un **procédé fiable d'identification** garantissant son **lien avec l'acte** auquel elle s'attache.",
    "source": "Art. 1367"
   },
@@ -225,16 +358,30 @@
   {
    "id": "ue1-ch04-023",
    "theme": "preuve",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quand la fiabilité d'une signature électronique est-elle présumée ?",
+   "choix": [
+    "Quand c'est une signature avancée",
+    "Toujours, dès qu'elle est électronique",
+    "Jamais : il faut toujours prouver la fiabilité",
+    "Quand c'est une signature qualifiée"
+   ],
+   "bonne": 3,
    "reponse": "Quand c'est une signature **qualifiée**. La présomption tombe devant la preuve contraire.",
    "source": "Art. 1367 ; décret 2017-1416 du 28 sept. 2017, art. 1er"
   },
   {
    "id": "ue1-ch04-024",
    "theme": "preuve",
-   "type": "regle",
+   "type": "qcm",
    "question": "Une signature électronique simple (case cochée, signature scannée) est-elle sans valeur ?",
+   "choix": [
+    "Non : elle est recevable, mais celui qui l'invoque doit prouver la fiabilité du procédé",
+    "Oui : seule la signature qualifiée est recevable",
+    "Non : elle vaut autant qu'une signature qualifiée",
+    "Oui, sauf entre professionnels"
+   ],
+   "bonne": 0,
    "reponse": "Non, elle est recevable. Mais faute de présomption, **celui qui l'invoque doit prouver** la fiabilité du procédé.",
    "source": "Art. 1367 ; règl. eIDAS, art. 25"
   },
@@ -249,128 +396,240 @@
   {
    "id": "ue1-ch04-026",
    "theme": "apres",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quand le professionnel doit-il confirmer au consommateur un contrat conclu à distance ?",
+   "choix": [
+    "Par téléphone, dans les 30 jours suivant la livraison",
+    "Sur le site, au moment de la commande, sans autre envoi",
+    "Sur support durable, au plus tard à la livraison du bien ou avant le début du service",
+    "Par lettre recommandée, dans les 8 jours de la commande"
+   ],
+   "bonne": 2,
    "reponse": "Sur un **support durable**, dans un délai raisonnable, **au plus tard à la livraison** du bien ou **avant le début** du service. Avec le formulaire type de rétractation s'il y a lieu.",
    "source": "C. consom., L. 221-13"
   },
   {
    "id": "ue1-ch04-027",
    "theme": "apres",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce qu'un support durable ?",
+   "choix": [
+    "Toute page du site du vendeur, même modifiable",
+    "Uniquement un document papier signé",
+    "Un support que le vendeur conserve au moins 10 ans",
+    "Un instrument qui permet de stocker des informations personnellement adressées et de les reproduire à l'identique (courriel, PDF)"
+   ],
+   "bonne": 3,
    "reponse": "Tout instrument qui permet de **stocker** des informations personnellement adressées, de s'y reporter et de les **reproduire à l'identique**. Ex. : courriel, PDF ; pas une page web modifiable.",
    "source": "C. consom., art. liminaire"
   },
   {
    "id": "ue1-ch04-028",
    "theme": "apres",
-   "type": "regle",
+   "type": "qcm",
    "question": "Le site n'a donné aucune date de livraison. Quand doit-il livrer ?",
+   "choix": [
+    "Sans retard injustifié, au plus tard 30 jours après la conclusion du contrat",
+    "Au plus tard 14 jours après la conclusion du contrat",
+    "Au plus tard 7 jours après la conclusion du contrat",
+    "Jamais : faute de date, le contrat est nul"
+   ],
+   "bonne": 0,
    "reponse": "Sans retard injustifié et **au plus tard 30 jours** après la conclusion du contrat.",
    "source": "C. consom., L. 216-1"
   },
   {
    "id": "ue1-ch04-029",
    "theme": "apres",
-   "type": "regle",
+   "type": "qcm",
    "question": "Le bien commandé en ligne n'est pas livré à la date prévue. Comment le consommateur peut-il sortir du contrat ?",
+   "choix": [
+    "Il résout immédiatement le contrat dans tous les cas, sans injonction préalable",
+    "Il enjoint de livrer dans un délai supplémentaire raisonnable, puis résout le contrat par écrit faute de livraison",
+    "Il doit saisir le juge pour faire prononcer la résolution",
+    "Il ne peut que se rétracter dans les 14 jours"
+   ],
+   "bonne": 1,
    "reponse": "Il enjoint au professionnel de livrer dans un **délai supplémentaire raisonnable** ; faute de livraison, il **résout** le contrat par écrit. Résolution immédiate si la date était essentielle. Remboursement sous 14 jours.",
    "source": "C. consom., L. 216-6, L. 216-7"
   },
   {
    "id": "ue1-ch04-030",
    "theme": "apres",
-   "type": "regle",
+   "type": "qcm",
    "question": "Un contrat en ligne d'au moins 120 € : quelle obligation de conservation pèse sur le professionnel ?",
+   "choix": [
+    "Le conserver 5 ans, sans obligation d'accès",
+    "Le conserver 2 ans, durée de la garantie légale",
+    "Conserver l'écrit 10 ans et en garantir l'accès au consommateur",
+    "Aucune : la conservation incombe au consommateur"
+   ],
+   "bonne": 2,
    "reponse": "Conserver l'écrit qui constate le contrat **10 ans** et en garantir l'**accès** au consommateur à tout moment, sur demande.",
    "source": "C. consom., L. 213-1, D. 213-1"
   },
   {
    "id": "ue1-ch04-031",
    "theme": "apres",
-   "type": "regle",
+   "type": "qcm",
    "question": "D'où part le délai de conservation de 10 ans d'un contrat en ligne ?",
+   "choix": [
+    "Toujours de la date de la commande",
+    "Toujours de la fin du délai de rétractation",
+    "Du premier paiement",
+    "De la conclusion si la livraison est immédiate ; sinon, 10 ans à compter de la livraison ou de l'exécution"
+   ],
+   "bonne": 3,
    "reponse": "De la conclusion si la livraison est immédiate. Sinon, conservation jusqu'à la livraison ou l'exécution, **puis 10 ans** à compter de celle-ci.",
    "source": "C. consom., D. 213-1, D. 213-2"
   },
   {
    "id": "ue1-ch04-032",
    "theme": "apres",
-   "type": "regle",
+   "type": "qcm",
    "question": "Le défaut de conservation d'un contrat en ligne de 500 € entraîne-t-il sa nullité ?",
+   "choix": [
+    "Non : l'écrit n'est pas une condition de validité ; la conservation sert la preuve",
+    "Oui : au-delà de 120 €, l'écrit est une condition de validité",
+    "Oui, si le consommateur le demande",
+    "Non, mais le prix est réduit de moitié"
+   ],
+   "bonne": 0,
    "reponse": "Non : l'écrit n'est **pas une condition de validité** de la vente (consensualisme). La conservation est une obligation du professionnel, qui sert la preuve.",
    "source": "Art. 1172 ; C. consom., L. 213-1"
   },
   {
    "id": "ue1-ch04-033",
    "theme": "apres",
-   "type": "regle",
+   "type": "qcm",
    "question": "Comment le consommateur exerce-t-il son droit de rétractation ?",
+   "choix": [
+    "Uniquement par lettre recommandée avec accusé de réception",
+    "Par le formulaire type, toute déclaration dénuée d'ambiguïté ou la fonctionnalité de rétractation du site",
+    "En renvoyant simplement le colis, sans rien déclarer",
+    "Uniquement par le formulaire type du professionnel"
+   ],
+   "bonne": 1,
    "reponse": "Avant la fin du délai, par le **formulaire type** ou toute autre **déclaration dénuée d'ambiguïté**, et, pour un contrat conclu en ligne, par la **fonctionnalité de rétractation** du site. Il prouve l'avoir exercé.",
    "source": "C. consom., L. 221-21, L. 221-22"
   },
   {
    "id": "ue1-ch04-034",
    "theme": "apres",
-   "type": "regle",
+   "type": "qcm",
    "question": "Depuis le 19 juin 2026, que doit proposer un site marchand pour la rétractation ?",
+   "choix": [
+    "Un numéro de téléphone surtaxé dédié",
+    "Un formulaire papier à imprimer et à poster",
+    "Une fonctionnalité de rétractation en ligne, gratuite, accessible pendant tout le délai",
+    "Rien de nouveau : un simple courriel au service client suffit"
+   ],
+   "bonne": 2,
    "reponse": "Une **fonctionnalité de rétractation** en ligne, **gratuite**, facile d'accès pendant tout le délai, avec un accusé de réception sur support durable.",
    "source": "C. consom., L. 221-21 (ord. 2026-2 du 5 janv. 2026)"
   },
   {
    "id": "ue1-ch04-035",
    "theme": "apres",
-   "type": "regle",
+   "type": "qcm",
    "question": "Après sa rétractation, dans quel délai le consommateur renvoie-t-il le bien ?",
+   "choix": [
+    "Au plus tard 30 jours après avoir communiqué sa décision",
+    "Au plus tard 7 jours après avoir communiqué sa décision",
+    "Le jour même où il communique sa décision",
+    "Au plus tard 14 jours après avoir communiqué sa décision"
+   ],
+   "bonne": 3,
    "reponse": "Au plus tard **14 jours** après avoir communiqué sa décision, sauf si le professionnel propose de venir le chercher.",
    "source": "C. consom., L. 221-23"
   },
   {
    "id": "ue1-ch04-036",
    "theme": "apres",
-   "type": "regle",
+   "type": "qcm",
    "question": "Le professionnel peut-il attendre avant de rembourser un bien dont le consommateur s'est rétracté ?",
+   "choix": [
+    "Oui : jusqu'à récupération du bien ou preuve de son expédition, la première des deux dates",
+    "Non : il rembourse immédiatement, même sans avoir le bien",
+    "Oui : pendant 30 jours après avoir reçu le bien",
+    "Oui : jusqu'à la fin de la garantie légale"
+   ],
+   "bonne": 0,
    "reponse": "Oui : jusqu'à **récupération du bien** ou jusqu'à la **preuve de son expédition**, la date retenue étant la première des deux.",
    "source": "C. consom., L. 221-24"
   },
   {
    "id": "ue1-ch04-037",
    "theme": "apres",
-   "type": "regle",
+   "type": "qcm",
    "question": "Le consommateur qui se rétracte répond-il de l'usure du bien ?",
+   "choix": [
+    "Non, jamais : la rétractation est sans aucun frais",
+    "Oui, de la dépréciation due à des manipulations autres que celles nécessaires pour tester le bien",
+    "Oui, de toute dépréciation, même due à un simple essai",
+    "Seulement si le bien vaut plus de 120 €"
+   ],
+   "bonne": 1,
    "reponse": "Oui, de la **dépréciation** due à des manipulations autres que celles nécessaires pour établir sa nature, ses caractéristiques et son bon fonctionnement.",
    "source": "C. consom., L. 221-23"
   },
   {
    "id": "ue1-ch04-038",
    "theme": "apres",
-   "type": "regle",
+   "type": "qcm",
    "question": "Un service commencé, à la demande expresse du consommateur, pendant le délai de rétractation : que doit-il s'il se rétracte ensuite ?",
+   "choix": [
+    "Le prix total du service",
+    "Rien du tout",
+    "Un montant proportionnel au service fourni jusqu'à sa rétractation",
+    "Une indemnité forfaitaire de 10 % du prix"
+   ],
+   "bonne": 2,
    "reponse": "Un montant **proportionnel** au service fourni jusqu'à sa rétractation.",
    "source": "C. consom., L. 221-25"
   },
   {
    "id": "ue1-ch04-039",
    "theme": "apres",
-   "type": "regle",
+   "type": "qcm",
    "question": "Un consommateur télécharge un jeu vidéo acheté en ligne. Peut-il se rétracter ?",
+   "choix": [
+    "Oui, toujours, dans les 14 jours",
+    "Oui, si le jeu ne lui plaît pas",
+    "Non, seulement s'il l'a payé plus de 50 €",
+    "Non, si le téléchargement a commencé avec son accord exprès et sa renonciation à la rétractation"
+   ],
+   "bonne": 3,
    "reponse": "Non, si le téléchargement a commencé avec son **accord préalable exprès** et sa **renonciation** au droit de rétractation (contenu numérique sans support matériel).",
    "source": "C. consom., L. 221-28, 13°"
   },
   {
    "id": "ue1-ch04-040",
    "theme": "apres",
-   "type": "regle",
+   "type": "qcm",
    "question": "Une société commande en ligne des fournitures pour son activité. A-t-elle un droit de rétractation ?",
+   "choix": [
+    "Non : à distance, la rétractation protège le seul consommateur",
+    "Oui, si elle compte 5 salariés au plus",
+    "Oui, comme tout acheteur en ligne",
+    "Oui, si la commande dépasse 120 €"
+   ],
+   "bonne": 0,
    "reponse": "Non : à distance, la rétractation protège le seul **consommateur**. L'extension aux petites entreprises (5 salariés au plus) vise seulement les contrats **hors établissement**.",
    "source": "C. consom., L. 221-3, L. 221-18"
   },
   {
    "id": "ue1-ch04-041",
    "theme": "apres",
-   "type": "regle",
+   "type": "qcm",
    "question": "Un abonnement souscrit en ligne : comment le consommateur doit-il pouvoir le résilier ?",
+   "choix": [
+    "Uniquement par lettre recommandée",
+    "Par une fonctionnalité gratuite de résiliation en ligne, facile d'accès",
+    "Uniquement par téléphone, auprès du service client",
+    "Uniquement à l'échéance annuelle, avec un préavis de 3 mois"
+   ],
+   "bonne": 1,
    "reponse": "Par une **fonctionnalité gratuite** de résiliation en ligne (« résilier votre contrat »), facile d'accès. Le professionnel confirme la réception et la date de fin. Sanction : amende administrative.",
    "source": "C. consom., L. 215-1-1"
   },
@@ -385,112 +644,210 @@
   {
    "id": "ue1-ch04-043",
    "theme": "domaine",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce qu'un nom de domaine ?",
+   "choix": [
+    "Une marque déposée à l'INPI pour un usage sur internet",
+    "L'adresse IP numérique du serveur",
+    "Le nom commercial inscrit au RCS",
+    "L'adresse lisible d'un site, qui correspond à une adresse IP (ex. : « entreprise.fr »)"
+   ],
+   "bonne": 3,
    "reponse": "L'**adresse lisible** d'un site internet, qui correspond à une adresse IP. Il comporte un nom et une extension : « entreprise.fr ».",
    "source": "CPCE, L. 45"
   },
   {
    "id": "ue1-ch04-044",
    "theme": "domaine",
-   "type": "regle",
+   "type": "qcm",
    "question": "Selon quelle règle un nom de domaine est-il attribué ?",
+   "choix": [
+    "Premier arrivé, premier servi, pour une durée renouvelable",
+    "Priorité au titulaire de la marque la plus ancienne",
+    "Tirage au sort entre les demandeurs",
+    "Enchères : au plus offrant"
+   ],
+   "bonne": 0,
    "reponse": "**Premier arrivé, premier servi**, auprès d'un bureau d'enregistrement, pour une durée renouvelable. Un même nom ne peut avoir qu'un titulaire par extension. Pour le « .fr » : l'**AFNIC**.",
    "source": "CPCE, L. 45-1 s."
   },
   {
    "id": "ue1-ch04-045",
    "theme": "domaine",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quand un nom de domaine en « .fr » peut-il être refusé ou supprimé ?",
+   "choix": [
+    "Seulement s'il contient un mot grossier",
+    "S'il risque de porter atteinte à un droit de propriété intellectuelle ou de la personnalité, sauf intérêt légitime et bonne foi",
+    "Jamais : premier arrivé, premier servi",
+    "Dès qu'un concurrent le conteste"
+   ],
+   "bonne": 1,
    "reponse": "Notamment s'il risque de porter atteinte à un **droit de propriété intellectuelle** ou de la **personnalité**, sauf si le demandeur a un **intérêt légitime** et agit de **bonne foi**.",
    "source": "CPCE, L. 45-2"
   },
   {
    "id": "ue1-ch04-046",
    "theme": "domaine",
-   "type": "regle",
+   "type": "qcm",
    "question": "Comment le titulaire d'une marque obtient-il la suppression ou le transfert d'un nom de domaine « .fr » qui la reprend ?",
+   "choix": [
+    "Uniquement auprès de l'INPI",
+    "Uniquement devant le tribunal correctionnel",
+    "Auprès de l'AFNIC (procédure extrajudiciaire, rapide) ou devant le juge",
+    "Auprès de la CNIL"
+   ],
+   "bonne": 2,
    "reponse": "Auprès de l'**AFNIC** (procédure extrajudiciaire, rapide) ou devant le juge, s'il démontre son intérêt à agir et une atteinte sans intérêt légitime ni bonne foi du titulaire.",
    "source": "CPCE, L. 45-6"
   },
   {
    "id": "ue1-ch04-047",
    "theme": "domaine",
-   "type": "regle",
+   "type": "qcm",
    "question": "Enregistrer un nom de domaine donne-t-il un droit opposable au titulaire d'une marque antérieure ?",
+   "choix": [
+    "Oui : premier arrivé, premier servi",
+    "Oui, si le nom de domaine est en « .com »",
+    "Oui, si le titulaire paie chaque année le renouvellement",
+    "Non : l'enregistrement ne neutralise pas les droits antérieurs"
+   ],
+   "bonne": 3,
    "reponse": "Non. L'enregistrement ne neutralise pas les **droits antérieurs** : il faut faire une recherche d'antériorité avant de choisir son nom.",
    "source": "CPI, L. 713-2 ; CPCE, L. 45-2"
   },
   {
    "id": "ue1-ch04-048",
    "theme": "domaine",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce qu'une marque ?",
+   "choix": [
+    "Un signe qui distingue les produits ou services d'une personne de ceux d'autres personnes",
+    "Le nom officiel d'une société, inscrit au RCS",
+    "Une création originale protégée sans dépôt",
+    "L'adresse d'un site internet"
+   ],
+   "bonne": 0,
    "reponse": "Un signe servant à **distinguer** les produits ou services d'une personne de ceux d'autres personnes, et représentable clairement et précisément dans le registre.",
    "source": "CPI, L. 711-1"
   },
   {
    "id": "ue1-ch04-049",
    "theme": "domaine",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelles conditions un signe doit-il remplir pour être déposé comme marque ?",
+   "choix": [
+    "Être original, nouveau et inventif",
+    "Être distinctif, licite et disponible",
+    "Être déposé, publié et exploité depuis 5 ans",
+    "Être distinctif, original et inscrit au RCS"
+   ],
+   "bonne": 1,
    "reponse": "Être **distinctif** (pas le nom générique du produit), **licite** (ni trompeur ni contraire à l'ordre public) et **disponible** (pas de droit antérieur).",
    "source": "CPI, L. 711-2, L. 711-3"
   },
   {
    "id": "ue1-ch04-050",
    "theme": "domaine",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que confère l'enregistrement d'une marque à l'INPI, et pour combien de temps ?",
+   "choix": [
+    "Un droit exclusif pour tous produits, 20 ans non renouvelables",
+    "Un droit exclusif pendant la vie du déposant plus 70 ans",
+    "Un droit exclusif pour les produits et services désignés, 10 ans renouvelables indéfiniment",
+    "Un droit exclusif de 5 ans, renouvelable une fois"
+   ],
+   "bonne": 2,
    "reponse": "Un **droit exclusif** d'exploitation pour les produits et services désignés, pendant **10 ans**, renouvelable indéfiniment.",
    "source": "CPI, L. 712-1, L. 713-1"
   },
   {
    "id": "ue1-ch04-051",
    "theme": "domaine",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce que le principe de spécialité de la marque ?",
+   "choix": [
+    "La marque est protégée pour tous les produits et services",
+    "La marque n'est protégée que dans la ville de son titulaire",
+    "La marque n'est protégée que pour les produits effectivement vendus",
+    "La marque n'est protégée que pour les produits et services désignés et similaires, sauf marque renommée"
+   ],
+   "bonne": 3,
    "reponse": "La marque n'est protégée que pour les **produits et services désignés** au dépôt et ceux similaires. Exception : la **marque renommée**, protégée au-delà.",
    "source": "CPI, L. 713-2, L. 713-3"
   },
   {
    "id": "ue1-ch04-052",
    "theme": "domaine",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quand l'usage d'un nom de domaine constitue-t-il une contrefaçon de marque ?",
+   "choix": [
+    "Usage sans autorisation d'un signe identique pour des produits identiques, ou similaire avec risque de confusion",
+    "Seulement si le site vend exactement les mêmes produits que la marque",
+    "Seulement si le nom de domaine est en « .fr »",
+    "Seulement si le titulaire du nom n'a aucune activité"
+   ],
+   "bonne": 0,
    "reponse": "Usage, dans la vie des affaires et sans autorisation, d'un signe **identique** pour des produits identiques, ou **similaire** avec un **risque de confusion**. Sanction : interdiction, dommages-intérêts, transfert ou suppression du nom.",
    "source": "CPI, L. 713-2, L. 716-4"
   },
   {
    "id": "ue1-ch04-053",
    "theme": "domaine",
-   "type": "regle",
+   "type": "qcm",
    "question": "À quelle condition une création est-elle protégée par le droit d'auteur ?",
+   "choix": [
+    "Être déposée à l'INPI",
+    "Être une œuvre de l'esprit originale ; aucun dépôt n'est exigé",
+    "Être nouvelle et susceptible d'application industrielle",
+    "Avoir demandé un investissement substantiel"
+   ],
+   "bonne": 1,
    "reponse": "Être une **œuvre de l'esprit originale** : une forme qui porte l'empreinte de la personnalité de son auteur. Aucun dépôt : le droit naît du seul fait de la création.",
    "source": "CPI, L. 111-1, L. 112-1"
   },
   {
    "id": "ue1-ch04-054",
    "theme": "domaine",
-   "type": "regle",
+   "type": "qcm",
    "question": "Un gros investissement financier suffit-il à protéger une création par le droit d'auteur ?",
+   "choix": [
+    "Oui, au-delà de 100 000 €",
+    "Oui, si l'investissement est prouvé par des factures",
+    "Non : seule l'originalité compte",
+    "Oui, s'il s'agit d'un logiciel"
+   ],
+   "bonne": 2,
    "reponse": "Non : seule l'**originalité** compte. Ni le mérite, ni le coût, ni le travail fourni ne suffisent.",
    "source": "CPI, L. 112-1"
   },
   {
    "id": "ue1-ch04-055",
    "theme": "domaine",
-   "type": "regle",
+   "type": "qcm",
    "question": "Combien de temps durent les droits d'auteur ?",
+   "choix": [
+    "Patrimoniaux : 10 ans renouvelables ; moraux : vie de l'auteur",
+    "Patrimoniaux et moraux : vie de l'auteur + 50 ans",
+    "Patrimoniaux : perpétuels ; moraux : vie de l'auteur + 70 ans",
+    "Patrimoniaux : vie de l'auteur + 70 ans ; moraux : perpétuels"
+   ],
+   "bonne": 3,
    "reponse": "Droits **patrimoniaux** (exploiter, céder) : la vie de l'auteur plus **70 ans**. Droits **moraux** (paternité, respect de l'œuvre) : perpétuels, inaliénables.",
    "source": "CPI, L. 121-1, L. 123-1"
   },
   {
    "id": "ue1-ch04-056",
    "theme": "domaine",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelles sont les conditions de l'action en concurrence déloyale ?",
+   "choix": [
+    "Une faute, un préjudice et un lien de causalité",
+    "Un droit privatif (marque, droit d'auteur) et une atteinte à ce droit",
+    "Une infraction pénale et l'intention de nuire",
+    "Un risque de confusion et une marque déposée"
+   ],
+   "bonne": 0,
    "reponse": "Une **faute** (acte contraire aux usages loyaux du commerce), un **préjudice**, un **lien de causalité**. Elle protège même sans droit privatif (marque, droit d'auteur).",
    "source": "Art. 1240"
   },
@@ -505,32 +862,60 @@
   {
    "id": "ue1-ch04-058",
    "theme": "domaine",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce que le parasitisme économique ?",
+   "choix": [
+    "Imiter les signes d'un concurrent pour créer une confusion dans l'esprit des clients",
+    "Dénigrer un concurrent auprès de la clientèle",
+    "Se placer dans le sillage d'autrui pour profiter, sans rien dépenser, de ses efforts ou de sa notoriété",
+    "Débaucher massivement les salariés d'un concurrent"
+   ],
+   "bonne": 2,
    "reponse": "Se placer **dans le sillage** d'un autre pour profiter, sans rien dépenser, de ses efforts, de son savoir-faire, de sa notoriété ou de ses investissements.",
    "source": "Art. 1240 ; jurisprudence"
   },
   {
    "id": "ue1-ch04-059",
    "theme": "domaine",
-   "type": "regle",
+   "type": "qcm",
    "question": "Le parasitisme suppose-t-il un risque de confusion ou une situation de concurrence ?",
+   "choix": [
+    "Les deux : un risque de confusion et une situation de concurrence",
+    "Un risque de confusion seulement",
+    "Une situation de concurrence seulement",
+    "Ni l'un ni l'autre : il faut une valeur économique individualisée et la volonté de se placer dans le sillage d'autrui"
+   ],
+   "bonne": 3,
    "reponse": "Non, ni l'un ni l'autre. Il faut une **valeur économique individualisée** et la **volonté** de se placer dans le sillage d'autrui.",
    "source": "Art. 1240 ; Com., 26 juin 2024"
   },
   {
    "id": "ue1-ch04-060",
    "theme": "domaine",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que retient la chambre commerciale le 26 juin 2024 sur le parasitisme ?",
+   "choix": [
+    "La victime doit d'abord identifier la valeur économique individualisée, puis prouver la volonté du tiers",
+    "Le parasitisme exige désormais un risque de confusion",
+    "Le parasitisme n'est sanctionné qu'entre concurrents",
+    "La victime doit être titulaire d'une marque"
+   ],
+   "bonne": 0,
    "reponse": "Celui qui se dit victime doit d'abord **identifier la valeur économique individualisée** qu'il invoque, puis prouver la volonté du tiers de s'inscrire dans son sillage.",
    "source": "Com., 26 juin 2024, n° 23-13.535 et n° 22-17.647"
   },
   {
    "id": "ue1-ch04-061",
    "theme": "domaine",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que retient la chambre commerciale le 26 mars 2025 (Meta c/ Cargo Media, « Facebook ») ?",
+   "choix": [
+    "Contrefaçon et concurrence déloyale ne se cumulent jamais pour un même acte",
+    "Un même acte peut être contrefaçon et concurrence déloyale s'il atteint aussi le nom commercial ou le nom de domaine",
+    "La concurrence déloyale absorbe toujours la contrefaçon",
+    "Le même préjudice est indemnisé deux fois"
+   ],
+   "bonne": 1,
    "reponse": "Un même acte peut être à la fois une **contrefaçon de marque** et une **concurrence déloyale** s'il atteint aussi le nom commercial ou le nom de domaine. Préjudice distinct réparé, sans double indemnisation.",
    "source": "Com., 26 mars 2025, n° 23-13.589"
   },
@@ -561,104 +946,195 @@
   {
    "id": "ue1-ch04-065",
    "theme": "site",
-   "type": "regle",
+   "type": "qcm",
    "question": "Entre professionnels, quand le vendeur doit-il communiquer ses conditions générales de vente ?",
+   "choix": [
+    "Seulement si l'acheteur commande plus de 10 000 €",
+    "À tout acheteur professionnel qui les demande, sur support durable",
+    "Jamais : elles sont confidentielles",
+    "Uniquement à ses distributeurs exclusifs"
+   ],
+   "bonne": 1,
    "reponse": "À **tout acheteur professionnel qui les demande**, sur support durable. Elles sont le **socle unique** de la négociation commerciale. Refus : amende administrative (15 000 € / 75 000 €).",
    "source": "C. com., L. 441-1"
   },
   {
    "id": "ue1-ch04-066",
    "theme": "site",
-   "type": "regle",
+   "type": "qcm",
    "question": "Un lien « CGV » en bas de page suffit-il à les rendre opposables à l'acheteur en ligne ?",
+   "choix": [
+    "Oui, toujours",
+    "Non : il faut une signature électronique qualifiée",
+    "Pas forcément : il faut prouver que l'acheteur les a connues et acceptées",
+    "Oui, si le lien est écrit en gras"
+   ],
+   "bonne": 2,
    "reponse": "Pas forcément : il faut prouver qu'il les a **connues et acceptées**. Bonne pratique : une **case non précochée** « J'accepte les CGV », avec un lien accessible avant la commande.",
    "source": "Art. 1119, 1127-1"
   },
   {
    "id": "ue1-ch04-067",
    "theme": "site",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelle différence entre CGV et CGU ?",
+   "choix": [
+    "Aucune : ce sont deux noms pour la même chose",
+    "CGV : entre professionnels ; CGU : avec les consommateurs",
+    "CGV : obligatoires ; CGU : interdites aux sites marchands",
+    "CGV : conditions de la vente (prix, livraison, garanties) ; CGU : règles d'utilisation du service"
+   ],
+   "bonne": 3,
    "reponse": "**CGV** : les conditions d'une vente ou d'une prestation (prix, livraison, garanties).\n**CGU** : les règles d'utilisation d'un service ou d'une plateforme (compte, comportements interdits, modération). Un site peut avoir les deux.",
    "source": "Cours"
   },
   {
    "id": "ue1-ch04-068",
    "theme": "site",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce qu'un hébergeur ?",
+   "choix": [
+    "Le prestataire qui stocke des contenus fournis par des utilisateurs, sans les choisir ni les contrôler",
+    "Celui qui détermine ou contrôle le contenu publié",
+    "Le fournisseur d'accès à internet",
+    "Le bureau d'enregistrement des noms de domaine"
+   ],
+   "bonne": 0,
    "reponse": "Le prestataire qui **stocke** des contenus fournis par des utilisateurs, sans les choisir ni les contrôler. Ex. : une plateforme d'annonces, un forum, un service de stockage.",
    "source": "LCEN, art. 6 ; règl. (UE) 2022/2065 (DSA), art. 3"
   },
   {
    "id": "ue1-ch04-069",
    "theme": "site",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce qu'un éditeur de site ?",
+   "choix": [
+    "Le prestataire qui stocke des contenus sans les contrôler",
+    "Celui qui détermine ou contrôle le contenu publié",
+    "Le fournisseur d'accès à internet",
+    "Le développeur qui a programmé le site"
+   ],
+   "bonne": 1,
    "reponse": "Celui qui **détermine ou contrôle** le contenu publié : il choisit ce qui est mis en ligne. Ex. : l'entreprise qui rédige les articles de son blog.",
    "source": "LCEN ; jurisprudence"
   },
   {
    "id": "ue1-ch04-070",
    "theme": "site",
-   "type": "regle",
+   "type": "qcm",
    "question": "À quelles conditions l'hébergeur n'est-il pas responsable d'un contenu illicite stocké à la demande d'un utilisateur ?",
+   "choix": [
+    "Jamais : il répond de tout ce qu'il stocke",
+    "Toujours : il n'est jamais responsable",
+    "S'il n'en avait pas effectivement connaissance, ou s'il a agi promptement pour le retirer dès qu'il l'a su",
+    "S'il retire le contenu dans le mois qui suit un jugement"
+   ],
+   "bonne": 2,
    "reponse": "S'il n'en avait **pas effectivement connaissance**, ou si, dès qu'il en a eu connaissance, il a agi **promptement** pour le retirer ou en bloquer l'accès.",
    "source": "DSA, art. 6 ; LCEN, art. 6"
   },
   {
    "id": "ue1-ch04-071",
    "theme": "site",
-   "type": "regle",
+   "type": "qcm",
    "question": "Un hébergeur doit-il surveiller en permanence tous les contenus qu'il stocke ?",
+   "choix": [
+    "Oui, pour tous les contenus",
+    "Oui, s'il compte plus de 1 000 utilisateurs",
+    "Oui, pour les seuls contenus en français",
+    "Non : aucune obligation générale de surveillance ni de recherche active"
+   ],
+   "bonne": 3,
    "reponse": "Non : **aucune obligation générale de surveillance** ni de recherche active des contenus illicites. Il réagit aux signalements.",
    "source": "DSA, art. 8 ; LCEN, art. 6"
   },
   {
    "id": "ue1-ch04-072",
    "theme": "site",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que retient la 1re chambre civile le 12 juillet 2012 (Google, Bac Films) sur l'hébergeur ?",
+   "choix": [
+    "On ne peut pas lui imposer d'empêcher toute remise en ligne : chaque remise en ligne exige une nouvelle notification",
+    "Il doit empêcher toute remise en ligne future d'un contenu déjà retiré",
+    "Il devient éditeur dès le premier signalement",
+    "Il doit surveiller tous les contenus de l'utilisateur signalé"
+   ],
+   "bonne": 0,
    "reponse": "On ne peut pas lui imposer d'empêcher toute remise en ligne future d'un contenu déjà retiré : ce serait une **surveillance générale**. Chaque nouvelle mise en ligne exige une **nouvelle notification**.",
    "source": "1re civ., 12 juill. 2012, n° 11-13.666 et 11-13.669"
   },
   {
    "id": "ue1-ch04-073",
    "theme": "site",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que doit contenir un signalement pour donner à l'hébergeur connaissance d'un contenu illicite ?",
+   "choix": [
+    "Une décision de justice préalable",
+    "L'emplacement exact (URL), les raisons de l'illicéité, l'identité du notifiant et une déclaration de bonne foi",
+    "Un simple message « contenu illicite », sans autre précision",
+    "Obligatoirement un constat de commissaire de justice"
+   ],
+   "bonne": 1,
    "reponse": "L'**emplacement exact** du contenu (URL), les **raisons** de son caractère illicite, l'identité du notifiant et une déclaration de bonne foi : assez précis pour que l'illicéité apparaisse sans examen juridique approfondi.",
    "source": "DSA, art. 16"
   },
   {
    "id": "ue1-ch04-074",
    "theme": "site",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que retient la 1re chambre civile le 23 novembre 2022 (site espagnol de GPA) ?",
+   "choix": [
+    "L'hébergeur n'est pas responsable, car la GPA est légale en Espagne",
+    "Seul l'éditeur espagnol du site peut être poursuivi",
+    "Un site d'accès à la GPA est manifestement illicite : informé, l'hébergeur devait le rendre inaccessible en France",
+    "L'hébergeur pouvait attendre une décision de justice"
+   ],
+   "bonne": 2,
    "reponse": "Un site qui propose à un public français l'accès à la **GPA**, interdite en France, est **manifestement illicite**. Informé, l'hébergeur devait le rendre promptement inaccessible en France : il engage sa responsabilité.",
    "source": "1re civ., 23 nov. 2022, n° 21-10.220"
   },
   {
    "id": "ue1-ch04-075",
    "theme": "site",
-   "type": "regle",
+   "type": "qcm",
    "question": "Une plateforme qui modère les commentaires perd-elle la qualité d'hébergeur ?",
+   "choix": [
+    "Oui : modérer, c'est contrôler le contenu",
+    "Oui, s'il supprime plus de 10 % des commentaires",
+    "Non, jamais, quoi qu'il fasse sur les contenus",
+    "Non : il devient éditeur seulement s'il joue un rôle actif sur le contenu"
+   ],
+   "bonne": 3,
    "reponse": "Non : la modération ne suffit pas. Elle devient éditeur seulement si elle joue un **rôle actif** sur le contenu (choix, rédaction, mise en avant éditoriale).",
    "source": "DSA, art. 6 et 7 ; jurisprudence"
   },
   {
    "id": "ue1-ch04-076",
    "theme": "site",
-   "type": "regle",
+   "type": "qcm",
    "question": "De quoi répond l'éditeur d'un site ?",
+   "choix": [
+    "De tout le contenu qu'il publie ou contrôle, civilement et pénalement",
+    "Seulement des contenus signalés et non retirés",
+    "Seulement civilement, jamais pénalement",
+    "De rien, s'il a désigné un hébergeur"
+   ],
+   "bonne": 0,
    "reponse": "De **tout le contenu** qu'il publie ou contrôle, sans le régime protecteur de l'hébergeur : responsabilité **civile** (dommages-intérêts) et **pénale** (diffamation, contrefaçon, pratique commerciale trompeuse).",
    "source": "Art. 1240 ; loi 29 juill. 1881"
   },
   {
    "id": "ue1-ch04-077",
    "theme": "site",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelles mentions légales un site professionnel doit-il afficher ?",
+   "choix": [
+    "Le chiffre d'affaires et la liste des actionnaires",
+    "L'identité de l'éditeur, le directeur de la publication et l'identité de l'hébergeur",
+    "Seulement une adresse électronique de contact",
+    "Le nom du développeur et du graphiste du site"
+   ],
+   "bonne": 1,
    "reponse": "L'identité de l'éditeur (dénomination, siège, téléphone, RCS, capital), le **directeur de la publication** et l'identité de l'**hébergeur**. Omission : délit puni d'un an d'emprisonnement et 75 000 € d'amende.",
    "source": "LCEN, art. 1-1 et 19"
   },
@@ -673,40 +1149,75 @@
   {
    "id": "ue1-ch04-079",
    "theme": "site",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qui est titulaire des droits d'auteur sur un site original créé par une agence web pour un client ?",
+   "choix": [
+    "Le client, puisqu'il a payé le site",
+    "L'agence et le client, en copropriété",
+    "Personne : un site n'est jamais une œuvre",
+    "L'agence ; le client n'acquiert les droits patrimoniaux que par une cession écrite détaillée"
+   ],
+   "bonne": 3,
    "reponse": "L'**agence**, auteur. Le client n'acquiert les droits patrimoniaux que par une **cession écrite**, qui mentionne chaque droit cédé et précise son étendue, sa destination, son lieu et sa durée.",
    "source": "CPI, L. 131-2, L. 131-3"
   },
   {
    "id": "ue1-ch04-080",
    "theme": "site",
-   "type": "regle",
+   "type": "qcm",
    "question": "Le client qui a acquis les droits patrimoniaux sur son site peut-il le modifier librement ?",
+   "choix": [
+    "Pas la partie graphique (droit au respect) ; pour le code, l'auteur ne s'oppose qu'aux atteintes à son honneur ou sa réputation",
+    "Oui, librement : il a acquis tous les droits",
+    "Non : aucune modification n'est possible, même du code",
+    "Oui, tant qu'il ne change pas le nom de domaine"
+   ],
+   "bonne": 0,
    "reponse": "Pas pour la partie graphique : le **droit au respect de l'œuvre** reste à l'auteur, inaliénable. Pour le code (logiciel), l'auteur ne peut s'opposer qu'aux modifications qui nuisent à son **honneur** ou sa **réputation**.",
    "source": "CPI, L. 121-1, L. 121-7"
   },
   {
    "id": "ue1-ch04-081",
    "theme": "site",
-   "type": "regle",
+   "type": "qcm",
    "question": "Le contrat de travail transfère-t-il à l'employeur les droits d'auteur du salarié ?",
+   "choix": [
+    "Oui, automatiquement, pour toute création",
+    "Non, en principe : il faut une cession expresse, sauf pour le logiciel et l'œuvre collective",
+    "Oui, dès que la création est faite sur le temps de travail",
+    "Non, jamais, même pour un logiciel"
+   ],
+   "bonne": 1,
    "reponse": "Non, en principe : il faut une **cession expresse** (avenant). Exceptions : le **logiciel** créé dans les fonctions et l'**œuvre collective**.",
    "source": "CPI, L. 111-1 al. 3"
   },
   {
    "id": "ue1-ch04-082",
    "theme": "site",
-   "type": "regle",
+   "type": "qcm",
    "question": "Un salarié développe dans ses fonctions le code du site marchand de son employeur. À qui reviennent les droits patrimoniaux ?",
+   "choix": [
+    "Au salarié, faute de cession écrite",
+    "Au salarié et à l'employeur, en copropriété",
+    "À l'employeur, automatiquement, sans cession écrite",
+    "À l'hébergeur du site"
+   ],
+   "bonne": 2,
    "reponse": "À l'**employeur**, automatiquement, sans cession écrite : les droits sur un logiciel créé dans les fonctions ou sur ses instructions lui sont dévolus (sauf stipulation contraire).",
    "source": "CPI, L. 113-9"
   },
   {
    "id": "ue1-ch04-083",
    "theme": "site",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce qu'une œuvre collective, et à qui appartient-elle ?",
+   "choix": [
+    "Une œuvre créée par plusieurs auteurs à égalité, qui en sont copropriétaires",
+    "Une œuvre nouvelle qui incorpore une œuvre préexistante",
+    "Une œuvre tombée dans le domaine public",
+    "Une œuvre créée à l'initiative d'une personne qui l'édite sous son nom, les apports se fondant dans l'ensemble : elle lui appartient"
+   ],
+   "bonne": 3,
    "reponse": "Une œuvre créée à l'**initiative** d'une personne qui l'édite et la divulgue sous son nom, où les apports des auteurs se fondent dans l'ensemble. Elle appartient à cette personne, investie des droits d'auteur.",
    "source": "CPI, L. 113-2, L. 113-5"
   },
@@ -729,32 +1240,60 @@
   {
    "id": "ue1-ch04-086",
    "theme": "regulation",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce que le Digital Services Act (DSA) ?",
+   "choix": [
+    "La loi française de 2004 pour la confiance dans l'économie numérique",
+    "Le règlement européen sur l'intelligence artificielle",
+    "Le règlement européen sur les services numériques, applicable à tous les intermédiaires depuis le 17 février 2024",
+    "Le règlement européen sur la protection des données (RGPD)"
+   ],
+   "bonne": 2,
    "reponse": "Le règlement (UE) 2022/2065 sur les services numériques, applicable à tous les intermédiaires depuis le **17 février 2024** : responsabilité des hébergeurs, signalement des contenus illicites, transparence, obligations renforcées des très grandes plateformes.",
    "source": "Règl. (UE) 2022/2065"
   },
   {
    "id": "ue1-ch04-087",
    "theme": "regulation",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelle autorité régule les plateformes en France ?",
+   "choix": [
+    "La CNIL",
+    "La DGCCRF",
+    "L'AFNIC",
+    "L'ARCOM, née de la fusion du CSA et de la Hadopi"
+   ],
+   "bonne": 3,
    "reponse": "L'**ARCOM**, née en 2022 de la fusion du CSA et de la Hadopi. Elle coordonne l'application du DSA en France et ses pouvoirs ont été renforcés par la loi SREN.",
    "source": "Loi 2021-1382 ; loi 2024-449 (SREN)"
   },
   {
    "id": "ue1-ch04-088",
    "theme": "regulation",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que risque l'hébergeur qui ne retire pas en 24 heures un contenu pédopornographique signalé par les autorités ?",
+   "choix": [
+    "Un an d'emprisonnement et 250 000 € d'amende",
+    "Une amende administrative de 15 000 €",
+    "Cinq ans d'emprisonnement et 1 000 000 € d'amende",
+    "Un simple avertissement de l'ARCOM"
+   ],
+   "bonne": 0,
    "reponse": "**Un an d'emprisonnement et 250 000 € d'amende** (loi SREN du 21 mai 2024).",
    "source": "Loi 2024-449 du 21 mai 2024 (SREN)"
   },
   {
    "id": "ue1-ch04-089",
    "theme": "regulation",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelle peine complémentaire la loi SREN prévoit-elle contre l'auteur de cyberharcèlement ?",
+   "choix": [
+    "L'interdiction définitive d'accès à internet",
+    "La suspension de ses comptes sur les réseaux sociaux, jusqu'à 6 mois (1 an en récidive)",
+    "La résiliation de son abonnement téléphonique",
+    "La suspension de ses comptes jusqu'à 3 ans"
+   ],
+   "bonne": 1,
    "reponse": "La **suspension de ses comptes** sur les réseaux sociaux, jusqu'à **6 mois** (1 an en récidive).",
    "source": "C. pén., 131-35-1 (loi SREN)"
   },
@@ -769,24 +1308,45 @@
   {
    "id": "ue1-ch04-091",
    "theme": "regulation",
-   "type": "regle",
+   "type": "qcm",
    "question": "Donne trois exemples d'IA à risque inacceptable, donc interdites.",
+   "choix": [
+    "Les chatbots, les IA génératives, les filtres anti-spam",
+    "Les IA de recrutement, d'octroi de crédit et d'éducation",
+    "Les jeux vidéo, les recommandations, la traduction automatique",
+    "La notation sociale, l'exploitation de la vulnérabilité, l'identification biométrique en temps réel dans l'espace public"
+   ],
+   "bonne": 3,
    "reponse": "La **notation sociale**, l'exploitation de la **vulnérabilité** des personnes, l'identification biométrique à distance **en temps réel** dans l'espace public à des fins répressives (sauf exceptions). Interdites depuis le 2 février 2025.",
    "source": "AI Act, art. 5"
   },
   {
    "id": "ue1-ch04-092",
    "theme": "regulation",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'impose le règlement sur l'IA pour un chatbot ou une IA générative (risque limité) ?",
+   "choix": [
+    "La transparence : informer qu'on échange avec une IA et signaler les contenus générés",
+    "Une interdiction pure et simple",
+    "Aucune obligation",
+    "Une autorisation préalable de la CNIL"
+   ],
+   "bonne": 0,
    "reponse": "La **transparence** : informer l'utilisateur qu'il échange avec une IA et signaler les contenus générés ou manipulés (hypertrucages).",
    "source": "AI Act, art. 50"
   },
   {
    "id": "ue1-ch04-093",
    "theme": "regulation",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce qu'une IA à haut risque, et quand ses obligations s'appliquent-elles ?",
+   "choix": [
+    "Toute IA générative ; obligations applicables depuis le 2 février 2025",
+    "Une IA à fort impact (recrutement, crédit, justice…) ; obligations reportées au 2 décembre 2027",
+    "Une IA de notation sociale ; interdite depuis 2024",
+    "Toute IA utilisée par une entreprise ; obligations applicables depuis 2026"
+   ],
+   "bonne": 1,
    "reponse": "Une IA à fort impact sur la santé, la sécurité ou les droits fondamentaux (recrutement, éducation, crédit, justice). Obligations (gestion des risques, contrôle humain) reportées au **2 décembre 2027** par l'omnibus de 2026.",
    "source": "AI Act, art. 6 ; règl. (UE) 2026/1744"
   }
