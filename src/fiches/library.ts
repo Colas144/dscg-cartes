@@ -43,9 +43,9 @@ export function findChapter(list: readonly Subject[], deckId: string): ChapterEn
   return undefined;
 }
 
-/** Adds the UE to the open ones, or removes it if it was open. */
+/** One subject unfolded at a time: opening a UE folds the others, touching the open one folds it. */
 export function toggleOpen(open: readonly string[], ue: string): string[] {
-  return open.includes(ue) ? open.filter((u) => u !== ue) : [...open, ue];
+  return open.includes(ue) ? [] : [ue];
 }
 
 export interface FicheSection {
