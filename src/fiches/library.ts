@@ -43,11 +43,6 @@ export function findChapter(list: readonly Subject[], deckId: string): ChapterEn
   return undefined;
 }
 
-/** One subject unfolded at a time: opening a UE folds the others, touching the open one folds it. */
-export function toggleOpen(open: readonly string[], ue: string): string[] {
-  return open.includes(ue) ? [] : [ue];
-}
-
 export interface FicheSection {
   /** Element id of the section in the fiche, to scroll to. */
   id: string;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { UeNode } from '../cards/catalog.ts';
 import type { Deck } from '../cards/types.ts';
-import { ficheSections, findChapter, subjects, toggleOpen } from './library.ts';
+import { ficheSections, findChapter, subjects } from './library.ts';
 
 const deck = (id: string, ue: string, chapitre: number, titre: string) =>
   ({ id, ue, ueTitre: `Titre ${ue}`, chapitre, titre, themes: [] }) as unknown as Deck;
@@ -46,20 +46,6 @@ describe('subjects', () => {
     const list = subjects(tree, has);
     expect(findChapter(list, 'ue4-ch02')?.titre).toBe('Intro conso');
     expect(findChapter(list, 'ue4-ch99')).toBeUndefined();
-  });
-});
-
-describe('toggleOpen', () => {
-  it('opens a closed UE', () => {
-    expect(toggleOpen([], 'UE1')).toEqual(['UE1']);
-  });
-
-  it('folds the open UE when another one is opened', () => {
-    expect(toggleOpen(['UE1'], 'UE4')).toEqual(['UE4']);
-  });
-
-  it('folds the open UE when it is touched again', () => {
-    expect(toggleOpen(['UE1'], 'UE1')).toEqual([]);
   });
 });
 

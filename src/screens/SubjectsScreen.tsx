@@ -1,58 +1,29 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { chapterLabel } from '../cards/catalog.ts';
+import { useFold } from '../components/fold.ts';
+import { SubjectHead } from '../components/SubjectHead.tsx';
 import { useAppData } from '../data/AppData.tsx';
 import { hasFiche } from '../fiches/fiches.ts';
-import { subjects, toggleOpen } from '../fiches/library.ts';
-
-// Which subjects are unfolded, kept for the visit so that coming back from a chapter finds them as left.
-const OPEN_KEY = 'dscg-matieres-open';
-function readOpen(): string[] {
-  try {
-    const value: unknown = JSON.parse(sessionStorage.getItem(OPEN_KEY) ?? '[]');
-    return Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : [];
-  } catch {
-    return [];
-  }
-}
-function saveOpen(open: string[]): void {
-  try {
-    sessionStorage.setItem(OPEN_KEY, JSON.stringify(open));
-  } catch {
-    // Storage blocked: the subjects just start folded next time.
-  }
-}
+import { subjects } from '../fiches/library.ts';
 
 const plural = (n: number) => `${n} chapitre${n > 1 ? 's' : ''}`;
 
 export function SubjectsScreen() {
   const { catalog } = useAppData();
   const list = subjects(catalog.tree, hasFiche);
-  const [open, setOpen] = useState(readOpen);
-
-  const toggle = (ue: string) => {
-    const next = toggleOpen(open, ue);
-    setOpen(next);
-    saveOpen(next);
-  };
+  const fold = useFold('dscg-matieres-open');
 
   return (
     <main className="screen">
       <h1 className="screen-title">Matières</h1>
       {list.length === 0 && <p className="muted">Les matières apparaîtront ici avec leurs chapitres.</p>}
       {list.map((s) => {
-        const isOpen = open.includes(s.ue);
+        const open = fold.isOpen(s.ue);
         const panelId = `matiere-${s.ue}`;
         return (
           <section key={s.ue} className="panel subject">
-            <button className="subject-head" aria-expanded={isOpen} aria-controls={panelId} onClick={() => toggle(s.ue)}>
-              <span className="row-main">
-                <span className="label">{s.ue} · {plural(s.chapters.length)}</span>
-                <span className="subject-title">{s.ueTitre}</span>
-              </span>
-              <span className="chevron subject-chevron" aria-hidden="true">›</span>
-            </button>
-            {isOpen && (
+            <SubjectHead ue={s.ue} ueTitre={s.ueTitre} count={plural(s.chapters.length)} open={open} controls={panelId} onToggle={() => fold.toggle(s.ue)} />
+            {open && (
               <ul id={panelId} className="rows">
                 {s.chapters.map((ch) => (
                   <li key={ch.deckId}>
