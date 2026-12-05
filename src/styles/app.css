@@ -844,8 +844,11 @@ a.folder:hover { background: var(--wash); }
 
 /* ---------- Quiz ---------- */
 
-.quiz-row { background: var(--wash); }
-.quiz-row .row-title { font-weight: 700; color: var(--bleu); }
+/* The quiz stands out: blue band, text in the surface color (white in light mode, dark in dark mode,
+   where the blue is light: both read well on it). */
+.quiz-row, .quiz-row:hover { background: var(--bleu); color: var(--surface); }
+.quiz-row .row-title { font-weight: 700; }
+.quiz-row .mastery, .quiz-row .chevron { color: var(--surface); opacity: .9; }
 .grades.two { grid-template-columns: repeat(2, 1fr); }
 .quiz-score { padding: 18px; display: flex; flex-direction: column; gap: 6px; }
 .quiz-score .stat-value { font-size: 40px; }
