@@ -8,8 +8,6 @@ export interface ChapterEntry {
   ue: string;
   chapitre: number;
   titre: string;
-  /** Colors of the chapter's themes, in theme order: the same colors as in its fiche. */
-  couleurs: ThemeColor[];
   hasFiche: boolean;
 }
 
@@ -30,7 +28,6 @@ export function subjects(tree: readonly UeNode[], hasFiche: (deckId: string) => 
         ue: ch.deck.ue,
         chapitre: ch.deck.chapitre,
         titre: ch.deck.titre,
-        couleurs: ch.themes.map((t) => t.theme.couleur),
         hasFiche: hasFiche(ch.deck.id),
       })),
     }))

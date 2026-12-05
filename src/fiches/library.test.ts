@@ -1,43 +1,39 @@
 import { describe, expect, it } from 'vitest';
 import type { UeNode } from '../cards/catalog.ts';
-import type { Deck, Theme, ThemeColor } from '../cards/types.ts';
+import type { Deck } from '../cards/types.ts';
 import { ficheSections, findChapter, subjects, toggleOpen } from './library.ts';
 
 const deck = (id: string, ue: string, chapitre: number, titre: string) =>
   ({ id, ue, ueTitre: `Titre ${ue}`, chapitre, titre, themes: [] }) as unknown as Deck;
-const ue = (name: string, decks: Deck[], couleurs: ThemeColor[] = []): UeNode => ({
+const ue = (name: string, decks: Deck[]): UeNode => ({
   ue: name,
   ueTitre: `Titre ${name}`,
   cardCount: 0,
-  chapters: decks.map((d) => ({
-    deck: d,
-    themes: couleurs.map((couleur) => ({ deck: d, theme: { couleur } as Theme, cards: [] })),
-    cardCount: 0,
-  })),
+  chapters: decks.map((d) => ({ deck: d, themes: [], cardCount: 0 })),
 });
 
 describe('subjects', () => {
   const tree = [
-    ue('UE1', [deck('ue1-ch01', 'UE1', 1, 'Contrats'), deck('ue1-ch02', 'UE1', 2, 'Contrats spéciaux')], ['bleu', 'rouge']),
+    ue('UE1', [deck('ue1-ch01', 'UE1', 1, 'Contrats'), deck('ue1-ch02', 'UE1', 2, 'Contrats spéciaux')]),
     ue('UE4', [deck('ue4-ch02', 'UE4', 2, 'Intro conso')]),
     ue('UE9', []),
   ];
   const has = (id: string) => id !== 'ue1-ch02';
 
-  it('lists every chapter by UE, in catalog order, with its theme colors and whether it has a fiche', () => {
+  it('lists every chapter by UE, in catalog order, with whether it has a fiche', () => {
     expect(subjects(tree, has)).toEqual([
       {
         ue: 'UE1',
         ueTitre: 'Titre UE1',
         chapters: [
-          { deckId: 'ue1-ch01', ue: 'UE1', chapitre: 1, titre: 'Contrats', couleurs: ['bleu', 'rouge'], hasFiche: true },
-          { deckId: 'ue1-ch02', ue: 'UE1', chapitre: 2, titre: 'Contrats spéciaux', couleurs: ['bleu', 'rouge'], hasFiche: false },
+          { deckId: 'ue1-ch01', ue: 'UE1', chapitre: 1, titre: 'Contrats', hasFiche: true },
+          { deckId: 'ue1-ch02', ue: 'UE1', chapitre: 2, titre: 'Contrats spéciaux', hasFiche: false },
         ],
       },
       {
         ue: 'UE4',
         ueTitre: 'Titre UE4',
-        chapters: [{ deckId: 'ue4-ch02', ue: 'UE4', chapitre: 2, titre: 'Intro conso', couleurs: [], hasFiche: true }],
+        chapters: [{ deckId: 'ue4-ch02', ue: 'UE4', chapitre: 2, titre: 'Intro conso', hasFiche: true }],
       },
     ]);
   });

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { chapterLabel } from '../cards/catalog.ts';
-import { ThemeDots } from '../components/ThemeDots.tsx';
 import { useAppData } from '../data/AppData.tsx';
 import { hasFiche } from '../fiches/fiches.ts';
 import { findChapter, subjects } from '../fiches/library.ts';
@@ -41,7 +40,6 @@ export function ChapterScreen() {
       <Link className="back" to="/matieres">‹ Matières</Link>
       <div className="label">{chapter.ue} · {chapterLabel(chapter.chapitre)}</div>
       <h1 className="screen-title chapter-title">{chapter.titre}</h1>
-      <ThemeDots couleurs={chapter.couleurs} />
       <div className="folders">
         <Folder title="Cours" hint="Bientôt disponible" />
         <Folder title="Exercices" hint="Bientôt disponible" />

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { chapterLabel } from '../cards/catalog.ts';
-import { ThemeDots } from '../components/ThemeDots.tsx';
 import { useAppData } from '../data/AppData.tsx';
 import { hasFiche } from '../fiches/fiches.ts';
 import { subjects, toggleOpen } from '../fiches/library.ts';
@@ -61,7 +60,6 @@ export function SubjectsScreen() {
                       <span className="row-main">
                         <span className="label">{chapterLabel(ch.chapitre)}</span>
                         <span className="row-title subject-chapter">{ch.titre}</span>
-                        <ThemeDots couleurs={ch.couleurs} />
                       </span>
                       <span className="chevron" aria-hidden="true">›</span>
                     </Link>
