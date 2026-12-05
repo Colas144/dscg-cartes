@@ -194,6 +194,7 @@ La logique de planification et de composition de session est un module pur, sans
 - Variables de couleur, clair et sombre : `docs/design-tokens.css`. Une couleur par thème, la même que dans les fiches.
 - Navigation par barre d'onglets en bas sur téléphone (Aujourd'hui, Tests, Matières, Suivi, Réglages ; renommés le 5 décembre 2026 : « Tests » s'appelait « Paquets », « Suivi » s'appelait « Tableau de bord », pour tenir sur une ligne sur iPhone), masquée pendant une session.
 - Onglet « Matières » (décision du 5 décembre 2026, remplace l'onglet « Fiches ») : chaque UE se déplie sur ses chapitres ; un chapitre ouvre une page avec trois dossiers, Cours, Exercices et Fiche. La fiche s'ouvre en plein écran comme avant. Cours et exercices arriveront dans une étape suivante (stockage privé dans Supabase, lecture hors ligne) ; d'ici là, leurs dossiers affichent « Bientôt disponible ».
+- Onglet « Tests » (décision du 5 décembre 2026) : même principe que « Matières ». Chaque UE se déplie sur ses chapitres, chaque chapitre sur « Faire un quiz » puis ses thèmes. Une seule UE et un seul chapitre dépliés à la fois. Les interrupteurs de pause restent sur chaque chapitre et chaque thème.
 - Zones tactiles d'au moins 44 px. Respect des zones sûres de l'iPhone (encoche, barre d'accueil).
 - Texte de carte lisible : 20 px minimum pour la question.
 - Focus clavier visible, contrastes suffisants, respect de `prefers-reduced-motion`.

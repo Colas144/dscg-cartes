@@ -1,87 +1,119 @@
 import { Link } from 'react-router-dom';
-import { chapterLabel } from '../cards/catalog.ts';
+import { chapterLabel, type ChapterNode } from '../cards/catalog.ts';
+import { useFold } from '../components/fold.ts';
 import { MasteryCounts } from '../components/MasteryCounts.tsx';
 import { PauseToggle } from '../components/PauseToggle.tsx';
+import { SubjectHead } from '../components/SubjectHead.tsx';
 import { themeStyle } from '../components/themeStyle.ts';
 import { useAppData } from '../data/AppData.tsx';
 import { QUIZ_MIN, QUIZ_SIZE, quizCards } from '../scheduler/quiz.ts';
 import { countMastery } from '../scheduler/stats.ts';
 
-const plural = (n: number) => `${n} carte${n > 1 ? 's' : ''}`;
+const cards = (n: number) => `${n} carte${n > 1 ? 's' : ''}`;
+const chapters = (n: number) => `${n} chapitre${n > 1 ? 's' : ''}`;
 const toggle = (list: string[], key: string) => (list.includes(key) ? list.filter((k) => k !== key) : [...list, key]);
 
+/** One chapter: a header that folds onto the quiz and the chapter's themes. */
+function Chapter({ ch, open, onToggle }: { ch: ChapterNode; open: boolean; onToggle: () => void }) {
+  const { memory, settings, updateSettings } = useAppData();
+  const deckPaused = settings.pausedDecks.includes(ch.deck.id);
+  const quizCount = quizCards(ch.themes.flatMap((t) => t.cards)).length;
+  const panelId = `tests-${ch.deck.id}`;
+
+  return (
+    <li className={deckPaused ? 'paused' : undefined}>
+      <div className={`row-split${open ? ' open' : ''}`}>
+        <button className="row fold-row" aria-expanded={open} aria-controls={panelId} onClick={onToggle}>
+          <span className="row-main">
+            <span className="label">{chapterLabel(ch.deck.chapitre)} · {cards(ch.cardCount)}</span>
+            <span className="row-title subject-chapter">{ch.deck.titre}</span>
+          </span>
+          <span className="chevron fold-chevron" aria-hidden="true">›</span>
+        </button>
+        <PauseToggle
+          paused={deckPaused}
+          label={ch.deck.titre}
+          onToggle={() => void updateSettings({ pausedDecks: toggle(settings.pausedDecks, ch.deck.id) })}
+        />
+      </div>
+      {open && (
+        <ul id={panelId} className="rows fold-body">
+          {quizCount >= QUIZ_MIN && (
+            <li>
+              <Link className="row quiz-row" to={`/quiz/${ch.deck.id}`}>
+                <span className="row-main">
+                  <span className="row-title">Faire un quiz</span>
+                  <span className="mastery">{Math.min(quizCount, QUIZ_SIZE)} questions tirées au hasard, avec un score</span>
+                </span>
+                <span className="chevron" aria-hidden="true">›</span>
+              </Link>
+            </li>
+          )}
+          {ch.themes.map(({ theme, cards: themeCards }) => {
+            const key = `${ch.deck.id}/${theme.id}`;
+            const paused = deckPaused || settings.pausedThemes.includes(key);
+            return (
+              <li key={theme.id} className={`row-split${paused ? ' paused' : ''}`}>
+                <Link className="row" to={`/paquets/${ch.deck.id}/${theme.id}`} style={themeStyle(theme.couleur)}>
+                  <span className="dot" />
+                  <span className="row-main">
+                    <span className="row-title">{theme.titre}</span>
+                    {paused ? (
+                      <span className="mastery paused-tag">En pause · {cards(themeCards.length)}</span>
+                    ) : (
+                      <MasteryCounts counts={countMastery(themeCards.map((c) => c.id), memory)} />
+                    )}
+                  </span>
+                  <span className="chevron" aria-hidden="true">›</span>
+                </Link>
+                {!deckPaused && (
+                  <PauseToggle
+                    paused={paused}
+                    label={theme.titre}
+                    onToggle={() => void updateSettings({ pausedThemes: toggle(settings.pausedThemes, key) })}
+                  />
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </li>
+  );
+}
+
 export function DecksScreen() {
-  const { catalog, memory, settings, updateSettings } = useAppData();
+  const { catalog } = useAppData();
+  const subjectFold = useFold('dscg-tests-open');
+  const chapterFold = useFold('dscg-tests-chapter-open');
 
   return (
     <main className="screen">
       <h1 className="screen-title">Tests</h1>
-      <p className="muted small intro">Coupe l’interrupteur pour mettre un thème en pause : il ne donne plus de nouvelles cartes, mais ses révisions continuent.</p>
-      {catalog.tree.map((ue) => (
-        <section key={ue.ue} className="ue">
-          <div className="ue-head">
-            <div className="label">{ue.ue} · {plural(ue.cardCount)}</div>
-            <h2>{ue.ueTitre}</h2>
-          </div>
-          {ue.chapters.map((ch) => {
-            const deckPaused = settings.pausedDecks.includes(ch.deck.id);
-            const quizCount = quizCards(ch.themes.flatMap((t) => t.cards)).length;
-            return (
-              <div key={ch.deck.id} className={`panel chapter${deckPaused ? ' paused' : ''}`}>
-                <div className="chapter-head">
-                  <div>
-                    <div className="label">{chapterLabel(ch.deck.chapitre)} · {ch.cardCount}</div>
-                    <h3>{ch.deck.titre}</h3>
-                  </div>
-                  <PauseToggle
-                    paused={deckPaused}
-                    label={ch.deck.titre}
-                    onToggle={() => void updateSettings({ pausedDecks: toggle(settings.pausedDecks, ch.deck.id) })}
-                  />
-                </div>
-                <ul className="rows">
-                  {ch.themes.map(({ theme, cards }) => {
-                    const key = `${ch.deck.id}/${theme.id}`;
-                    const paused = deckPaused || settings.pausedThemes.includes(key);
-                    return (
-                      <li key={theme.id} className={`row-split${paused ? ' paused' : ''}`}>
-                        <Link className="row" to={`/paquets/${ch.deck.id}/${theme.id}`} style={themeStyle(theme.couleur)}>
-                          <span className="dot" />
-                          <span className="row-main">
-                            <span className="row-title">{theme.titre}</span>
-                            {paused ? (
-                              <span className="mastery paused-tag">En pause · {cards.length} cartes</span>
-                            ) : (
-                              <MasteryCounts counts={countMastery(cards.map((c) => c.id), memory)} />
-                            )}
-                          </span>
-                          <span className="chevron" aria-hidden="true">›</span>
-                        </Link>
-                        {!deckPaused && (
-                          <PauseToggle
-                            paused={paused}
-                            label={theme.titre}
-                            onToggle={() => void updateSettings({ pausedThemes: toggle(settings.pausedThemes, key) })}
-                          />
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-                {quizCount >= QUIZ_MIN && (
-                  <Link className="row quiz-row" to={`/quiz/${ch.deck.id}`}>
-                    <span className="row-main">
-                      <span className="row-title">Faire un quiz</span>
-                      <span className="mastery">{Math.min(quizCount, QUIZ_SIZE)} questions tirées au hasard, avec un score</span>
-                    </span>
-                    <span className="chevron" aria-hidden="true">›</span>
-                  </Link>
-                )}
-              </div>
-            );
-          })}
-        </section>
-      ))}
+      <p className="muted small intro">Coupe l’interrupteur pour mettre un chapitre ou un thème en pause : il ne donne plus de nouvelles cartes, mais ses révisions continuent.</p>
+      {catalog.tree.map((ue) => {
+        const open = subjectFold.isOpen(ue.ue);
+        const panelId = `tests-${ue.ue}`;
+        return (
+          <section key={ue.ue} className="panel subject">
+            <SubjectHead
+              ue={ue.ue}
+              ueTitre={ue.ueTitre}
+              count={`${chapters(ue.chapters.length)} · ${cards(ue.cardCount)}`}
+              open={open}
+              controls={panelId}
+              onToggle={() => subjectFold.toggle(ue.ue)}
+            />
+            {open && (
+              <ul id={panelId} className="rows">
+                {ue.chapters.map((ch) => (
+                  <Chapter key={ch.deck.id} ch={ch} open={chapterFold.isOpen(ch.deck.id)} onToggle={() => chapterFold.toggle(ch.deck.id)} />
+                ))}
+              </ul>
+            )}
+          </section>
+        );
+      })}
     </main>
   );
 }

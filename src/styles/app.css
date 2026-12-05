@@ -683,6 +683,22 @@ label.kv { cursor: pointer; }
 .subject-chapter { font-weight: 400; }
 .subject .rows .label, .chapter-label { color: var(--bleu); font-weight: 700; }
 
+/* Tests tab: a chapter folds onto its quiz and its themes. */
+.fold-row {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.row-split.open { background: var(--wash); }
+.fold-row:hover { background: none; } /* shaded only while unfolded, as for subjects */
+.fold-chevron { font-size: 18px; }
+.fold-row[aria-expanded="true"] .fold-chevron { transform: rotate(90deg); }
+.fold-body .row { padding-left: 28px; }
+
 /* A chapter: its three folders. */
 .chapter-title { margin-bottom: 8px; }
 .folders { display: grid; gap: 12px; margin-top: 20px; }
