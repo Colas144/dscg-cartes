@@ -674,7 +674,8 @@ label.kv { cursor: pointer; }
   text-align: left;
   cursor: pointer;
 }
-.subject-head:hover { background: var(--wash); }
+/* Shaded only while unfolded (no hover shade: on iPhone it would stay after the tap that folds it). */
+.subject-head[aria-expanded="true"] { background: var(--wash); }
 .subject-title { display: block; margin-top: 2px; font: 700 19px/1.25 var(--font-display); }
 .subject-chevron { font-size: 20px; }
 .subject-head[aria-expanded="true"] .subject-chevron { transform: rotate(90deg); }
