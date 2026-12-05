@@ -1,31 +1,54 @@
-// The fiches tab: which fiches exist, grouped like the decks, and the outline of one fiche.
+// The subjects tab: every chapter by UE, with what it offers (fiche for now), and the outline of one fiche.
 // Pure: no DOM, no storage, so it is covered by tests.
 import type { UeNode } from '../cards/catalog.ts';
 import type { ThemeColor } from '../cards/types.ts';
 
-export interface FicheEntry {
+export interface ChapterEntry {
   deckId: string;
+  ue: string;
   chapitre: number;
   titre: string;
+  /** Colors of the chapter's themes, in theme order: the same colors as in its fiche. */
+  couleurs: ThemeColor[];
+  hasFiche: boolean;
 }
 
-export interface FicheShelf {
+export interface Subject {
   ue: string;
   ueTitre: string;
-  fiches: FicheEntry[];
+  chapters: ChapterEntry[];
 }
 
-/** The decks that have a fiche, by UE and in chapter order (the catalog's order). Empty UEs are left out. */
-export function ficheShelves(tree: readonly UeNode[], hasFiche: (deckId: string) => boolean): FicheShelf[] {
+/** The subjects tab: every UE with all its chapters, in catalog order, each telling whether it has a fiche. */
+export function subjects(tree: readonly UeNode[], hasFiche: (deckId: string) => boolean): Subject[] {
   return tree
     .map((ue) => ({
       ue: ue.ue,
       ueTitre: ue.ueTitre,
-      fiches: ue.chapters
-        .filter((ch) => hasFiche(ch.deck.id))
-        .map((ch) => ({ deckId: ch.deck.id, chapitre: ch.deck.chapitre, titre: ch.deck.titre })),
+      chapters: ue.chapters.map((ch) => ({
+        deckId: ch.deck.id,
+        ue: ch.deck.ue,
+        chapitre: ch.deck.chapitre,
+        titre: ch.deck.titre,
+        couleurs: ch.themes.map((t) => t.theme.couleur),
+        hasFiche: hasFiche(ch.deck.id),
+      })),
     }))
-    .filter((shelf) => shelf.fiches.length > 0);
+    .filter((s) => s.chapters.length > 0);
+}
+
+/** One chapter of the subjects tab, or undefined if no deck has this id. */
+export function findChapter(list: readonly Subject[], deckId: string): ChapterEntry | undefined {
+  for (const s of list) {
+    const found = s.chapters.find((ch) => ch.deckId === deckId);
+    if (found) return found;
+  }
+  return undefined;
+}
+
+/** Adds the UE to the open ones, or removes it if it was open. */
+export function toggleOpen(open: readonly string[], ue: string): string[] {
+  return open.includes(ue) ? open.filter((u) => u !== ue) : [...open, ue];
 }
 
 export interface FicheSection {

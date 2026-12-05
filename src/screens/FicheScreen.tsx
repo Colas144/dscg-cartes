@@ -87,7 +87,7 @@ export function FicheScreen() {
   return (
     <div className="reader">
       <header className="reader-top">
-        <Link className="back" to="/fiches">‹ Fiches</Link>
+        <Link className="back" to={`/matieres/${deckId}`}>‹ Chapitre</Link>
         <div className="reader-title">
           {deck && <span className="label">{deck.ue} · {chapterLabel(deck.chapitre)}</span>}
           <span className="ellipsis">{title}</span>

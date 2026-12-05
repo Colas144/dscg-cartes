@@ -1,41 +1,62 @@
 import { describe, expect, it } from 'vitest';
 import type { UeNode } from '../cards/catalog.ts';
-import type { Deck } from '../cards/types.ts';
-import { ficheSections, ficheShelves } from './library.ts';
+import type { Deck, Theme, ThemeColor } from '../cards/types.ts';
+import { ficheSections, findChapter, subjects, toggleOpen } from './library.ts';
 
 const deck = (id: string, ue: string, chapitre: number, titre: string) =>
   ({ id, ue, ueTitre: `Titre ${ue}`, chapitre, titre, themes: [] }) as unknown as Deck;
-const ue = (name: string, decks: Deck[]): UeNode => ({
+const ue = (name: string, decks: Deck[], couleurs: ThemeColor[] = []): UeNode => ({
   ue: name,
   ueTitre: `Titre ${name}`,
   cardCount: 0,
-  chapters: decks.map((d) => ({ deck: d, themes: [], cardCount: 0 })),
+  chapters: decks.map((d) => ({
+    deck: d,
+    themes: couleurs.map((couleur) => ({ deck: d, theme: { couleur } as Theme, cards: [] })),
+    cardCount: 0,
+  })),
 });
 
-describe('ficheShelves', () => {
+describe('subjects', () => {
   const tree = [
-    ue('UE1', [deck('ue1-ch01', 'UE1', 1, 'Contrats'), deck('ue1-ch02', 'UE1', 2, 'Contrats spéciaux')]),
-    ue('UE4', [deck('ue4-ch00', 'UE4', 0, 'Prérequis'), deck('ue4-ch02', 'UE4', 2, 'Intro conso')]),
-    ue('UE9', [deck('ue9-ch01', 'UE9', 1, 'Sans fiche')]),
+    ue('UE1', [deck('ue1-ch01', 'UE1', 1, 'Contrats'), deck('ue1-ch02', 'UE1', 2, 'Contrats spéciaux')], ['bleu', 'rouge']),
+    ue('UE4', [deck('ue4-ch02', 'UE4', 2, 'Intro conso')]),
+    ue('UE9', []),
   ];
-  const has = (id: string) => id !== 'ue1-ch02' && id !== 'ue9-ch01';
+  const has = (id: string) => id !== 'ue1-ch02';
 
-  it('keeps only decks with a fiche, in catalog order', () => {
-    expect(ficheShelves(tree, has)).toEqual([
-      { ue: 'UE1', ueTitre: 'Titre UE1', fiches: [{ deckId: 'ue1-ch01', chapitre: 1, titre: 'Contrats' }] },
+  it('lists every chapter by UE, in catalog order, with its theme colors and whether it has a fiche', () => {
+    expect(subjects(tree, has)).toEqual([
+      {
+        ue: 'UE1',
+        ueTitre: 'Titre UE1',
+        chapters: [
+          { deckId: 'ue1-ch01', ue: 'UE1', chapitre: 1, titre: 'Contrats', couleurs: ['bleu', 'rouge'], hasFiche: true },
+          { deckId: 'ue1-ch02', ue: 'UE1', chapitre: 2, titre: 'Contrats spéciaux', couleurs: ['bleu', 'rouge'], hasFiche: false },
+        ],
+      },
       {
         ue: 'UE4',
         ueTitre: 'Titre UE4',
-        fiches: [
-          { deckId: 'ue4-ch00', chapitre: 0, titre: 'Prérequis' },
-          { deckId: 'ue4-ch02', chapitre: 2, titre: 'Intro conso' },
-        ],
+        chapters: [{ deckId: 'ue4-ch02', ue: 'UE4', chapitre: 2, titre: 'Intro conso', couleurs: [], hasFiche: true }],
       },
     ]);
   });
 
-  it('leaves out a UE without any fiche', () => {
-    expect(ficheShelves(tree, () => false)).toEqual([]);
+  it('keeps a chapter without a fiche, but leaves out a UE without any chapter', () => {
+    expect(subjects(tree, () => false).map((s) => s.ue)).toEqual(['UE1', 'UE4']);
+  });
+
+  it('finds a chapter by its deck id', () => {
+    const list = subjects(tree, has);
+    expect(findChapter(list, 'ue4-ch02')?.titre).toBe('Intro conso');
+    expect(findChapter(list, 'ue4-ch99')).toBeUndefined();
+  });
+});
+
+describe('toggleOpen', () => {
+  it('opens a closed UE and closes an open one, leaving the others', () => {
+    expect(toggleOpen([], 'UE1')).toEqual(['UE1']);
+    expect(toggleOpen(['UE1', 'UE4'], 'UE1')).toEqual(['UE4']);
   });
 });
 

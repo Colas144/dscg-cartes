@@ -1,15 +1,16 @@
 import { useEffect } from 'react';
-import { createHashRouter, RouterProvider, useLocation } from 'react-router-dom';
+import { createHashRouter, Navigate, RouterProvider, useLocation, useParams } from 'react-router-dom';
 import { Layout } from './components/Layout.tsx';
+import { ChapterScreen } from './screens/ChapterScreen.tsx';
 import { CardScreen } from './screens/CardScreen.tsx';
 import { DashboardScreen } from './screens/DashboardScreen.tsx';
 import { DecksScreen } from './screens/DecksScreen.tsx';
 import { FicheScreen } from './screens/FicheScreen.tsx';
-import { FichesScreen } from './screens/FichesScreen.tsx';
 import { NotFound } from './screens/NotFound.tsx';
 import { QuizRoute } from './screens/QuizScreen.tsx';
 import { DailySessionScreen, FreeSessionScreen } from './screens/SessionScreen.tsx';
 import { SettingsScreen } from './screens/SettingsScreen.tsx';
+import { SubjectsScreen } from './screens/SubjectsScreen.tsx';
 import { ThemeScreen } from './screens/ThemeScreen.tsx';
 import { TodayScreen } from './screens/TodayScreen.tsx';
 
@@ -19,6 +20,12 @@ function ScrollToTop() {
     window.scrollTo(0, 0);
   }, [pathname]);
   return null;
+}
+
+// Old addresses of the fiches tab, before it became the subjects tab: an installed app may still open them.
+function OldFicheRoute() {
+  const { deckId = '' } = useParams();
+  return <Navigate to={`/matieres/${deckId}/fiche`} replace />;
 }
 
 function Root() {
@@ -35,7 +42,8 @@ const router = createHashRouter([
   { path: '/session', element: <DailySessionScreen /> },
   { path: '/session/libre/:deckId/:themeId', element: <FreeSessionScreen /> },
   // A fiche is read full screen too.
-  { path: '/fiches/:deckId', element: <FicheScreen /> },
+  { path: '/matieres/:deckId/fiche', element: <FicheScreen /> },
+  { path: '/fiches/:deckId', element: <OldFicheRoute /> },
   { path: '/quiz/:deckId', element: <QuizRoute /> },
   {
     element: <Root />,
@@ -43,7 +51,9 @@ const router = createHashRouter([
       { path: '/', element: <TodayScreen /> },
       { path: '/paquets', element: <DecksScreen /> },
       { path: '/paquets/:deckId/:themeId', element: <ThemeScreen /> },
-      { path: '/fiches', element: <FichesScreen /> },
+      { path: '/matieres', element: <SubjectsScreen /> },
+      { path: '/matieres/:deckId', element: <ChapterScreen /> },
+      { path: '/fiches', element: <Navigate to="/matieres" replace /> },
       { path: '/carte/:cardId', element: <CardScreen /> },
       { path: '/tableau', element: <DashboardScreen /> },
       { path: '/reglages', element: <SettingsScreen /> },
