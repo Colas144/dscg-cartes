@@ -35,6 +35,7 @@ N'ajoute pas de dépendance sans demander.
 ## Règles à ne jamais enfreindre
 
 - **Identifiants de cartes :** ne jamais modifier, renuméroter ni réutiliser un `id` dans `cards/*.json`. La progression y est rattachée.
+- **Cartes en QCM :** la grande majorité des cartes sont des `qcm` (4 choix, un seul juste). Les cartes `regle` et `calcul` existantes ont été converties en QCM en gardant `id`, question, réponse et source ; seuls `type`, `choix` et `bonne` ont été ajoutés. Les `cas`, `memo` et `ecriture` restent tels quels. Tout nouveau chapitre suit cette règle (voir `pipeline/CONVENTIONS.md`).
 - **Contenu des cartes :** ne jamais réécrire une question ou une réponse. Le contenu juridique est vérifié ailleurs. Signale une erreur plutôt que de la corriger.
 - **Journal des révisions :** c'est la source de vérité, en ajout seul. Pas de suppression : une annulation passe par `annulee = true`.
 - **Secrets :** le dépôt est public. Jamais de clé `service_role`, de mot de passe ni de fichier `.env` commité. Côté client, seules l'URL et la clé `anon` de Supabase sont utilisées.

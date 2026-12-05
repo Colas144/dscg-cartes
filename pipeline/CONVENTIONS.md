@@ -133,7 +133,8 @@ Format attendu par l'app de révision (voir `modele/cartes-modele.json`) :
 Règles :
 
 - **Identifiants :** `ueX-chNN-001`, `-002`, etc., dans l'ordre des thèmes. Un identifiant est définitif : si tu reprends un chapitre existant, ne modifie ni ne réutilise jamais un `id`. Ajoute les nouvelles cartes à la suite.
-- **Types :** `regle` (une règle, une condition, une définition, ou une courte application d'une ligne), `cas` (un vrai cas pratique, voir plus bas), `memo` (un moyen mnémotechnique ou une méthode).
+- **Types :** `qcm` (une règle, une condition, une définition, un seuil ou un calcul, posé en QCM : c'est le type par défaut), `cas` (un vrai cas pratique, voir plus bas), `memo` (un moyen mnémotechnique ou une méthode), `ecriture` (une écriture comptable), `regle` (seulement si la notion ne se prête pas à un QCM).
+- **QCM :** 4 `choix`, un seul juste, indiqué par `bonne` (indice à partir de 0, varié d'une carte à l'autre). La bonne réponse reprend la réponse en une ligne ; les trois fausses sont des confusions plausibles (seuil ou délai voisin, notion proche, condition oubliée), jamais absurdes, et toutes clairement fausses. Des choix de longueur comparable. `reponse` garde l'explication complète, affichée après le clic. Une mauvaise réponse classe la carte « À revoir ».
 - **Une seule idée par carte.** Une question qui appelle une liste de plus de quatre éléments se découpe.
 - **Question autonome :** compréhensible sans contexte, sans numéro d'article.
 - **Réponse courte :** une à trois lignes (sauf les cas). Retours à la ligne conservés, seul `**gras**` est interprété.
@@ -142,7 +143,7 @@ Règles :
 - **`source` :** l'article ou l'arrêt. C'est le seul endroit où figure le numéro d'article.
 - **Arrêts :** un arrêt important (en particulier d'une fiche de jurisprudence du professeur) a sa propre carte, **sauf si sa règle a déjà une carte** dans un paquet de l'app ou dans l'archive : il est alors seulement cité dans la fiche. La question nomme l'arrêt (nom ou juridiction et date), la réponse donne sa solution en une à deux lignes. Si la fiche du professeur se trompe sur un arrêt (formation, date), la carte prend la référence exacte et la synthèse le signale.
 - **Couverture :** chaque condition de chaque majeure, chaque sanction et chaque piège de la fiche a au moins une carte.
-- **Proportions indicatives :** 6 à 10 vrais `cas` par chapitre, un `memo` de méthode quand le chapitre a une démarche propre, le reste en `regle`.
+- **Proportions indicatives :** 6 à 10 vrais `cas` par chapitre, un `memo` de méthode quand le chapitre a une démarche propre, le reste en `qcm` (la grande majorité des cartes).
 - **Volume indicatif :** 80 à 120 cartes par chapitre, toutes essentielles. Un détail de la fiche peut ne pas avoir de carte.
 
 ## La synthèse de fin de fiche
