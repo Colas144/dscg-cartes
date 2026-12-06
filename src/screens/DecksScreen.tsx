@@ -98,7 +98,6 @@ export function DecksScreen() {
   return (
     <main className="screen">
       <ScreenTitle>Tests</ScreenTitle>
-      <p className="muted small intro">Coupe l’interrupteur pour mettre un chapitre ou un thème en pause : il ne donne plus de nouvelles cartes, mais ses révisions continuent.</p>
       {catalog.tree.map((ue) => {
         const open = subjectFold.isOpen(ue.ue);
         const panelId = `tests-${ue.ue}`;
@@ -130,6 +129,10 @@ export function DecksScreen() {
           </section>
         );
       })}
+      {/* The explanation floats as a bubble until a subject is unfolded, so the list starts at the same height as the other tabs. */}
+      {!catalog.tree.some((ue) => subjectFold.isOpen(ue.ue)) && (
+        <aside className="hint-bubble small">Coupe l’interrupteur pour mettre un chapitre ou un thème en pause : il ne donne plus de nouvelles cartes, mais ses révisions continuent.</aside>
+      )}
     </main>
   );
 }
