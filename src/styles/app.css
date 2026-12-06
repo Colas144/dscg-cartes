@@ -1105,10 +1105,11 @@ a.folder:hover { background: var(--wash); }
   max-width: min(280px, calc(100vw - 40px));
   padding: 12px 14px;
   border-radius: 18px 18px 4px 18px;
-  background: var(--surface);
-  color: var(--muted);
+  background: var(--bleu-soft);
+  color: var(--bleu);
   line-height: 1.4;
-  box-shadow: 0 6px 24px color-mix(in srgb, var(--ink) 14%, transparent), 0 0 0 .5px color-mix(in srgb, var(--ink) 10%, transparent);
+  /* Even all around (no offset), tinted blue: an ink shadow turns into a thick light band in dark mode. */
+  box-shadow: 0 0 14px color-mix(in srgb, var(--bleu) 22%, transparent), 0 0 0 .5px color-mix(in srgb, var(--bleu) 35%, transparent);
   pointer-events: none;
   animation: hint-in .3s ease-out both;
 }
