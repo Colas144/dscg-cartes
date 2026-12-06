@@ -183,7 +183,7 @@ button.ios-row:disabled { opacity: .5; }
 .ios-label { flex: 1; min-width: 0; }
 .ios-hint { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
 .ios-value { flex: none; max-width: 60%; color: var(--muted); }
-.ios-chevron { flex: none; width: 8px; height: 14px; color: color-mix(in srgb, var(--muted) 60%, transparent); }
+.ios-chevron { flex: none; width: 8px; height: 14px; color: color-mix(in srgb, var(--muted) 40%, transparent); }
 .ios-row.action { color: var(--bleu); }
 .ios-row.danger { color: var(--nul); }
 .ios-footer { margin: -20px 16px 28px; font: 400 13px/1.4 var(--font-system); color: var(--muted); }
