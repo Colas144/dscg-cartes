@@ -35,18 +35,20 @@ export function SettingsSheetProvider({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(timer);
   }, [phase]);
 
-  // While the sheet is up, the page behind does not scroll, and Escape closes it.
+  // While the sheet is up (opening, open or closing), the page behind does not scroll, and Escape
+  // closes it. Keyed on "shown" only: re-running between open and closing would save the locked state
+  // as the one to restore, and leave the page frozen after the sheet is gone.
+  const shown = phase !== 'closed';
   useEffect(() => {
-    if (phase === 'closed') return;
-    const overflow = document.body.style.overflow;
+    if (!shown) return;
     document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = overflow;
+      document.body.style.overflow = '';
       window.removeEventListener('keydown', onKey);
     };
-  }, [phase, close]);
+  }, [shown, close]);
 
   return (
     <SheetContext.Provider value={{ openSettings }}>
@@ -61,12 +63,12 @@ function SettingsSheet({ closing, onClose }: { closing: boolean; onClose: () => 
   useEffect(() => closeBtn.current?.focus(), []);
 
   return (
-    <div className={`sheet-layer${closing ? ' closing' : ''}`}>
-      <button className="sheet-backdrop" aria-label="Fermer les réglages" tabIndex={-1} onClick={onClose} />
+    <div className={`settings-layer${closing ? ' closing' : ''}`}>
+      <button className="settings-backdrop" aria-label="Fermer les réglages" tabIndex={-1} onClick={onClose} />
       <section className="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-sheet-title">
         <header className="settings-sheet-top">
           <h2 id="settings-sheet-title">Réglages</h2>
-          <button ref={closeBtn} className="sheet-close" aria-label="Fermer" onClick={onClose}>
+          <button ref={closeBtn} className="settings-close" aria-label="Fermer" onClick={onClose}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>

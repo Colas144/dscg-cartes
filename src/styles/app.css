@@ -66,8 +66,8 @@ button.back { border: 0; background: none; font: inherit; cursor: pointer; }
 
 /* Settings sheet: rises from the bottom over the current tab (iOS curve, about 0.4 s) while the page
    behind dims, then drops back down when closed (about 0.25 s). */
-.sheet-layer { position: fixed; inset: 0; z-index: 30; }
-.sheet-backdrop {
+.settings-layer { position: fixed; inset: 0; z-index: 30; }
+.settings-backdrop {
   position: absolute;
   inset: 0;
   border: 0;
@@ -84,6 +84,7 @@ button.back { border: 0; background: none; font: inherit; cursor: pointer; }
   border-radius: 24px 24px 0 0;
   background: var(--bg);
   box-shadow: 0 -6px 30px color-mix(in srgb, var(--ink) 14%, transparent);
+  z-index: 1;
   animation: sheet-rise .42s cubic-bezier(.32, .72, 0, 1) both;
 }
 .settings-sheet-top {
@@ -94,7 +95,7 @@ button.back { border: 0; background: none; font: inherit; cursor: pointer; }
   padding: 14px 14px 6px 20px;
 }
 .settings-sheet-top h2 { margin: 0; font: 700 17px/1.3 var(--font-body); }
-.sheet-close {
+.settings-close {
   flex: none;
   display: grid;
   place-items: center;
@@ -106,8 +107,8 @@ button.back { border: 0; background: none; font: inherit; cursor: pointer; }
   color: var(--ink);
   cursor: pointer;
 }
-.sheet-close svg { width: 18px; height: 18px; }
-.sheet-close:active { scale: .92; }
+.settings-close svg { width: 18px; height: 18px; }
+.settings-close:active { scale: .92; }
 .settings-sheet-body {
   flex: 1;
   overflow-y: auto;
@@ -115,8 +116,8 @@ button.back { border: 0; background: none; font: inherit; cursor: pointer; }
   padding: 0 16px calc(24px + env(safe-area-inset-bottom));
   animation: sheet-fade-in .25s ease-out .15s both;
 }
-.sheet-layer.closing .sheet-backdrop { animation: sheet-fade-out .25s ease-in both; }
-.sheet-layer.closing .settings-sheet { animation: sheet-drop .25s cubic-bezier(.4, 0, 1, 1) both; }
+.settings-layer.closing .settings-backdrop { animation: sheet-fade-out .25s ease-in both; }
+.settings-layer.closing .settings-sheet { animation: sheet-drop .25s cubic-bezier(.4, 0, 1, 1) both; }
 
 @keyframes sheet-rise { from { translate: 0 100%; } to { translate: 0 0; } }
 @keyframes sheet-drop { from { translate: 0 0; } to { translate: 0 105%; } }
