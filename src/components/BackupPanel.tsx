@@ -57,23 +57,23 @@ export function BackupPanel() {
 
   return (
     <>
-      <div className="panel">
-        <div className="kv">
-          <span>Dernière sauvegarde</span>
-          <span className="muted">{lastExport ? when.format(new Date(lastExport)) : 'jamais'}</span>
-        </div>
-        <div className="kv actions">
-          <button type="button" className="secondary" onClick={() => void onExport()}>
-            Exporter ma progression
-          </button>
-          <button type="button" className="secondary" onClick={() => input.current?.click()}>
-            Importer une sauvegarde
-          </button>
-          <input ref={input} type="file" accept="application/json,.json" hidden onChange={(e) => void onImport(e.target.files?.[0])} />
+      <div className="ios-group">
+        <div className="ios-row">
+          <span className="ios-label">Dernière sauvegarde</span>
+          <span className="ios-value">{lastExport ? when.format(new Date(lastExport)) : 'jamais'}</span>
         </div>
       </div>
+      <div className="ios-group">
+        <button type="button" className="ios-row action" onClick={() => void onExport()}>
+          Exporter ma progression
+        </button>
+        <button type="button" className="ios-row action" onClick={() => input.current?.click()}>
+          Importer une sauvegarde
+        </button>
+        <input ref={input} type="file" accept="application/json,.json" hidden onChange={(e) => void onImport(e.target.files?.[0])} />
+      </div>
       {message && <p className={`backup-msg${message.ok ? '' : ' error'}`} role="status">{message.text}</p>}
-      <p className="muted small hint">L’import ajoute les révisions qui manquent ici, sans rien effacer. Range tes sauvegardes sur Drive.</p>
+      <p className="ios-footer">L’import ajoute les révisions qui manquent ici, sans rien effacer. Range tes sauvegardes sur Drive.</p>
     </>
   );
 }

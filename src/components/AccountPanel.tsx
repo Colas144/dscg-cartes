@@ -10,7 +10,7 @@ export function AccountPanel() {
   const [busy, setBusy] = useState(false);
 
   if (state.kind === 'local') {
-    return <div className="panel notice">La synchronisation n’est pas configurée dans cette version.</div>;
+    return <p className="ios-footer">La synchronisation n’est pas configurée dans cette version.</p>;
   }
 
   if (!email) {
@@ -21,7 +21,7 @@ export function AccountPanel() {
       setBusy(false);
     };
     return (
-      <form className="panel login" onSubmit={(e) => void submit(e)}>
+      <form className="ios-group login" onSubmit={(e) => void submit(e)}>
         <p className="muted small">Connecte-toi pour retrouver ta progression sur l’iPhone et sur le Mac.</p>
         <input type="email" autoComplete="username" placeholder="E-mail" value={mail} onChange={(e) => setMail(e.target.value)} required />
         <input type="password" autoComplete="current-password" placeholder="Mot de passe" value={password} onChange={(e) => setPassword(e.target.value)} required />
@@ -33,17 +33,19 @@ export function AccountPanel() {
 
   const { text, tone } = describeSync(state);
   return (
-    <div className="panel">
-      <div className="kv"><span>Compte</span><span className="muted ellipsis">{email}</span></div>
-      <div className="kv"><span>État</span><span className={`sync-text ${tone}`}>{text}</span></div>
-      <div className="kv actions">
-        <button type="button" className="secondary" onClick={requestSync} disabled={state.kind === 'syncing'}>
+    <>
+      <div className="ios-group">
+        <div className="ios-row"><span className="ios-label">E-mail</span><span className="ios-value ellipsis">{email}</span></div>
+        <div className="ios-row"><span className="ios-label">État</span><span className={`ios-value sync-text ${tone}`}>{text}</span></div>
+      </div>
+      <div className="ios-group">
+        <button type="button" className="ios-row action" onClick={requestSync} disabled={state.kind === 'syncing'}>
           Synchroniser maintenant
         </button>
-        <button type="button" className="secondary" onClick={() => void signOut()}>
+        <button type="button" className="ios-row danger" onClick={() => void signOut()}>
           Se déconnecter
         </button>
       </div>
-    </div>
+    </>
   );
 }

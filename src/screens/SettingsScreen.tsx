@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { AccountPanel } from '../components/AccountPanel.tsx';
 import { BackupPanel } from '../components/BackupPanel.tsx';
@@ -23,94 +23,193 @@ function Stepper({ value, min, max, step, onChange, label }: { value: number; mi
   );
 }
 
-/** The settings page, for a direct link to #/reglages: the tabs open the same content in a sheet. */
+/** The settings page, for a direct link to #/reglages: the tabs open the same pages in a sheet. */
 export function SettingsScreen() {
   const navigate = useNavigate();
   const here = useLocation();
   // Back to the tab it was opened from; opened directly (no history in the app), back to the home tab.
   const back = () => (here.key === 'default' ? navigate('/') : navigate(-1));
   return (
-    <main className="screen">
+    <main className="screen settings-page">
       <button className="back" onClick={back}>‹ Retour</button>
-      <h1 className="screen-title">Réglages</h1>
-      <SettingsContent />
+      <SettingsPages />
     </main>
   );
 }
 
-/** Every setting, in sections: shown in the settings sheet and on the settings page. */
-export function SettingsContent() {
+export type SettingsPage = 'home' | 'compte' | 'revisions' | 'affichage' | 'sauvegarde' | 'apropos';
+
+const TITLES: Record<SettingsPage, string> = {
+  home: 'Réglages',
+  compte: 'Compte',
+  revisions: 'Révisions',
+  affichage: 'Affichage',
+  sauvegarde: 'Sauvegarde',
+  apropos: 'À propos',
+};
+
+const CHEVRON = (
+  <svg className="ios-chevron" viewBox="0 0 8 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M1 1l6 6-6 6" />
+  </svg>
+);
+
+function NavRow({ page, onOpen }: { page: Exclude<SettingsPage, 'home'>; onOpen: (p: SettingsPage) => void }) {
+  return (
+    <button type="button" className="ios-row nav" onClick={() => onOpen(page)}>
+      <span className="ios-label">{TITLES[page]}</span>
+      {CHEVRON}
+    </button>
+  );
+}
+
+/** The settings home: only the names of the sub-pages, as sober as iOS settings. */
+function Home({ onOpen }: { onOpen: (p: SettingsPage) => void }) {
+  return (
+    <>
+      <div className="ios-group">
+        <NavRow page="compte" onOpen={onOpen} />
+      </div>
+      <div className="ios-group">
+        <NavRow page="revisions" onOpen={onOpen} />
+        <NavRow page="affichage" onOpen={onOpen} />
+        <NavRow page="sauvegarde" onOpen={onOpen} />
+      </div>
+      <div className="ios-group">
+        <NavRow page="apropos" onOpen={onOpen} />
+      </div>
+    </>
+  );
+}
+
+function Row({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+  return (
+    <div className="ios-row">
+      <span className="ios-label">
+        {label}
+        {hint && <span className="ios-hint">{hint}</span>}
+      </span>
+      {children}
+    </div>
+  );
+}
+
+function Revisions() {
   const { settings, updateSettings } = useAppData();
+  return (
+    <div className="ios-group">
+      <Row label="Nouvelles cartes / jour">
+        <Stepper label="Nouvelles cartes par jour" value={settings.newPerDay} min={0} max={100} step={5} onChange={(v) => void updateSettings({ newPerDay: v })} />
+      </Row>
+      <Row label="Révisions max / jour">
+        <Stepper label="Plafond de révisions par jour" value={settings.reviewCap} min={10} max={500} step={10} onChange={(v) => void updateSettings({ reviewCap: v })} />
+      </Row>
+      <Row label="Jours / semaine" hint="Le jour de repos est libre">
+        <Stepper label="Jours de révision par semaine" value={settings.daysPerWeek} min={3} max={7} step={1} onChange={(v) => void updateSettings({ daysPerWeek: v })} />
+      </Row>
+      <Row label="Fin des nouvelles" hint="Jours avant l’examen">
+        <Stepper label="Jours avant l’examen pour avoir vu toutes les cartes" value={settings.introBufferDays} min={0} max={180} step={15} onChange={(v) => void updateSettings({ introBufferDays: v })} />
+      </Row>
+      <label className="ios-row">
+        <span className="ios-label">Date de l’examen</span>
+        <input className="date" type="date" value={settings.examDate} onChange={(e) => e.target.value && void updateSettings({ examDate: e.target.value })} />
+      </label>
+    </div>
+  );
+}
+
+function Display() {
+  const { settings, updateSettings } = useAppData();
+  return (
+    <div className="ios-group">
+      <Row label="Thème">
+        <div className="segmented" role="radiogroup" aria-label="Thème">
+          {APPEARANCES.map((a) => (
+            <button
+              key={a.value}
+              type="button"
+              role="radio"
+              aria-checked={settings.appearance === a.value}
+              className={settings.appearance === a.value ? 'on' : undefined}
+              onClick={() => void updateSettings({ appearance: a.value })}
+            >
+              {a.label}
+            </button>
+          ))}
+        </div>
+      </Row>
+    </div>
+  );
+}
+
+function About() {
   const [persisted, setPersisted] = useState<boolean | null>(null);
   useEffect(() => {
     if (navigator.storage?.persisted) void navigator.storage.persisted().then(setPersisted);
     else setPersisted(false);
   }, []);
+  return (
+    <div className="ios-group">
+      <Row label="Version"><span className="ios-value">{__APP_VERSION__}</span></Row>
+      <Row label="Mise en ligne"><span className="ios-value">{buildDate}</span></Row>
+      <Row label="Stockage protégé"><span className="ios-value">{persisted === null ? '…' : persisted ? 'oui' : 'non'}</span></Row>
+    </div>
+  );
+}
+
+function PageBody({ page, onOpen }: { page: SettingsPage; onOpen: (p: SettingsPage) => void }) {
+  switch (page) {
+    case 'home':
+      return <Home onOpen={onOpen} />;
+    case 'compte':
+      return <AccountPanel />;
+    case 'revisions':
+      return <Revisions />;
+    case 'affichage':
+      return <Display />;
+    case 'sauvegarde':
+      return <BackupPanel />;
+    case 'apropos':
+      return <About />;
+  }
+}
+
+/**
+ * The settings, as iOS settings: a sober home listing the sub-pages; a sub-page slides in from the
+ * right, with "‹ Réglages" to come back. `closeButton` is the sheet's ✕, when shown in a sheet.
+ */
+export function SettingsPages({ closeButton }: { closeButton?: ReactNode }) {
+  const [page, setPage] = useState<SettingsPage>('home');
+  const [move, setMove] = useState<'push' | 'pop' | null>(null);
+  const open = (p: SettingsPage) => {
+    setMove('push');
+    setPage(p);
+  };
+  const back = () => {
+    setMove('pop');
+    setPage('home');
+  };
+  const sub = page !== 'home';
 
   return (
-    <>
-      <h2 className="section-title">Compte et synchronisation</h2>
-      <AccountPanel />
-
-      <h2 className="section-title">Révisions</h2>
-      <div className="panel">
-        <div className="kv">
-          <span>Nouvelles cartes par jour</span>
-          <Stepper label="Nouvelles cartes par jour" value={settings.newPerDay} min={0} max={100} step={5} onChange={(v) => void updateSettings({ newPerDay: v })} />
-        </div>
-        <div className="kv">
-          <span>Plafond de révisions par jour</span>
-          <Stepper label="Plafond de révisions" value={settings.reviewCap} min={10} max={500} step={10} onChange={(v) => void updateSettings({ reviewCap: v })} />
-        </div>
-        <div className="kv">
-          <span>Jours de révision par semaine<br /><span className="muted small">le jour de repos est libre</span></span>
-          <Stepper label="Jours de révision par semaine" value={settings.daysPerWeek} min={3} max={7} step={1} onChange={(v) => void updateSettings({ daysPerWeek: v })} />
-        </div>
-        <div className="kv">
-          <span>Finir les nouvelles cartes<br /><span className="muted small">jours avant l’examen</span></span>
-          <Stepper label="Jours avant l’examen pour avoir vu toutes les cartes" value={settings.introBufferDays} min={0} max={180} step={15} onChange={(v) => void updateSettings({ introBufferDays: v })} />
-        </div>
-        <label className="kv">
-          <span>Date de l’examen</span>
-          <input
-            className="date"
-            type="date"
-            value={settings.examDate}
-            onChange={(e) => e.target.value && void updateSettings({ examDate: e.target.value })}
-          />
-        </label>
+    <div className="settings-pages">
+      <header className={`settings-sheet-top${sub ? ' sub' : ''}`}>
+        {sub ? (
+          <button type="button" className="settings-back" onClick={back}>
+            <svg viewBox="0 0 8 14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M7 1L1 7l6 6" />
+            </svg>
+            Réglages
+          </button>
+        ) : (
+          <span />
+        )}
+        <h2 id="settings-sheet-title">{TITLES[page]}</h2>
+        {closeButton ?? <span />}
+      </header>
+      <div key={page} className={`settings-sheet-body${move ? ` ${move}` : ''}`}>
+        <PageBody page={page} onOpen={open} />
       </div>
-
-      <h2 className="section-title">Affichage</h2>
-      <div className="panel">
-        <div className="kv">
-          <span>Thème</span>
-          <div className="segmented" role="radiogroup" aria-label="Thème">
-            {APPEARANCES.map((a) => (
-              <button
-                key={a.value}
-                type="button"
-                role="radio"
-                aria-checked={settings.appearance === a.value}
-                className={settings.appearance === a.value ? 'on' : undefined}
-                onClick={() => void updateSettings({ appearance: a.value })}
-              >
-                {a.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <h2 className="section-title">Sauvegarde</h2>
-      <BackupPanel />
-
-      <h2 className="section-title">Application</h2>
-      <div className="panel">
-        <div className="kv"><span>Stockage protégé</span><span className="muted">{persisted === null ? '…' : persisted ? 'oui' : 'non'}</span></div>
-        <div className="kv"><span>Version</span><span className="muted">{__APP_VERSION__}</span></div>
-        <div className="kv"><span>Déployée le</span><span className="muted">{buildDate}</span></div>
-      </div>
-    </>
+    </div>
   );
 }

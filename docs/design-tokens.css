@@ -20,6 +20,8 @@
   --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  /* The Apple system font (SF Pro on iPhone and Mac), for the iOS-style settings. Nothing to load. */
+  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
 
   --radius-card: 12px;
   --radius-pill: 999px;

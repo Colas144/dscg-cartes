@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { SettingsContent } from '../screens/SettingsScreen.tsx';
+import { SettingsPages } from '../screens/SettingsScreen.tsx';
 
 // Settings open in a sheet over the current tab, as in iOS apps: it rises from the bottom (about 0.4 s,
 // fast then slowing down) while the page behind dims, and drops back down when closed (about 0.25 s).
@@ -66,17 +66,15 @@ function SettingsSheet({ closing, onClose }: { closing: boolean; onClose: () => 
     <div className={`settings-layer${closing ? ' closing' : ''}`}>
       <button className="settings-backdrop" aria-label="Fermer les réglages" tabIndex={-1} onClick={onClose} />
       <section className="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-sheet-title">
-        <header className="settings-sheet-top">
-          <h2 id="settings-sheet-title">Réglages</h2>
-          <button ref={closeBtn} className="settings-close" aria-label="Fermer" onClick={onClose}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
-          </button>
-        </header>
-        <div className="settings-sheet-body">
-          <SettingsContent />
-        </div>
+        <SettingsPages
+          closeButton={
+            <button ref={closeBtn} className="settings-close" aria-label="Fermer" onClick={onClose}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          }
+        />
       </section>
     </div>
   );
