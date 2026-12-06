@@ -72,7 +72,6 @@ button.back { border: 0; background: none; font: inherit; cursor: pointer; }
   inset: 0;
   border: 0;
   background: color-mix(in srgb, var(--ink) 22%, transparent);
-  /* Linear, as the status bar tint that follows it (src/components/statusTint.ts). */
   animation: sheet-fade-in .35s linear both;
 }
 .settings-sheet {
