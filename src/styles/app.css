@@ -84,8 +84,10 @@ button.back { border: 0; background: none; font: inherit; cursor: pointer; }
   margin: 0 auto;
   border-radius: 24px 24px 0 0;
   background: var(--bg);
-  /* The sheet stands out from the page by its shadow and rounded corners. */
-  box-shadow: 0 -10px 40px color-mix(in srgb, var(--ink) 16%, transparent), 0 -.5px 0 color-mix(in srgb, var(--ink) 12%, transparent);
+  /* The sheet stands out by a hairline edge and a very short, faint shadow. The shadow must fade out
+     within the 12 px gap above the sheet: reaching the status bar (painted by iOS, out of its reach)
+     would show a line there. */
+  box-shadow: 0 -1px 6px color-mix(in srgb, var(--ink) 7%, transparent), 0 -.5px 0 color-mix(in srgb, var(--ink) 14%, transparent);
   z-index: 1;
   animation: sheet-rise .42s cubic-bezier(.32, .72, 0, 1) both;
 }
