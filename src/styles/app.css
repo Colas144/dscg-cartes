@@ -77,8 +77,8 @@ button, input { font: inherit; color: inherit; }
 }
 
 .tabbar-inner {
+  position: relative;
   display: flex;
-  gap: 2px;
   width: 100%;
   max-width: 560px;
   padding: 4px;
@@ -116,11 +116,55 @@ button, input { font: inherit; color: inherit; }
 }
 
 .tab svg { width: 24px; height: 24px; }
-.tab.active {
-  color: var(--bleu);
-  font-weight: 700;
+.tab { position: relative; z-index: 1; }
+.tab.active { color: var(--bleu); font-weight: 700; }
+.moved-0 .tab.active svg { animation: tab-pop-0 .32s cubic-bezier(.3, 1.6, .5, 1); }
+.moved-1 .tab.active svg { animation: tab-pop-1 .32s cubic-bezier(.3, 1.6, .5, 1); }
+
+/* The gray pill under the current tab. It glides to the tab touched and, on the way, turns into a
+   clear glass lens larger than the bar, then settles back (as in iOS 26, about 0.3 s). */
+.tab-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / var(--n));
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--ink) 8%, transparent);
+  translate: calc(var(--i) * 100%) 0;
+  transition: translate .34s cubic-bezier(.3, 1.3, .5, 1);
 }
+.tab-pill.no-glide { transition: none; }
+.tab-pill.hidden { opacity: 0; }
+.moved-0 .tab-pill { animation: tab-lens-0 .36s ease-out; }
+.moved-1 .tab-pill { animation: tab-lens-1 .36s ease-out; }
+.tabbar-inner.moved-0 { animation: tab-bar-0 .36s ease-out; }
+.tabbar-inner.moved-1 { animation: tab-bar-1 .36s ease-out; }
+
+@keyframes tab-lens-0 {
+  0%, 100% { scale: 1; }
+  30%, 55% {
+    scale: 1.14 1.3;
+    background: color-mix(in srgb, var(--surface) 45%, transparent);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 16%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--surface) 95%, transparent),
+      inset 0 -3px 8px color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+}
+@keyframes tab-lens-1 {
+  0%, 100% { scale: 1; }
+  30%, 55% {
+    scale: 1.14 1.3;
+    background: color-mix(in srgb, var(--surface) 45%, transparent);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 16%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--surface) 95%, transparent),
+      inset 0 -3px 8px color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+}
+@keyframes tab-bar-0 { 0%, 100% { scale: 1; } 35% { scale: 1.03; } }
+@keyframes tab-bar-1 { 0%, 100% { scale: 1; } 35% { scale: 1.03; } }
+@keyframes tab-pop-0 { 0%, 100% { scale: 1; } 45% { scale: 1.15; } }
+@keyframes tab-pop-1 { 0%, 100% { scale: 1; } 45% { scale: 1.15; } }
 
 /* ---------- Surfaces ---------- */
 
