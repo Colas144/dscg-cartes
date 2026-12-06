@@ -71,8 +71,9 @@ button.back { border: 0; background: none; font: inherit; cursor: pointer; }
   position: absolute;
   inset: 0;
   border: 0;
-  background: color-mix(in srgb, var(--ink) 22%, transparent);
-  animation: sheet-fade-in .35s linear both;
+  /* No dimming: iOS repaints the status bar only after the animation, so a dimmed page showed a line
+     under it while the sheet moved. The backdrop is only there to close the sheet when touched. */
+  background: transparent;
 }
 .settings-sheet {
   position: absolute;
@@ -83,7 +84,8 @@ button.back { border: 0; background: none; font: inherit; cursor: pointer; }
   margin: 0 auto;
   border-radius: 24px 24px 0 0;
   background: var(--bg);
-  /* No shadow: it darkened a band above the sheet, on top of the even backdrop. */
+  /* The sheet stands out from the page by its shadow and rounded corners. */
+  box-shadow: 0 -10px 40px color-mix(in srgb, var(--ink) 16%, transparent), 0 -.5px 0 color-mix(in srgb, var(--ink) 12%, transparent);
   z-index: 1;
   animation: sheet-rise .42s cubic-bezier(.32, .72, 0, 1) both;
 }
@@ -116,13 +118,11 @@ button.back { border: 0; background: none; font: inherit; cursor: pointer; }
   padding: 0 16px calc(24px + env(safe-area-inset-bottom));
   animation: sheet-fade-in .25s ease-out .15s both;
 }
-.settings-layer.closing .settings-backdrop { animation: sheet-fade-out .25s linear both; }
 .settings-layer.closing .settings-sheet { animation: sheet-drop .25s cubic-bezier(.4, 0, 1, 1) both; }
 
 @keyframes sheet-rise { from { translate: 0 100%; } to { translate: 0 0; } }
 @keyframes sheet-drop { from { translate: 0 0; } to { translate: 0 105%; } }
 @keyframes sheet-fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes sheet-fade-out { from { opacity: 1; } to { opacity: 0; } }
 
 .label {
   font: 500 12px/1.3 var(--font-mono);
