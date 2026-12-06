@@ -1,4 +1,5 @@
 import { useSettingsSheet } from './SettingsSheet.tsx';
+import { SyncCloud } from './SyncStatus.tsx';
 
 // A gear, drawn like the tab bar icons.
 const GEAR =
@@ -11,11 +12,14 @@ export function ScreenTitle({ children }: { children: string }) {
   return (
     <div className="screen-head">
       <h1 className="screen-title">{children}</h1>
-      <button className="settings-btn" aria-label="Réglages" aria-haspopup="dialog" onClick={openSettings}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d={GEAR} />
-        </svg>
-      </button>
+      <div className="screen-actions">
+        <SyncCloud />
+        <button className="settings-btn" aria-label="Réglages" aria-haspopup="dialog" onClick={() => openSettings()}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d={GEAR} />
+          </svg>
+        </button>
+      </div>
     </div>
   );
 }

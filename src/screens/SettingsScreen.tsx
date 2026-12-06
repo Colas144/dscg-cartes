@@ -178,8 +178,8 @@ function PageBody({ page, onOpen }: { page: SettingsPage; onOpen: (p: SettingsPa
  * The settings, as iOS settings: a sober home listing the sub-pages; a sub-page slides in from the
  * right, with "‹ Réglages" to come back. `closeButton` is the sheet's ✕, when shown in a sheet.
  */
-export function SettingsPages({ closeButton }: { closeButton?: ReactNode }) {
-  const [page, setPage] = useState<SettingsPage>('home');
+export function SettingsPages({ closeButton, startPage = 'home' }: { closeButton?: ReactNode; startPage?: SettingsPage }) {
+  const [page, setPage] = useState<SettingsPage>(startPage);
   const [move, setMove] = useState<'push' | 'pop' | null>(null);
   const open = (p: SettingsPage) => {
     setMove('push');

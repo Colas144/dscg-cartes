@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useSettingsSheet } from '../components/SettingsSheet.tsx';
 import { useSync, type SyncState } from '../sync/SyncProvider.tsx';
 
@@ -31,16 +32,32 @@ export function describeSync(state: SyncState, now = new Date()): { text: string
   }
 }
 
-/** One line on the home screen. Tapping it opens the account settings. */
-export function SyncStatus() {
+// Shown only while syncing (after a short delay, so a quick sync does not flicker) or when the
+// progress is not synced; nothing when all is well, nor when sync is not set up.
+const SHOW_SYNCING_AFTER_MS = 700;
+
+const CLOUD = 'M7 18.5a4.5 4.5 0 0 1-.55-8.97A6 6 0 0 1 17.6 8.6a4.75 4.75 0 0 1-.1 9.9H7z';
+
+/** A small cloud beside the gear, iOS-style: arrow while syncing, crossed out when not synced. Opens Compte. */
+export function SyncCloud() {
   const { state } = useSync();
   const { openSettings } = useSettingsSheet();
-  if (state.kind === 'local') return null;
+  const syncing = state.kind === 'syncing';
+  const [showSyncing, setShowSyncing] = useState(false);
+  useEffect(() => {
+    if (!syncing) return setShowSyncing(false);
+    const timer = window.setTimeout(() => setShowSyncing(true), SHOW_SYNCING_AFTER_MS);
+    return () => window.clearTimeout(timer);
+  }, [syncing]);
+
+  if (state.kind === 'local' || state.kind === 'ok' || (syncing && !showSyncing)) return null;
   const { text, tone } = describeSync(state);
   return (
-    <button className={`sync-status ${tone}`} aria-haspopup="dialog" onClick={openSettings}>
-      <span className="sync-dot" aria-hidden="true" />
-      {text}
+    <button className={`sync-cloud ${syncing ? 'syncing' : tone}`} aria-label={text} title={text} aria-haspopup="dialog" onClick={() => openSettings('compte')}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d={CLOUD} />
+        {syncing ? <path d="M12 16.5v-5.5M9.6 13.4 12 11l2.4 2.4" /> : <path d="M4 4l16 16" />}
+      </svg>
     </button>
   );
 }

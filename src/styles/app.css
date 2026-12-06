@@ -46,6 +46,25 @@ button, input { font: inherit; color: inherit; }
 /* A tab's title with the round settings button on its right, centered on the title's line. */
 .screen-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 20px; }
 .screen-head .screen-title { margin: 0; }
+.screen-actions { display: flex; align-items: center; gap: 4px; flex: none; }
+/* Sync cloud: a bare icon beside the gear, only when something is not synced. */
+.sync-cloud {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  animation: hint-in .25s ease-out both;
+}
+.sync-cloud svg { width: 24px; height: 24px; }
+.sync-cloud.bad { color: var(--nul); }
+.sync-cloud.syncing svg { animation: cloud-pulse 1.4s ease-in-out infinite; }
+@keyframes cloud-pulse { 50% { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .sync-cloud.syncing svg { animation: none; } }
 .settings-btn {
   flex: none;
   display: grid;
@@ -670,21 +689,6 @@ label.kv { cursor: pointer; }
 
 /* ---------- Sync ---------- */
 
-.sync-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 32px;
-  margin: -12px 0 14px;
-  font-size: 14px;
-  color: var(--muted);
-  text-decoration: none;
-}
-.sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
-.sync-status { border: 0; background: none; padding: 0; font-family: inherit; cursor: pointer; }
-.sync-status.ok .sync-dot { background: var(--exe); }
-.sync-status.bad .sync-dot { background: var(--nul); }
-.sync-status.bad { color: var(--nul); }
 .sync-text.ok { color: var(--exe); }
 .sync-text.bad { color: var(--nul); }
 .sync-text { text-align: right; }

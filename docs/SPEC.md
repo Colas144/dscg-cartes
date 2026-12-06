@@ -148,7 +148,7 @@ La logique de planification et de composition de session est un module pur, sans
 - Compte à rebours jusqu'à l'examen.
 - Objectif de la semaine (6 jours sur 7 par défaut, jour de repos libre) avec le nombre de semaines réussies de suite, et temps passé aujourd'hui. Pas de série de jours consécutifs : un jour de repos ne doit jamais rien casser.
 - Ton : l'app motive, elle ne culpabilise pas. Jamais de compteur de « retard » ni de couleur d'alerte sur la progression.
-- État de synchronisation.
+- État de synchronisation : rien quand tout est à jour ; un petit nuage à côté de l'engrenage pendant une synchronisation (flèche) ou quand la progression n'est pas synchronisée (nuage barré, rouge en cas d'erreur). Le toucher ouvre Réglages › Compte, où se lit le détail.
 - État vide : « Rien à réviser aujourd'hui », avec la prochaine échéance et l'accès à la session libre.
 
 ### 6.2 Session

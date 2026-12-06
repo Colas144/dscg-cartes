@@ -1,14 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { SettingsPages } from '../screens/SettingsScreen.tsx';
+import { SettingsPages, type SettingsPage } from '../screens/SettingsScreen.tsx';
 
 // Settings open in a sheet over the current tab, as in iOS apps: it rises from the bottom (about 0.4 s,
 // fast then slowing down) while the page behind dims, and drops back down when closed (about 0.25 s).
 
 const CLOSE_MS = 250;
 
-const SheetContext = createContext<{ openSettings: () => void }>({ openSettings: () => {} });
+const SheetContext = createContext<{ openSettings: (page?: SettingsPage) => void }>({ openSettings: () => {} });
 
-/** Opens the settings sheet: for the gear button and the sync status line. */
+/** Opens the settings sheet, on its home or on a sub-page: for the gear and the sync cloud. */
 export function useSettingsSheet() {
   return useContext(SheetContext);
 }
@@ -17,10 +17,12 @@ type Phase = 'closed' | 'open' | 'closing';
 
 export function SettingsSheetProvider({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<Phase>('closed');
+  const [startPage, setStartPage] = useState<SettingsPage>('home');
   const opener = useRef<HTMLElement | null>(null);
 
-  const openSettings = useCallback(() => {
+  const openSettings = useCallback((page: SettingsPage = 'home') => {
     opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setStartPage(page);
     setPhase('open');
   }, []);
   const close = useCallback(() => setPhase((p) => (p === 'open' ? 'closing' : p)), []);
@@ -53,12 +55,12 @@ export function SettingsSheetProvider({ children }: { children: ReactNode }) {
   return (
     <SheetContext.Provider value={{ openSettings }}>
       {children}
-      {phase !== 'closed' && <SettingsSheet closing={phase === 'closing'} onClose={close} />}
+      {phase !== 'closed' && <SettingsSheet startPage={startPage} closing={phase === 'closing'} onClose={close} />}
     </SheetContext.Provider>
   );
 }
 
-function SettingsSheet({ closing, onClose }: { closing: boolean; onClose: () => void }) {
+function SettingsSheet({ startPage, closing, onClose }: { startPage: SettingsPage; closing: boolean; onClose: () => void }) {
   const closeBtn = useRef<HTMLButtonElement>(null);
   useEffect(() => closeBtn.current?.focus(), []);
 
@@ -67,6 +69,7 @@ function SettingsSheet({ closing, onClose }: { closing: boolean; onClose: () => 
       <button className="settings-backdrop" aria-label="Fermer les réglages" tabIndex={-1} onClick={onClose} />
       <section className="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-sheet-title">
         <SettingsPages
+          startPage={startPage}
           closeButton={
             <button ref={closeBtn} className="settings-close" aria-label="Fermer" onClick={onClose}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
