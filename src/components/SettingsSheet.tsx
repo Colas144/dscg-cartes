@@ -1,0 +1,81 @@
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { SettingsContent } from '../screens/SettingsScreen.tsx';
+
+// Settings open in a sheet over the current tab, as in iOS apps: it rises from the bottom (about 0.4 s,
+// fast then slowing down) while the page behind dims, and drops back down when closed (about 0.25 s).
+
+const CLOSE_MS = 250;
+
+const SheetContext = createContext<{ openSettings: () => void }>({ openSettings: () => {} });
+
+/** Opens the settings sheet: for the gear button and the sync status line. */
+export function useSettingsSheet() {
+  return useContext(SheetContext);
+}
+
+type Phase = 'closed' | 'open' | 'closing';
+
+export function SettingsSheetProvider({ children }: { children: ReactNode }) {
+  const [phase, setPhase] = useState<Phase>('closed');
+  const opener = useRef<HTMLElement | null>(null);
+
+  const openSettings = useCallback(() => {
+    opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setPhase('open');
+  }, []);
+  const close = useCallback(() => setPhase((p) => (p === 'open' ? 'closing' : p)), []);
+
+  // The drop animation plays, then the sheet goes away and focus returns to the button that opened it.
+  useEffect(() => {
+    if (phase !== 'closing') return;
+    const timer = window.setTimeout(() => {
+      setPhase('closed');
+      opener.current?.focus();
+    }, CLOSE_MS);
+    return () => window.clearTimeout(timer);
+  }, [phase]);
+
+  // While the sheet is up, the page behind does not scroll, and Escape closes it.
+  useEffect(() => {
+    if (phase === 'closed') return;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [phase, close]);
+
+  return (
+    <SheetContext.Provider value={{ openSettings }}>
+      {children}
+      {phase !== 'closed' && <SettingsSheet closing={phase === 'closing'} onClose={close} />}
+    </SheetContext.Provider>
+  );
+}
+
+function SettingsSheet({ closing, onClose }: { closing: boolean; onClose: () => void }) {
+  const closeBtn = useRef<HTMLButtonElement>(null);
+  useEffect(() => closeBtn.current?.focus(), []);
+
+  return (
+    <div className={`sheet-layer${closing ? ' closing' : ''}`}>
+      <button className="sheet-backdrop" aria-label="Fermer les réglages" tabIndex={-1} onClick={onClose} />
+      <section className="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-sheet-title">
+        <header className="settings-sheet-top">
+          <h2 id="settings-sheet-title">Réglages</h2>
+          <button ref={closeBtn} className="sheet-close" aria-label="Fermer" onClick={onClose}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </header>
+        <div className="settings-sheet-body">
+          <SettingsContent />
+        </div>
+      </section>
+    </div>
+  );
+}

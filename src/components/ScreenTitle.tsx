@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { useSettingsSheet } from './SettingsSheet.tsx';
 
 // A gear, drawn like the tab bar icons.
 const GEAR =
@@ -7,14 +7,15 @@ const GEAR =
 
 /** The title of a tab's screen, with the round settings button on its right (settings left the tab bar). */
 export function ScreenTitle({ children }: { children: string }) {
+  const { openSettings } = useSettingsSheet();
   return (
     <div className="screen-head">
       <h1 className="screen-title">{children}</h1>
-      <Link className="settings-btn" to="/reglages" aria-label="Réglages">
+      <button className="settings-btn" aria-label="Réglages" aria-haspopup="dialog" onClick={openSettings}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d={GEAR} />
         </svg>
-      </Link>
+      </button>
     </div>
   );
 }

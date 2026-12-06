@@ -23,12 +23,24 @@ function Stepper({ value, min, max, step, onChange, label }: { value: number; mi
   );
 }
 
+/** The settings page, for a direct link to #/reglages: the tabs open the same content in a sheet. */
 export function SettingsScreen() {
-  const { settings, updateSettings } = useAppData();
   const navigate = useNavigate();
   const here = useLocation();
   // Back to the tab it was opened from; opened directly (no history in the app), back to the home tab.
   const back = () => (here.key === 'default' ? navigate('/') : navigate(-1));
+  return (
+    <main className="screen">
+      <button className="back" onClick={back}>‹ Retour</button>
+      <h1 className="screen-title">Réglages</h1>
+      <SettingsContent />
+    </main>
+  );
+}
+
+/** Every setting, in sections: shown in the settings sheet and on the settings page. */
+export function SettingsContent() {
+  const { settings, updateSettings } = useAppData();
   const [persisted, setPersisted] = useState<boolean | null>(null);
   useEffect(() => {
     if (navigator.storage?.persisted) void navigator.storage.persisted().then(setPersisted);
@@ -36,10 +48,7 @@ export function SettingsScreen() {
   }, []);
 
   return (
-    <main className="screen">
-      <button className="back" onClick={back}>‹ Retour</button>
-      <h1 className="screen-title">Réglages</h1>
-
+    <>
       <h2 className="section-title">Compte et synchronisation</h2>
       <AccountPanel />
 
@@ -102,6 +111,6 @@ export function SettingsScreen() {
         <div className="kv"><span>Version</span><span className="muted">{__APP_VERSION__}</span></div>
         <div className="kv"><span>Déployée le</span><span className="muted">{buildDate}</span></div>
       </div>
-    </main>
+    </>
   );
 }

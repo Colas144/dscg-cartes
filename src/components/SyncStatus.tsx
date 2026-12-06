@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { useSettingsSheet } from '../components/SettingsSheet.tsx';
 import { useSync, type SyncState } from '../sync/SyncProvider.tsx';
 
 const plural = (n: number) => `${n} révision${n > 1 ? 's' : ''}`;
@@ -34,12 +34,13 @@ export function describeSync(state: SyncState, now = new Date()): { text: string
 /** One line on the home screen. Tapping it opens the account settings. */
 export function SyncStatus() {
   const { state } = useSync();
+  const { openSettings } = useSettingsSheet();
   if (state.kind === 'local') return null;
   const { text, tone } = describeSync(state);
   return (
-    <Link to="/reglages" className={`sync-status ${tone}`}>
+    <button className={`sync-status ${tone}`} aria-haspopup="dialog" onClick={openSettings}>
       <span className="sync-dot" aria-hidden="true" />
       {text}
-    </Link>
+    </button>
   );
 }
