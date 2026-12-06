@@ -920,7 +920,7 @@ label.kv { cursor: pointer; }
 .subject-chevron { font-size: 20px; }
 .subject-head[aria-expanded="true"] .subject-chevron { transform: rotate(90deg); }
 .subject-chapter { font-weight: 400; }
-.subject .rows .label, .chapter-label { color: var(--bleu); font-weight: 700; }
+.subject .rows .label, .chapter-label { color: var(--bleu); font-size: 14px; font-weight: 600; text-transform: none; letter-spacing: 0; }
 
 /* Tests tab: a chapter folds onto its quiz and its themes. */
 .fold-row {
