@@ -223,7 +223,7 @@ button.ios-row:disabled { opacity: .5; }
   color: var(--muted);
 }
 /* Today: sentence-case titles, a little bolder than the figures' captions, as in iOS widgets. */
-.today .label { font-size: 14px; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.today .label, .subject-head .label-count { font-size: 14px; font-weight: 600; text-transform: none; letter-spacing: 0; }
 
 .muted { color: var(--muted); }
 
