@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { SettingsContent } from '../screens/SettingsScreen.tsx';
+import { animateStatusTint, linear, restoreStatusTint } from './statusTint.ts';
 
 // Settings open in a sheet over the current tab, as in iOS apps: it rises from the bottom (about 0.4 s,
 // fast then slowing down) while the page behind dims, and drops back down when closed (about 0.25 s).
@@ -24,6 +25,13 @@ export function SettingsSheetProvider({ children }: { children: ReactNode }) {
     setPhase('open');
   }, []);
   const close = useCallback(() => setPhase((p) => (p === 'open' ? 'closing' : p)), []);
+
+  // The status bar dims and brightens with the backdrop (same durations), so the screen stays even.
+  useEffect(() => {
+    if (phase === 'open') return animateStatusTint(0, 1, 350, linear);
+    if (phase === 'closing') return animateStatusTint(1, 0, CLOSE_MS, linear);
+    restoreStatusTint();
+  }, [phase]);
 
   // The drop animation plays, then the sheet goes away and focus returns to the button that opened it.
   useEffect(() => {

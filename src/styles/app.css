@@ -72,7 +72,8 @@ button.back { border: 0; background: none; font: inherit; cursor: pointer; }
   inset: 0;
   border: 0;
   background: color-mix(in srgb, var(--ink) 22%, transparent);
-  animation: sheet-fade-in .35s ease-out both;
+  /* Linear, as the status bar tint that follows it (src/components/statusTint.ts). */
+  animation: sheet-fade-in .35s linear both;
 }
 .settings-sheet {
   position: absolute;
@@ -116,7 +117,7 @@ button.back { border: 0; background: none; font: inherit; cursor: pointer; }
   padding: 0 16px calc(24px + env(safe-area-inset-bottom));
   animation: sheet-fade-in .25s ease-out .15s both;
 }
-.settings-layer.closing .settings-backdrop { animation: sheet-fade-out .25s ease-in both; }
+.settings-layer.closing .settings-backdrop { animation: sheet-fade-out .25s linear both; }
 .settings-layer.closing .settings-sheet { animation: sheet-drop .25s cubic-bezier(.4, 0, 1, 1) both; }
 
 @keyframes sheet-rise { from { translate: 0 100%; } to { translate: 0 0; } }
