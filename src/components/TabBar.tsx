@@ -1,4 +1,5 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
+import { resetFolds } from './fold.ts';
 
 const icon = (d: string) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -15,11 +16,14 @@ const TABS = [
 ];
 
 export function TabBar() {
+  const { pathname } = useLocation();
+  // Switching to another tab folds every list; touching the current tab leaves them as they are.
+  const isCurrent = (to: string, end: boolean) => (end ? pathname === to : pathname === to || pathname.startsWith(`${to}/`));
   return (
     <nav className="tabbar" aria-label="Navigation principale">
       <div className="tabbar-inner">
         {TABS.map((t) => (
-          <NavLink key={t.to} to={t.to} end={t.end} className={({ isActive }) => `tab${isActive ? ' active' : ''}`}>
+          <NavLink key={t.to} to={t.to} end={t.end} onClick={() => !isCurrent(t.to, t.end) && resetFolds()} className={({ isActive }) => `tab${isActive ? ' active' : ''}`}>
             {icon(t.d)}
             <span>{t.label}</span>
           </NavLink>

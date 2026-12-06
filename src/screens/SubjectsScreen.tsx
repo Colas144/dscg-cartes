@@ -11,7 +11,7 @@ const plural = (n: number) => `${n} chapitre${n > 1 ? 's' : ''}`;
 export function SubjectsScreen() {
   const { catalog } = useAppData();
   const list = subjects(catalog.tree, hasFiche);
-  const fold = useFold('dscg-matieres-open');
+  const fold = useFold('matieres');
 
   return (
     <main className="screen">

@@ -91,8 +91,8 @@ function Chapter({ ch, open, onToggle }: { ch: ChapterNode; open: boolean; onTog
 
 export function DecksScreen() {
   const { catalog, settings } = useAppData();
-  const subjectFold = useFold('dscg-tests-open');
-  const chapterFold = useFold('dscg-tests-chapter-open');
+  const subjectFold = useFold('tests');
+  const chapterFold = useFold('tests-chapitre');
 
   return (
     <main className="screen">
