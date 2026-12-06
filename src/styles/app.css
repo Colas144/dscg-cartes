@@ -283,14 +283,15 @@ button.ios-row:disabled { opacity: .5; }
   border-radius: var(--radius-pill);
   color: var(--muted);
   text-decoration: none;
-  font: 500 12px/1.2 var(--font-body);
+  /* As in Apple Music and Podcasts: SF Pro, 10 pt, semibold; the active tab only changes colour. */
+  font: 600 10px/1.2 var(--font-system);
   white-space: nowrap;
   transition: background-color .15s, color .15s;
 }
 
 .tab svg { width: 24px; height: 24px; }
 .tab { position: relative; z-index: 1; }
-.tab.active { color: var(--bleu); font-weight: 700; }
+.tab.active { color: var(--bleu); }
 .moved-0 .tab.active svg { animation: tab-pop-0 .32s cubic-bezier(.3, 1.6, .5, 1); }
 .moved-1 .tab.active svg { animation: tab-pop-1 .32s cubic-bezier(.3, 1.6, .5, 1); }
 
