@@ -10,7 +10,7 @@ export function SubjectHead({ ue, ueTitre, count, open, controls, onToggle }: {
   return (
     <button className="subject-head" aria-expanded={open} aria-controls={controls} onClick={onToggle}>
       <span className="row-main">
-        <span className="label">{ue} · <span className="label-count">{count}</span></span>
+        <span className="label">{ue} · {count}</span>
         <span className="subject-title">{ueTitre}</span>
       </span>
       <span className="chevron subject-chevron" aria-hidden="true">›</span>
