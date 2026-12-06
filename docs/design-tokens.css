@@ -61,6 +61,8 @@
 
 /* Repères typographiques
    Titre d'écran : var(--font-display) 800, 28 à 34 px
-   Question de carte : var(--font-body) 700, 20 à 22 px
-   Texte : var(--font-body) 400, 16 à 17 px, interligne 1.5
-   Étiquettes : var(--font-mono) 500, 12 px, capitales, espacement .08em */
+   Question de carte : var(--font-system) 700, 20 à 22 px
+   Texte : var(--font-system) 400, 16 à 17 px, interligne 1.5
+   Étiquettes : var(--font-system) 500, 12 px, capitales, espacement .08em, chiffres tabulaires
+   Dans l'app, tout est en police système (style iOS) sauf les titres d'écran ; les fiches gardent
+   leurs propres polices (body, display, mono). */
