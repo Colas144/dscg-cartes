@@ -23,7 +23,7 @@ export function TodayScreen() {
   const newLeft = data.cards.some((c) => !data.memory.has(c.id) && !isPaused(c, settings));
 
   return (
-    <main className="screen">
+    <main className="screen today">
       <ScreenTitle>Aujourd’hui</ScreenTitle>
 
       {total > 0 ? (
