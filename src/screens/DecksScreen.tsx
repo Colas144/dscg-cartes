@@ -8,6 +8,7 @@ import { themeStyle } from '../components/themeStyle.ts';
 import { useAppData } from '../data/AppData.tsx';
 import { QUIZ_MIN, QUIZ_SIZE, quizCards, subjectQuizCards } from '../scheduler/quiz.ts';
 import { countMastery } from '../scheduler/stats.ts';
+import { ScreenTitle } from '../components/ScreenTitle.tsx';
 
 const cards = (n: number) => `${n} carte${n > 1 ? 's' : ''}`;
 const chapters = (n: number) => `${n} chapitre${n > 1 ? 's' : ''}`;
@@ -96,7 +97,7 @@ export function DecksScreen() {
 
   return (
     <main className="screen">
-      <h1 className="screen-title">Tests</h1>
+      <ScreenTitle>Tests</ScreenTitle>
       <p className="muted small intro">Coupe l’interrupteur pour mettre un chapitre ou un thème en pause : il ne donne plus de nouvelles cartes, mais ses révisions continuent.</p>
       {catalog.tree.map((ue) => {
         const open = subjectFold.isOpen(ue.ue);

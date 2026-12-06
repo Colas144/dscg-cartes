@@ -5,6 +5,7 @@ import { SubjectHead } from '../components/SubjectHead.tsx';
 import { useAppData } from '../data/AppData.tsx';
 import { hasFiche } from '../fiches/fiches.ts';
 import { subjects } from '../fiches/library.ts';
+import { ScreenTitle } from '../components/ScreenTitle.tsx';
 
 const plural = (n: number) => `${n} chapitre${n > 1 ? 's' : ''}`;
 
@@ -15,7 +16,7 @@ export function SubjectsScreen() {
 
   return (
     <main className="screen">
-      <h1 className="screen-title">Matières</h1>
+      <ScreenTitle>Matières</ScreenTitle>
       {list.length === 0 && <p className="muted">Les matières apparaîtront ici avec leurs chapitres.</p>}
       {list.map((s) => {
         const open = fold.isOpen(s.ue);

@@ -13,7 +13,6 @@ const TABS = [
   { to: '/paquets', label: 'Tests', end: false, d: 'M4 7h12v13H4zM8 4h12v13' },
   { to: '/matieres', label: 'Matières', end: false, d: 'M4 19.5v-15A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5 1.5 1.5 0 0 0 5.5 21H20M8 7h8M8 11h5' },
   { to: '/tableau', label: 'Suivi', end: false, d: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
-  { to: '/reglages', label: 'Réglages', end: false, d: 'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4' },
 ];
 
 export function TabBar() {

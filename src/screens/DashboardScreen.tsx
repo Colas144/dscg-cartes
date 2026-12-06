@@ -15,6 +15,7 @@ import {
 } from '../scheduler/dashboard.ts';
 import { countMastery } from '../scheduler/stats.ts';
 import type { Projection } from '../scheduler/dashboard.ts';
+import { ScreenTitle } from '../components/ScreenTitle.tsx';
 
 const pct = (x: number) => `${Math.round(x * 100)} %`;
 const fmtDay = new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
@@ -30,7 +31,7 @@ export function DashboardScreen() {
 
   return (
     <main className="screen dashboard">
-      <h1 className="screen-title">Suivi</h1>
+      <ScreenTitle>Suivi</ScreenTitle>
       <ProjectionPanel data={data} />
       <LoadPanel data={data} ids={ids} now={now} />
       <ActivityPanel data={data} now={now} />

@@ -6,6 +6,7 @@ import { daysUntil, parseLocalDate } from '../scheduler/day.ts';
 import { formatDuration } from '../scheduler/format.ts';
 import { dayUsage, isPaused } from '../scheduler/plan.ts';
 import { nextDue, weekProgress, type WeekProgress } from '../scheduler/stats.ts';
+import { ScreenTitle } from '../components/ScreenTitle.tsx';
 
 const dateFmt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 const nextFmt = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
@@ -24,7 +25,7 @@ export function TodayScreen() {
 
   return (
     <main className="screen">
-      <h1 className="screen-title">Aujourd’hui</h1>
+      <ScreenTitle>Aujourd’hui</ScreenTitle>
       <SyncStatus />
 
       {total > 0 ? (

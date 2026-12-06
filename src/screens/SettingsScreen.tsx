@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { AccountPanel } from '../components/AccountPanel.tsx';
 import { BackupPanel } from '../components/BackupPanel.tsx';
 import { useAppData } from '../data/AppData.tsx';
@@ -24,6 +25,10 @@ function Stepper({ value, min, max, step, onChange, label }: { value: number; mi
 
 export function SettingsScreen() {
   const { settings, updateSettings } = useAppData();
+  const navigate = useNavigate();
+  const here = useLocation();
+  // Back to the tab it was opened from; opened directly (no history in the app), back to the home tab.
+  const back = () => (here.key === 'default' ? navigate('/') : navigate(-1));
   const [persisted, setPersisted] = useState<boolean | null>(null);
   useEffect(() => {
     if (navigator.storage?.persisted) void navigator.storage.persisted().then(setPersisted);
@@ -32,6 +37,7 @@ export function SettingsScreen() {
 
   return (
     <main className="screen">
+      <button className="back" onClick={back}>‹ Retour</button>
       <h1 className="screen-title">Réglages</h1>
 
       <h2 className="section-title">Compte et synchronisation</h2>
