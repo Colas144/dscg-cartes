@@ -545,6 +545,7 @@ label.kv { cursor: pointer; }
 .start-title { font: 800 28px/1.1 var(--font-system); }
 .start-count { font: 500 15px var(--font-system); font-variant-numeric: tabular-nums; opacity: .85; }
 .start-split { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 12px; font-size: 15px; opacity: .85; }
+.start-split > :last-child { margin-left: auto; text-align: right; }
 .empty { padding: 20px; }
 .empty .start-title { font-size: 22px; }
 .empty p { margin: 8px 0 0; }
