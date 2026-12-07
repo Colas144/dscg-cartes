@@ -2,11 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import type { Card } from '../cards/types.ts';
 import { prepareFiche, shareTheme } from '../fiches/frame.ts';
 import { BLOCK_SELECTOR, indexFiche } from '../fiches/match.ts';
-import { useFicheDownload } from './FicheDownload.tsx';
 
 interface Props {
   url: string;
-  deckId: string;
   card: Card;
   title: string;
   onClose: () => void;
@@ -36,9 +34,8 @@ function passages(doc: Document): HTMLElement[] {
  * The revision fiche in a sheet over the card, opened at the passage that explains the card.
  * The app stays underneath: closing the sheet returns to the card as it was.
  */
-export function FicheSheet({ url, deckId, card, title, onClose }: Props) {
+export function FicheSheet({ url, card, title, onClose }: Props) {
   const frame = useRef<HTMLIFrameElement>(null);
-  const { attach, bubble } = useFicheDownload(frame, deckId);
   const [ready, setReady] = useState(false);
   const [html, setHtml] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
@@ -74,7 +71,6 @@ export function FicheSheet({ url, deckId, card, title, onClose }: Props) {
     const doc = frame.current?.contentDocument;
     if (!doc || !html) return;
     shareTheme(doc);
-    attach(doc);
     doc.addEventListener('keydown', (e) => e.key === 'Escape' && onClose());
     const blocks = passages(doc);
     if (blocks.length > 0) {
@@ -102,7 +98,6 @@ export function FicheSheet({ url, deckId, card, title, onClose }: Props) {
         ) : (
           html && <iframe ref={frame} className={`sheet-frame${ready ? ' ready' : ''}`} srcDoc={html} title={`Fiche : ${title}`} onLoad={onLoad} />
         )}
-        {bubble}
       </section>
     </div>
   );

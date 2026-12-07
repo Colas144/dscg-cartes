@@ -7,7 +7,7 @@ import { ficheUrl } from '../fiches/fiches.ts';
 import { prepareFiche, shareTheme } from '../fiches/frame.ts';
 import { ficheSections } from '../fiches/library.ts';
 import { NotFound } from './NotFound.tsx';
-import { useFicheDownload } from '../components/FicheDownload.tsx';
+import { loadFichePdf, saveFichePdf } from '../fiches/download.ts';
 
 // The fiche's own sections get a little room under the reader's header when jumped to.
 const READER_CSS = `.stage{scroll-margin-top:12px}html{scroll-behavior:auto}`;
@@ -42,7 +42,8 @@ export function FicheScreen() {
   const [tocOpen, setTocOpen] = useState(false);
   const sections = useMemo(() => (raw ? ficheSections(raw) : []), [raw]);
   const html = useMemo(() => (raw ? prepareFiche(raw, READER_CSS) : null), [raw]);
-  const { attach, bubble } = useFicheDownload(frame, deckId);
+  // The PDF is fetched as soon as the contents open, so the tap can hand it over at once.
+  const [pdf, setPdf] = useState<File | null>(null);
 
   // Read through the service worker cache, so it works offline.
   useEffect(() => {
@@ -56,6 +57,15 @@ export function FicheScreen() {
       alive = false;
     };
   }, [url]);
+
+  useEffect(() => {
+    if (!tocOpen || pdf) return;
+    let alive = true;
+    void loadFichePdf(deckId, `Fiche ${deck ? `${deck.ue} ${deck.titre}` : deckId}`).then((file) => alive && setPdf(file));
+    return () => {
+      alive = false;
+    };
+  }, [tocOpen, pdf, deckId, deck]);
 
   useEffect(() => {
     if (!tocOpen) return;
@@ -72,7 +82,6 @@ export function FicheScreen() {
     const doc = frame.current?.contentDocument;
     if (!win || !doc) return;
     shareTheme(doc);
-    attach(doc);
     win.scrollTo(0, readScroll(deckId));
     let timer = 0;
     win.addEventListener('scroll', () => {
@@ -80,6 +89,12 @@ export function FicheScreen() {
       timer = window.setTimeout(() => saveScroll(deckId, win.scrollY), 250);
     });
     setReady(true);
+  };
+
+  const download = () => {
+    setTocOpen(false);
+    if (pdf) saveFichePdf(pdf);
+    else frame.current?.contentWindow?.print();
   };
 
   const jump = (id: string) => {
@@ -107,10 +122,10 @@ export function FicheScreen() {
         ) : (
           html && <iframe ref={frame} className={`reader-frame${ready ? ' ready' : ''}`} srcDoc={html} title={`Fiche : ${title}`} onLoad={onLoad} />
         )}
-        {bubble}
         {tocOpen && (
           <>
             <button className="toc-backdrop" aria-label="Fermer le sommaire" onClick={() => setTocOpen(false)} />
+            <div className="toc-stack">
             <nav className="toc panel" aria-label="Sommaire de la fiche">
               <ul className="rows">
                 {sections.map((s) => (
@@ -123,6 +138,15 @@ export function FicheScreen() {
                 ))}
               </ul>
             </nav>
+            <div className="panel toc-actions">
+              <button className="row toc-row toc-download" onClick={download}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14" />
+                </svg>
+                <span className="row-main row-title">Télécharger en PDF</span>
+              </button>
+            </div>
+            </div>
           </>
         )}
       </div>

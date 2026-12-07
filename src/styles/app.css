@@ -997,7 +997,8 @@ a.folder:hover { background: var(--wash); }
   background: color-mix(in srgb, var(--ink) 25%, transparent);
   cursor: pointer;
 }
-.toc {
+/* The contents, then, a little lower and apart, the download button. */
+.toc-stack {
   position: absolute;
   top: 8px;
   right: 8px;
@@ -1005,9 +1006,16 @@ a.folder:hover { background: var(--wash); }
   max-width: 460px;
   margin-left: auto;
   max-height: calc(100% - 16px - env(safe-area-inset-bottom));
-  overflow: auto;
-  box-shadow: 0 12px 32px rgb(0 0 0 / .18);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  pointer-events: none;
 }
+.toc, .toc-actions { pointer-events: auto; box-shadow: 0 12px 32px rgb(0 0 0 / .18); }
+.toc { min-height: 0; overflow: auto; }
+.toc-actions { flex: none; overflow: hidden; }
+.toc-download { color: var(--bleu); font-weight: 600; }
+.toc-download svg { flex: none; width: 22px; height: 22px; margin: 0 3px; }
 .toc .rows li:first-child .row { border-top: 0; }
 .toc-row { width: 100%; border: 0; border-top: 1px solid var(--line); background: transparent; text-align: left; cursor: pointer; }
 .toc-n {
@@ -1121,31 +1129,3 @@ a.folder:hover { background: var(--wash); }
   animation: hint-in .3s ease-out both;
 }
 @keyframes hint-in { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
-
-/* ---------- Fiche download bubble ---------- */
-
-/* Opened by a long press on a fiche's background (or a right click): a small capsule near the finger. */
-.dl-layer { position: fixed; inset: 0; z-index: 40; }
-.dl-backdrop { position: absolute; inset: 0; border: 0; background: transparent; }
-.dl-bubble {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 16px;
-  border: 1px solid color-mix(in srgb, var(--surface) 65%, transparent);
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--surface) 80%, transparent);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--bleu) 20%, transparent), 0 0 0 .5px color-mix(in srgb, var(--bleu) 30%, transparent);
-  color: var(--bleu);
-  font: 600 16px/1 var(--font-system);
-  cursor: pointer;
-  animation: dl-pop .18s cubic-bezier(.3, 1.4, .5, 1) both;
-}
-.dl-bubble svg { width: 20px; height: 20px; flex: none; }
-.dl-bubble:active { scale: .96; }
-@keyframes dl-pop { from { opacity: 0; scale: .8; } to { opacity: 1; scale: 1; } }
