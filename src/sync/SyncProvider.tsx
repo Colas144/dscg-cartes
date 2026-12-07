@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { db } from '../data/db.ts';
 import { useLiveQuery } from '../data/useLiveQuery.ts';
+import { forgetCours } from '../cours/cours.ts';
 import { DexieLocal } from './dexieLocal.ts';
 import { syncOnce } from './engine.ts';
 import { supabase, SupabaseRemote } from './supabase.ts';
@@ -121,6 +122,8 @@ export function SyncProvider({ children }: { children: ReactNode }) {
     await supabase.auth.signOut({ scope: 'local' });
     // Local data stays; the next sign-in pulls everything again (merge is idempotent).
     await db.meta.delete('syncCursor');
+    // The courses belong to the account: they leave the device with it.
+    await forgetCours();
   }, []);
 
   const state = useMemo<SyncState>(() => {

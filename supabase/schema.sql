@@ -73,3 +73,25 @@ create or replace function public.ping() returns integer
 language sql stable as $$ select 1 $$;
 revoke all on function public.ping() from public;
 grant execute on function public.ping() to anon, authenticated;
+
+-- Cours du professeur : stockage privé (jamais sur le site public, qui est ouvert à tous).
+-- Chaque fichier est rangé dans <user_id>/<deckId>.html : chacun ne voit et n'écrit que son dossier.
+insert into storage.buckets (id, name, public)
+values ('cours', 'cours', false)
+on conflict (id) do update set public = false;
+
+drop policy if exists "cours lecture du proprietaire" on storage.objects;
+create policy "cours lecture du proprietaire" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'cours' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "cours depot du proprietaire" on storage.objects;
+create policy "cours depot du proprietaire" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'cours' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "cours remplacement du proprietaire" on storage.objects;
+create policy "cours remplacement du proprietaire" on storage.objects
+  for update to authenticated
+  using (bucket_id = 'cours' and (storage.foldername(name))[1] = (select auth.uid())::text)
+  with check (bucket_id = 'cours' and (storage.foldername(name))[1] = (select auth.uid())::text);

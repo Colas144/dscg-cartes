@@ -3,6 +3,7 @@ import { createHashRouter, Navigate, RouterProvider, useLocation, useParams } fr
 import { Layout } from './components/Layout.tsx';
 import { ChapterScreen } from './screens/ChapterScreen.tsx';
 import { CardScreen } from './screens/CardScreen.tsx';
+import { CoursScreen } from './screens/CoursScreen.tsx';
 import { DashboardScreen } from './screens/DashboardScreen.tsx';
 import { DecksScreen } from './screens/DecksScreen.tsx';
 import { FicheScreen } from './screens/FicheScreen.tsx';
@@ -43,6 +44,7 @@ const router = createHashRouter([
   { path: '/session/libre/:deckId/:themeId', element: <FreeSessionScreen /> },
   // A fiche is read full screen too.
   { path: '/matieres/:deckId/fiche', element: <FicheScreen /> },
+  { path: '/matieres/:deckId/cours', element: <CoursScreen /> },
   { path: '/fiches/:deckId', element: <OldFicheRoute /> },
   { path: '/quiz/matiere/:ue', element: <QuizRoute /> },
   { path: '/quiz/:deckId', element: <QuizRoute /> },
