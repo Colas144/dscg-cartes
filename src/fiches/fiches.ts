@@ -11,3 +11,13 @@ export function ficheUrl(deckId: string): string | undefined {
 export function hasFiche(deckId: string): boolean {
   return byDeck.has(deckId);
 }
+
+// The fiche as an A4 PDF, when one was published next to it: fiches/<deckId>.pdf. Not precached (it
+// would weigh the app down): the service worker keeps it after the first download.
+const pdfUrls = import.meta.glob('/fiches/*.pdf', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
+
+const pdfByDeck = new Map(Object.entries(pdfUrls).map(([path, url]) => [path.slice('/fiches/'.length, -'.pdf'.length), url]));
+
+export function fichePdfUrl(deckId: string): string | undefined {
+  return pdfByDeck.get(deckId);
+}

@@ -33,6 +33,14 @@ export default defineConfig({
         // Everything needed offline: app, cards (bundled in the JS), fonts, icons.
         globPatterns: ['**/*.{js,css,html,woff2,png}'],
         cleanupOutdatedCaches: true,
+        // Fiche PDFs are kept once downloaded, not shipped with every update: the app stays light.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.endsWith('.pdf'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'fiche-pdf', expiration: { maxEntries: 80 } },
+          },
+        ],
       },
     }),
   ],

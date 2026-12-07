@@ -7,6 +7,7 @@ import { ficheUrl } from '../fiches/fiches.ts';
 import { prepareFiche, shareTheme } from '../fiches/frame.ts';
 import { ficheSections } from '../fiches/library.ts';
 import { NotFound } from './NotFound.tsx';
+import { useFicheDownload } from '../components/FicheDownload.tsx';
 
 // The fiche's own sections get a little room under the reader's header when jumped to.
 const READER_CSS = `.stage{scroll-margin-top:12px}html{scroll-behavior:auto}`;
@@ -41,6 +42,7 @@ export function FicheScreen() {
   const [tocOpen, setTocOpen] = useState(false);
   const sections = useMemo(() => (raw ? ficheSections(raw) : []), [raw]);
   const html = useMemo(() => (raw ? prepareFiche(raw, READER_CSS) : null), [raw]);
+  const { attach, bubble } = useFicheDownload(frame, deckId);
 
   // Read through the service worker cache, so it works offline.
   useEffect(() => {
@@ -70,6 +72,7 @@ export function FicheScreen() {
     const doc = frame.current?.contentDocument;
     if (!win || !doc) return;
     shareTheme(doc);
+    attach(doc);
     win.scrollTo(0, readScroll(deckId));
     let timer = 0;
     win.addEventListener('scroll', () => {
@@ -104,6 +107,7 @@ export function FicheScreen() {
         ) : (
           html && <iframe ref={frame} className={`reader-frame${ready ? ' ready' : ''}`} srcDoc={html} title={`Fiche : ${title}`} onLoad={onLoad} />
         )}
+        {bubble}
         {tocOpen && (
           <>
             <button className="toc-backdrop" aria-label="Fermer le sommaire" onClick={() => setTocOpen(false)} />

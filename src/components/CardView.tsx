@@ -114,7 +114,7 @@ export function CardView({ card, theme, deckId, showAnswer, onReveal, chosen = n
             )}
           </div>
         )}
-        {ficheOpen && fiche && <FicheSheet url={fiche} card={card} title={theme.titre} onClose={closeFiche} />}
+        {ficheOpen && fiche && <FicheSheet url={fiche} deckId={deckId} card={card} title={theme.titre} onClose={closeFiche} />}
       </div>
     </article>
   );
