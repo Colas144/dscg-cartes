@@ -22,6 +22,8 @@ const faces = [
 (async () => {
   const body = fs.readFileSync(src, 'utf8').replace(/<link rel="stylesheet"[^>]*>/, '');
   const html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>body{margin:0}[hidden]{display:none!important}' +
+    // A section title never splits between two pages (Chrome could leave its number alone at the bottom).
+    '.stage>h2{break-inside:avoid;page-break-inside:avoid}' +
     faces + '</style></head><body>' + body + '</body></html>';
   const tmp = path.join(path.dirname(path.resolve(out)), '.tmp-fiche.html');
   fs.writeFileSync(tmp, html);
