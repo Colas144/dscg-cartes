@@ -61,11 +61,11 @@ export function SubjectsScreen() {
         return (
           <section key={ue.ue} className="ue" style={ueStyle(catalog.tree, ue.ue)}>
             <button type="button" className="ue-head plain ue-fold" aria-expanded={open} aria-controls={panelId} onClick={() => toggle(ue.ue)}>
+              <span className="ue-tag">{ueLabel(ue.ue)}</span>
               <span className="ue-fold-top">
-                <span className="ue-tag">{ueLabel(ue.ue)}</span>
+                <h2>{ue.ueTitre}</h2>
                 <span className="chevron ue-fold-chevron" aria-hidden="true">›</span>
               </span>
-              <h2>{ue.ueTitre}</h2>
             </button>
             {open && (
               <div id={panelId}>
