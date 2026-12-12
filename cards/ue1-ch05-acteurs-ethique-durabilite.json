@@ -49,80 +49,150 @@
   {
    "id": "ue1-ch05-001",
    "theme": "cadre",
-   "type": "regle",
+   "type": "qcm",
    "question": "Depuis la loi PACTE, comment une société doit-elle être gérée ?",
+   "choix": [
+    "Dans le seul intérêt des associés majoritaires",
+    "Dans son intérêt social, en prenant en considération les enjeux sociaux et environnementaux de son activité",
+    "En donnant la priorité absolue aux enjeux environnementaux",
+    "Dans l'intérêt des salariés avant celui des associés"
+   ],
+   "bonne": 1,
    "reponse": "Dans son **intérêt social**, en **prenant en considération** les enjeux **sociaux et environnementaux** de son activité.",
    "source": "Art. 1833 al. 2 C. civ. (loi PACTE du 22 mai 2019)"
   },
   {
    "id": "ue1-ch05-002",
    "theme": "cadre",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce que l'intérêt social ?",
+   "choix": [
+    "L'intérêt des associés majoritaires",
+    "L'intérêt du dirigeant qui engage la société",
+    "L'intérêt propre de la société, personne morale, distinct de celui des associés, dirigeants ou salariés",
+    "La somme des intérêts des salariés"
+   ],
+   "bonne": 2,
    "reponse": "L'intérêt **propre de la société**, personne morale, qui guide les décisions prises en son nom. Il ne se confond ni avec celui d'un associé, ni avec celui d'un dirigeant ou des salariés.",
    "source": "Art. 1833 C. civ."
   },
   {
    "id": "ue1-ch05-003",
    "theme": "cadre",
-   "type": "regle",
+   "type": "qcm",
    "question": "« Prendre en considération » les enjeux sociaux et environnementaux : qu'est-ce que cela impose aux dirigeants ?",
+   "choix": [
+    "Atteindre des objectifs environnementaux chiffrés, sous peine de nullité",
+    "Faire primer l'environnement sur l'intérêt social",
+    "Publier un rapport de durabilité certifié chaque année",
+    "Identifier les enjeux pertinents, en tenir compte et documenter l'arbitrage, sans obligation de résultat environnemental"
+   ],
+   "bonne": 3,
    "reponse": "**Identifier** les enjeux pertinents, en **tenir compte** et **documenter** l'arbitrage.\nCe n'est ni une obligation de résultat environnemental, ni une primauté de l'environnement sur l'intérêt social.",
    "source": "Art. 1833 al. 2 C. civ."
   },
   {
    "id": "ue1-ch05-004",
    "theme": "cadre",
-   "type": "regle",
+   "type": "qcm",
    "question": "Une décision sociale prise sans considérer les enjeux sociaux et environnementaux peut-elle être annulée pour ce seul motif ?",
+   "choix": [
+    "Non : la loi exclut la nullité ; la sanction passe par la responsabilité des dirigeants (faute de gestion)",
+    "Oui, la nullité est automatique",
+    "Oui, à la demande de tout salarié",
+    "Oui, mais seulement dans les sociétés cotées"
+   ],
+   "bonne": 0,
    "reponse": "**Non** : la loi exclut la nullité pour la violation de cette règle. La sanction passe par la **responsabilité des dirigeants** (faute de gestion).",
    "source": "Art. 1844-10 al. 3 C. civ."
   },
   {
    "id": "ue1-ch05-005",
    "theme": "cadre",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce que la raison d'être d'une société ?",
+   "choix": [
+    "La liste des activités que la société exerce, obligatoire",
+    "Les principes dont la société se dote et pour lesquels elle entend affecter des moyens ; facultative, inscriptible dans les statuts",
+    "Le montant du capital social",
+    "Le slogan publicitaire de la société"
+   ],
+   "bonne": 1,
    "reponse": "Les **principes** dont la société se dote et pour le respect desquels elle entend **affecter des moyens** dans son activité. Elle est **facultative** et peut être inscrite dans les statuts.",
    "source": "Art. 1835 C. civ."
   },
   {
    "id": "ue1-ch05-006",
    "theme": "cadre",
-   "type": "regle",
+   "type": "qcm",
    "question": "Raison d'être et objet social : quelle différence ?",
+   "choix": [
+    "Objet social : les principes, facultatif ; raison d'être : les activités, obligatoire",
+    "Les deux sont obligatoires et synonymes",
+    "Objet social : les activités, obligatoire ; raison d'être : les principes servis, facultative",
+    "La raison d'être remplace l'objet social depuis la loi PACTE"
+   ],
+   "bonne": 2,
    "reponse": "L'**objet social** délimite les **activités** exercées : il est obligatoire.\nLa **raison d'être** fixe les **principes** que la société s'engage à servir : elle est facultative.",
    "source": "Art. 1835 C. civ."
   },
   {
    "id": "ue1-ch05-007",
    "theme": "cadre",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelles conditions faut-il remplir pour être une société à mission ?",
+   "choix": [
+    "Une simple mention sur le site internet de la société",
+    "Un agrément du ministère de l'Écologie",
+    "Un capital minimum de 1 million d'euros et un CSE",
+    "Statuts avec raison d'être, objectifs et suivi ; comité de mission ; organisme tiers indépendant ; déclaration au greffe"
+   ],
+   "bonne": 3,
    "reponse": "1. Des **statuts** qui fixent une raison d'être, des objectifs sociaux et environnementaux et leurs modalités de suivi.\n2. Un **comité de mission**.\n3. Une vérification par un **organisme tiers indépendant**.\n4. Une **déclaration au greffe**.",
    "source": "Art. L. 210-10 C. com."
   },
   {
    "id": "ue1-ch05-008",
    "theme": "cadre",
-   "type": "regle",
+   "type": "qcm",
    "question": "Le comité de mission : composition et rôle ?",
+   "choix": [
+    "Au moins un salarié ; il suit exclusivement la mission et joint un rapport annuel au rapport de gestion ; référent possible sous 50 salariés",
+    "Il remplace le conseil d'administration pour les décisions environnementales",
+    "Il est composé uniquement d'associés et dirige la société",
+    "Il est facultatif et sans rapport à rendre"
+   ],
+   "bonne": 0,
    "reponse": "Au moins **un salarié**. Il est chargé **exclusivement** de suivre la mission et joint un **rapport annuel** au rapport de gestion. Il ne dirige pas.\nMoins de 50 salariés : un **référent de mission** peut le remplacer.",
    "source": "Art. L. 210-10 et L. 210-12 C. com."
   },
   {
    "id": "ue1-ch05-009",
    "theme": "cadre",
-   "type": "regle",
+   "type": "qcm",
    "question": "Une société à mission ne respecte pas ses objectifs : quelle sanction ?",
+   "choix": [
+    "La nullité de la société",
+    "Le ministère public ou tout intéressé obtient en référé le retrait de la mention « société à mission », au besoin sous astreinte",
+    "Une amende pénale de 75 000 € pour les dirigeants",
+    "La dissolution judiciaire automatique"
+   ],
+   "bonne": 1,
    "reponse": "Si une condition manque ou si l'**organisme tiers** constate les objectifs non tenus : le ministère public ou tout intéressé obtient **en référé** le **retrait de la mention** « société à mission », au besoin sous astreinte.",
    "source": "Art. L. 210-11 C. com."
   },
   {
    "id": "ue1-ch05-010",
    "theme": "cadre",
-   "type": "regle",
+   "type": "qcm",
    "question": "Pour quelles fautes un dirigeant de SA ou de SARL engage-t-il sa responsabilité civile ?",
+   "choix": [
+    "Uniquement une faute pénale intentionnelle",
+    "Uniquement une faute séparable de ses fonctions",
+    "Une infraction aux lois et règlements, une violation des statuts, une faute de gestion",
+    "Toute perte subie par la société, même sans faute"
+   ],
+   "bonne": 2,
    "reponse": "Trois : une **infraction** aux lois et règlements, une **violation des statuts**, une **faute de gestion**.",
    "source": "Art. L. 225-251 et L. 223-22 C. com."
   },
@@ -136,32 +206,60 @@
   {
    "id": "ue1-ch05-012",
    "theme": "organes",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qui dirige la société, selon sa forme ?",
+   "choix": [
+    "SNC, SCS, société civile, SARL : gérant ; SAS : président ; SA à CA : directeur général (ou PDG) ; SA dualiste : directoire",
+    "Toutes les sociétés : le conseil d'administration",
+    "SARL : président ; SAS : gérant ; SA : conseil de surveillance",
+    "Toutes les sociétés : l'assemblée générale des associés"
+   ],
+   "bonne": 0,
    "reponse": "SNC, SCS, société civile, SARL : le ou les **gérants**.\nSAS : le **président** (et un DG si les statuts le prévoient).\nSA à conseil d'administration : le **directeur général** (ou le président du conseil, alors PDG).\nSA dualiste : le **directoire**.",
    "source": "C. com. et C. civ."
   },
   {
    "id": "ue1-ch05-013",
    "theme": "organes",
-   "type": "regle",
+   "type": "qcm",
    "question": "Dans une SA à conseil d'administration, qui peut exercer la direction générale ?",
+   "choix": [
+    "Obligatoirement le président du conseil",
+    "Au choix du conseil : le président du conseil (PDG) ou une autre personne nommée directeur général",
+    "Obligatoirement un salarié de la société",
+    "Le conseil de surveillance"
+   ],
+   "bonne": 1,
    "reponse": "Au choix du conseil : le **président du conseil** (on parle alors de PDG) ou une **autre personne**, nommée directeur général, éventuellement assistée de directeurs généraux délégués.",
    "source": "Art. L. 225-51-1 C. com."
   },
   {
    "id": "ue1-ch05-014",
    "theme": "organes",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quel est le rôle du conseil d'administration d'une SA ?",
+   "choix": [
+    "Il gère au quotidien et représente la société envers les tiers",
+    "Il certifie les comptes annuels",
+    "Il détermine les orientations et veille à leur mise en œuvre, selon l'intérêt social, les enjeux sociaux et environnementaux et la raison d'être",
+    "Il approuve les comptes à la place de l'assemblée"
+   ],
+   "bonne": 2,
    "reponse": "Il **détermine les orientations** de l'activité et **veille à leur mise en œuvre**, conformément à l'intérêt social, en considérant les enjeux sociaux et environnementaux et, s'il y a lieu, la **raison d'être**.",
    "source": "Art. L. 225-35 C. com."
   },
   {
    "id": "ue1-ch05-015",
    "theme": "organes",
-   "type": "regle",
+   "type": "qcm",
    "question": "SA dualiste : que font le directoire et le conseil de surveillance ?",
+   "choix": [
+    "Le conseil de surveillance dirige ; le directoire contrôle",
+    "Les deux dirigent ensemble à égalité",
+    "Le directoire certifie les comptes ; le conseil de surveillance les approuve",
+    "Le directoire dirige (gestion, représentation) ; le conseil de surveillance contrôle en permanence et ne gère jamais"
+   ],
+   "bonne": 3,
    "reponse": "Le **directoire dirige** : gestion et représentation.\nLe **conseil de surveillance contrôle** en permanence cette gestion et donne certaines autorisations. Il ne gère jamais.",
    "source": "Art. L. 225-64 et L. 225-68 C. com."
   },
@@ -175,16 +273,30 @@
   {
    "id": "ue1-ch05-017",
    "theme": "organes",
-   "type": "regle",
+   "type": "qcm",
    "question": "Comités de rémunération et des nominations : quel rôle en matière de durabilité ?",
+   "choix": [
+    "Ils fixent le prix des produits et le budget de l'entreprise",
+    "Rémunérations : critères de performance durable ; nominations : compétences et diversité du conseil, successions",
+    "Ils remplacent le CSE pour les questions sociales",
+    "Ils certifient le rapport de durabilité"
+   ],
+   "bonne": 1,
    "reponse": "**Rémunérations** : intégrer des critères de **performance durable** pour éviter des incitations de court terme.\n**Nominations** : donner au conseil les **compétences** et la **diversité** nécessaires, préparer les successions.",
    "source": "Pratique des sociétés cotées (code Afep-Medef)"
   },
   {
    "id": "ue1-ch05-018",
    "theme": "organes",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce qu'un censeur, et d'où viennent ses pouvoirs ?",
+   "choix": [
+    "Un administrateur obligatoire qui a voix prépondérante",
+    "Un représentant de l'AMF au conseil",
+    "Une personne investie par les statuts d'une mission d'observation ou de conseil, sans pouvoir de gestion ni voix délibérative",
+    "Un dirigeant nommé par le tribunal"
+   ],
+   "bonne": 2,
    "reponse": "Une personne investie **par les statuts** d'une mission d'observation, de conseil ou de surveillance. Organe **facultatif**, sans pouvoir de gestion ni voix délibérative : il n'a que les pouvoirs que les statuts lui donnent.",
    "source": "Statuts (aucun texte légal)"
   },
@@ -198,72 +310,135 @@
   {
    "id": "ue1-ch05-020",
    "theme": "cse",
-   "type": "regle",
+   "type": "qcm",
    "question": "À partir de quel effectif un CSE doit-il être mis en place ?",
+   "choix": [
+    "Au moins 11 salariés pendant 12 mois consécutifs (temps partiel au prorata)",
+    "Au moins 50 salariés pendant 12 mois",
+    "Au moins 20 salariés pendant 24 mois",
+    "Dès le premier salarié"
+   ],
+   "bonne": 0,
    "reponse": "Quand l'entreprise compte **au moins 11 salariés** pendant **12 mois consécutifs**. L'effectif se calcule selon le Code du travail : un salarié à temps partiel compte au **prorata** de son temps de travail.",
    "source": "Art. L. 2311-2 et L. 1111-2 C. trav."
   },
   {
    "id": "ue1-ch05-021",
    "theme": "cse",
-   "type": "regle",
+   "type": "qcm",
    "question": "Pour combien de temps les membres du CSE sont-ils élus ?",
+   "choix": [
+    "2 ans, non renouvelable",
+    "4 ans ; un accord peut fixer entre 2 et 4 ans",
+    "6 ans ; un accord peut réduire à 3 ans",
+    "1 an renouvelable"
+   ],
+   "bonne": 1,
    "reponse": "**4 ans**. Un accord de branche, de groupe ou d'entreprise peut fixer une durée **entre 2 et 4 ans**.",
    "source": "Art. L. 2314-33 et L. 2314-34 C. trav."
   },
   {
    "id": "ue1-ch05-022",
    "theme": "cse",
-   "type": "regle",
+   "type": "qcm",
    "question": "Sur quoi le CSE d'une entreprise d'au moins 50 salariés est-il consulté de façon récurrente ?",
+   "choix": [
+    "Le choix des fournisseurs et des prix de vente",
+    "La répartition des dividendes",
+    "Orientations stratégiques ; situation économique et financière ; politique sociale, conditions de travail et emploi",
+    "La nomination des dirigeants"
+   ],
+   "bonne": 2,
    "reponse": "Les **orientations stratégiques** ; la **situation économique et financière** ; la **politique sociale**, les conditions de travail et l'emploi.\nIl est aussi consulté ponctuellement sur l'organisation et la marche générale de l'entreprise.",
    "source": "Art. L. 2312-8 et L. 2312-17 C. trav."
   },
   {
    "id": "ue1-ch05-023",
    "theme": "cse",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelle place a l'environnement dans les consultations du CSE ?",
+   "choix": [
+    "Aucune : l'environnement relève du seul conseil d'administration",
+    "Il a un droit de veto sur tout projet polluant",
+    "Il rédige lui-même le rapport de durabilité",
+    "Il est informé des conséquences environnementales à chaque consultation, et consulté sur les informations de durabilité si un rapport est publié"
+   ],
+   "bonne": 3,
    "reponse": "À chaque consultation, il est **informé des conséquences environnementales** de l'activité ou du projet.\nSi l'entreprise publie un rapport de durabilité, il est aussi **consulté sur les informations de durabilité** et sur les moyens de les obtenir et de les vérifier.",
    "source": "Art. L. 2312-8 et L. 2312-17 C. trav."
   },
   {
    "id": "ue1-ch05-024",
    "theme": "cse",
-   "type": "regle",
+   "type": "qcm",
    "question": "L'avis du CSE lie-t-il l'employeur ?",
+   "choix": [
+    "Non : avis consultatif, mais à recueillir avant de décider",
+    "Oui : c'est un droit de veto",
+    "Oui, si l'avis est voté à l'unanimité",
+    "Non, et l'employeur peut décider avant de le recueillir"
+   ],
+   "bonne": 0,
    "reponse": "**Non**, en principe : c'est un avis **consultatif**, pas un droit de veto. Mais l'employeur doit le recueillir **avant** de décider.",
    "source": "Art. L. 2312-14 C. trav."
   },
   {
    "id": "ue1-ch05-025",
    "theme": "cse",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que risque l'employeur qui décide sans consulter le CSE alors que la loi l'impose ?",
+   "choix": [
+    "Rien : la consultation est facultative",
+    "Un délit d'entrave (7 500 €), une suspension du projet en référé et des dommages-intérêts au CSE",
+    "La nullité de la société",
+    "Une simple amende administrative de 150 €"
+   ],
+   "bonne": 1,
    "reponse": "Un **délit d'entrave** (7 500 € d'amende). Le juge des référés peut aussi **suspendre** le projet jusqu'à la consultation, et des dommages-intérêts peuvent être dus au CSE.",
    "source": "Art. L. 2317-1 C. trav."
   },
   {
    "id": "ue1-ch05-026",
    "theme": "cse",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quels droits d'alerte le Code du travail donne-t-il au CSE ?",
+   "choix": [
+    "Uniquement en cas de licenciement économique",
+    "Uniquement en cas de fraude fiscale",
+    "Atteinte aux droits des personnes, danger grave et imminent, risque pour la santé publique ou l'environnement, situation économique préoccupante",
+    "Uniquement sur demande de l'inspecteur du travail"
+   ],
+   "bonne": 2,
    "reponse": "1. Atteinte aux **droits des personnes** (santé, libertés).\n2. **Danger grave et imminent**.\n3. Risque grave pour la **santé publique ou l'environnement**.\n4. **Situation économique préoccupante** (à partir de 50 salariés).",
    "source": "Art. L. 2312-59, L. 2312-60 et L. 2312-63 C. trav."
   },
   {
    "id": "ue1-ch05-027",
    "theme": "cse",
-   "type": "regle",
+   "type": "qcm",
    "question": "Un élu du CSE constate qu'un procédé de l'usine rejette un produit toxique dans la rivière. Quel droit exerce-t-il, et comment ?",
+   "choix": [
+    "Le statut de lanceur d'alerte : saisine directe de la presse",
+    "Le droit de grève immédiat",
+    "Une plainte devant l'AMF",
+    "L'alerte santé publique et environnement : écrit consigné à l'employeur, puis saisine du préfet s'il n'y a pas de suite dans le mois"
+   ],
+   "bonne": 3,
    "reponse": "L'alerte **santé publique et environnement** : il alerte **immédiatement** l'employeur, par écrit consigné. Si l'employeur conteste ou ne donne pas suite dans le mois, l'élu peut saisir le **préfet**.",
    "source": "Art. L. 2312-60, L. 4133-2 et L. 4133-3 C. trav."
   },
   {
    "id": "ue1-ch05-028",
    "theme": "cse",
-   "type": "regle",
+   "type": "qcm",
    "question": "Droit d'alerte du CSE et statut de lanceur d'alerte : est-ce le même régime ?",
+   "choix": [
+    "Non : l'alerte du CSE est une prérogative de l'instance (Code du travail) ; le lanceur d'alerte est une personne physique (Sapin 2)",
+    "Oui, c'est exactement le même régime",
+    "Oui, le CSE est un lanceur d'alerte personne morale",
+    "Non : le lanceur d'alerte relève du Code du travail, le CSE de la loi Sapin 2"
+   ],
+   "bonne": 0,
    "reponse": "**Non**. L'alerte du CSE est une prérogative de l'**instance représentative** du personnel (Code du travail). Le lanceur d'alerte est une **personne physique** protégée par la loi Sapin 2. Identifie toujours le fondement de l'alerte.",
    "source": "C. trav. ; loi n° 2016-1691 du 9 déc. 2016"
   },
@@ -277,56 +452,105 @@
   {
    "id": "ue1-ch05-030",
    "theme": "externes",
-   "type": "regle",
+   "type": "qcm",
    "question": "Magistrats du siège et du parquet : quelle différence ?",
+   "choix": [
+    "Le siège exerce l'action publique ; le parquet juge",
+    "Le siège juge les affaires civiles ; le parquet les affaires pénales",
+    "Le siège juge et tranche les litiges ; le parquet représente la société, exerce l'action publique et décide des suites",
+    "Aucune : ce sont deux noms des juges d'instruction"
+   ],
+   "bonne": 2,
    "reponse": "Le **siège juge** : il tranche les litiges et rend les décisions.\nLe **parquet** (ministère public) représente les intérêts de la société, **exerce l'action publique** et décide des suites à donner aux faits.",
    "source": "Ordonnance n° 58-1270 du 22 déc. 1958 ; C. proc. pén."
   },
   {
    "id": "ue1-ch05-031",
    "theme": "externes",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce que l'AMF ?",
+   "choix": [
+    "Une juridiction pénale spécialisée",
+    "Une association de défense des actionnaires",
+    "Un service du ministère de l'Économie chargé des impôts",
+    "Une autorité publique indépendante qui protège l'épargne, l'information des investisseurs et le bon fonctionnement des marchés"
+   ],
+   "bonne": 3,
    "reponse": "Une **autorité publique indépendante** qui protège l'épargne investie dans les instruments financiers, veille à l'**information des investisseurs** et au bon fonctionnement des marchés.",
    "source": "Art. L. 621-1 C. mon. fin."
   },
   {
    "id": "ue1-ch05-032",
    "theme": "externes",
-   "type": "regle",
+   "type": "qcm",
    "question": "L'AMF est-elle un tribunal ?",
+   "choix": [
+    "Non : une autorité administrative de régulation, dont les décisions se contestent devant le juge",
+    "Oui, un tribunal de commerce spécialisé",
+    "Oui, une cour d'appel pour les sociétés cotées",
+    "Non, c'est une simple association professionnelle sans pouvoir"
+   ],
+   "bonne": 0,
    "reponse": "**Non**. C'est une autorité **administrative** de régulation : elle contrôle, enquête et sanctionne par sa commission des sanctions, dans son seul domaine. Ses décisions se contestent devant le **juge**.",
    "source": "Art. L. 621-15 et L. 621-30 C. mon. fin."
   },
   {
    "id": "ue1-ch05-033",
    "theme": "externes",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que surveille l'AMF en matière de durabilité ?",
+   "choix": [
+    "Les émissions de CO2 de toutes les entreprises",
+    "L'information de durabilité des sociétés cotées et sa gouvernance (production, contrôle, lien avec l'information financière)",
+    "Le respect du Code du travail",
+    "Les prix pratiqués par les entreprises"
+   ],
+   "bonne": 1,
    "reponse": "L'**information de durabilité** des sociétés cotées et sa **gouvernance** : qui la produit et qui la contrôle (conseil, direction, comités), quels contrôles internes, quel lien avec l'information financière.",
    "source": "Recommandations AMF ; ESMA"
   },
   {
    "id": "ue1-ch05-034",
    "theme": "externes",
-   "type": "regle",
+   "type": "qcm",
    "question": "De quels moyens disposent les associations et ONG face à une entreprise ?",
+   "choix": [
+    "Infliger des amendes à l'entreprise",
+    "Suspendre l'activité de l'entreprise",
+    "Enquêter, publier, alerter l'opinion, dialoguer, interpeller les pouvoirs publics et, si recevables, agir en justice ; aucun pouvoir de sanction",
+    "Révoquer les dirigeants"
+   ],
+   "bonne": 2,
    "reponse": "Enquêter, publier des **rapports**, alerter l'**opinion**, dialoguer avec l'entreprise, interpeller les pouvoirs publics et, si elles sont recevables, **agir en justice**. Elles n'ont aucun pouvoir de sanction.",
    "source": "Cours ; fiche définitions"
   },
   {
    "id": "ue1-ch05-035",
    "theme": "externes",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qu'est-ce que le greenwashing (écoblanchiment) ?",
+   "choix": [
+    "Investir dans des entreprises vertes",
+    "Publier un rapport de durabilité",
+    "Obtenir un label environnemental officiel",
+    "Présenter de manière trompeuse ou exagérée des performances environnementales ; envers les consommateurs, pratique commerciale trompeuse"
+   ],
+   "bonne": 3,
    "reponse": "Présenter de manière **trompeuse ou exagérée** les performances ou engagements environnementaux d'une entreprise, d'un produit ou d'un service. Envers les consommateurs, c'est une **pratique commerciale trompeuse**.",
    "source": "Art. L. 121-2 C. consom."
   },
   {
    "id": "ue1-ch05-036",
    "theme": "alerte",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelle est la définition légale du lanceur d'alerte ?",
+   "choix": [
+    "Une personne physique qui signale, sans contrepartie financière directe et de bonne foi, un crime, un délit, une menace pour l'intérêt général ou une violation du droit",
+    "Toute personne, physique ou morale, qui dénonce un concurrent",
+    "Un salarié rémunéré pour ses signalements",
+    "Un journaliste qui publie une enquête"
+   ],
+   "bonne": 0,
    "reponse": "Une **personne physique** qui signale ou divulgue, **sans contrepartie financière directe** et de **bonne foi**, des informations sur un crime, un délit, une menace ou un préjudice pour l'intérêt général, ou une violation du droit.",
    "source": "Art. 6 loi n° 2016-1691 du 9 déc. 2016 (Sapin 2), modifié par la loi n° 2022-401 du 21 mars 2022"
   },
@@ -341,96 +565,180 @@
   {
    "id": "ue1-ch05-038",
    "theme": "alerte",
-   "type": "regle",
+   "type": "qcm",
    "question": "Une association peut-elle avoir le statut de lanceur d'alerte ?",
+   "choix": [
+    "Oui, si elle est reconnue d'utilité publique",
+    "Oui, dans tous les cas",
+    "Non : seule une personne physique peut l'être ; l'association qui aide est protégée comme facilitateur",
+    "Non, et l'association qui aide n'est jamais protégée"
+   ],
+   "bonne": 2,
    "reponse": "**Non** : seule une personne physique peut l'être. L'association qui aide le lanceur d'alerte est protégée comme **facilitateur**.",
    "source": "Art. 6 et 6-1 loi Sapin 2"
   },
   {
    "id": "ue1-ch05-039",
    "theme": "alerte",
-   "type": "regle",
+   "type": "qcm",
    "question": "Le lanceur d'alerte doit-il avoir eu personnellement connaissance des faits ?",
+   "choix": [
+    "Oui, toujours",
+    "Non, jamais",
+    "Seulement s'il est cadre",
+    "Seulement si les informations n'ont pas été obtenues dans un cadre professionnel"
+   ],
+   "bonne": 3,
    "reponse": "Seulement si les informations n'ont **pas** été obtenues dans un **cadre professionnel**. S'il les a apprises au travail, des faits rapportés par d'autres suffisent.",
    "source": "Art. 6 I loi Sapin 2"
   },
   {
    "id": "ue1-ch05-040",
    "theme": "alerte",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelles informations sont exclues du régime des lanceurs d'alerte ?",
+   "choix": [
+    "Secret de la défense nationale, secret médical, secret judiciaire, secret professionnel de l'avocat",
+    "Secret des affaires et secret bancaire",
+    "Toutes les informations confidentielles de l'entreprise",
+    "Aucune information n'est exclue"
+   ],
+   "bonne": 0,
    "reponse": "Celles couvertes par le secret de la **défense nationale**, le secret **médical**, le secret **judiciaire** (délibérations, enquête, instruction) et le secret professionnel de l'**avocat**.",
    "source": "Art. 6 III loi Sapin 2"
   },
   {
    "id": "ue1-ch05-041",
    "theme": "alerte",
-   "type": "regle",
+   "type": "qcm",
    "question": "Cass. soc., 8 juillet 2020 : quand la mauvaise foi du salarié qui dénonce des faits est-elle établie ?",
+   "choix": [
+    "Dès que les faits dénoncés ne sont pas établis",
+    "Seulement s'il savait les faits faux ; des faits non établis ne suffisent pas",
+    "Dès qu'il n'a pas averti l'employeur avant",
+    "Dès qu'il a agi dans son intérêt personnel, même de bonne foi"
+   ],
+   "bonne": 1,
    "reponse": "Seulement s'il **savait les faits faux**. Que les faits dénoncés ne soient pas établis ne suffit pas.",
    "source": "Cass. soc., 8 juill. 2020, n° 18-13.593"
   },
   {
    "id": "ue1-ch05-042",
    "theme": "alerte",
-   "type": "regle",
+   "type": "qcm",
    "question": "Par quels canaux le lanceur d'alerte peut-il signaler ?",
+   "choix": [
+    "Interne obligatoire d'abord, puis externe",
+    "Uniquement par la presse",
+    "Interne ou externe, au choix : le signalement interne préalable n'est plus obligatoire depuis 2022",
+    "Uniquement auprès du CSE"
+   ],
+   "bonne": 2,
    "reponse": "**Interne** (dans l'entité) ou **externe** (autorité compétente, Défenseur des droits, justice), **au choix**. Depuis 2022, le signalement interne préalable n'est plus obligatoire.",
    "source": "Art. 8 I et II loi Sapin 2"
   },
   {
    "id": "ue1-ch05-043",
    "theme": "alerte",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quand la divulgation publique d'une alerte est-elle protégée ?",
+   "choix": [
+    "Toujours, dès le premier jour",
+    "Jamais : la divulgation publique n'est pas protégée",
+    "Seulement avec l'accord écrit de l'employeur",
+    "Après un signalement externe resté sans suite ; en cas de danger grave et imminent ; si saisir l'autorité exposait à des représailles ou serait inefficace"
+   ],
+   "bonne": 3,
    "reponse": "1. Après un signalement **externe resté sans suite** dans le délai.\n2. En cas de **danger grave et imminent** (danger imminent ou manifeste pour l'intérêt général, si l'information vient du travail).\n3. Si saisir l'autorité exposait à des **représailles** ou serait inefficace (preuves détruites, collusion).",
    "source": "Art. 8 III loi Sapin 2"
   },
   {
    "id": "ue1-ch05-044",
    "theme": "alerte",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelles entreprises doivent avoir une procédure interne de recueil des signalements, et avec quels délais ?",
+   "choix": [
+    "Au moins 50 salariés, après avis du CSE ; accusé de réception sous 7 jours ouvrés, retour sous 3 mois",
+    "Toutes les entreprises ; réponse sous 48 heures",
+    "Au moins 250 salariés ; retour sous 1 an",
+    "Au moins 11 salariés ; accusé de réception sous 1 mois"
+   ],
+   "bonne": 0,
    "reponse": "Celles d'**au moins 50 salariés**, après avis du CSE. Accusé de réception sous **7 jours ouvrés**, retour sur les suites sous **3 mois**, dans le respect de la confidentialité.",
    "source": "Art. 8 I B loi Sapin 2 ; décret n° 2022-1284 du 3 oct. 2022"
   },
   {
    "id": "ue1-ch05-045",
    "theme": "alerte",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que protège la confidentialité de l'alerte, et que risque celui qui la viole ?",
+   "choix": [
+    "Seulement l'identité du lanceur ; violation : simple faute civile",
+    "L'identité du lanceur, celle des personnes visées et les informations ; violation : 2 ans d'emprisonnement et 30 000 € d'amende",
+    "Seulement les informations ; violation : 1 500 € d'amende",
+    "Rien n'est confidentiel une fois l'alerte lancée"
+   ],
+   "bonne": 1,
    "reponse": "L'identité du **lanceur d'alerte**, celle des **personnes visées** et les **informations** recueillies. Les divulguer est puni de **2 ans** d'emprisonnement et **30 000 €** d'amende.",
    "source": "Art. 9 loi Sapin 2"
   },
   {
    "id": "ue1-ch05-046",
    "theme": "alerte",
-   "type": "regle",
+   "type": "qcm",
    "question": "Qui est protégé en plus du lanceur d'alerte lui-même ?",
+   "choix": [
+    "Personne d'autre que lui",
+    "Uniquement son conjoint",
+    "Les facilitateurs, les personnes physiques en lien avec lui et les entités qu'il contrôle",
+    "Toute l'entreprise visée par l'alerte"
+   ],
+   "bonne": 2,
    "reponse": "Les **facilitateurs** (personne ou association qui l'aide, syndicat), les **personnes physiques en lien** avec lui (collègues, proches) et les **entités qu'il contrôle**.",
    "source": "Art. 6-1 loi Sapin 2"
   },
   {
    "id": "ue1-ch05-047",
    "theme": "alerte",
-   "type": "regle",
+   "type": "qcm",
    "question": "Quelle est la sanction d'une mesure de représailles contre un lanceur d'alerte protégé ?",
+   "choix": [
+    "Une simple indemnité forfaitaire d'un mois de salaire",
+    "Aucune sanction si l'employeur avait un motif économique",
+    "Une amende versée à l'État, sans effet sur la mesure",
+    "La mesure est nulle : réintégration ou indemnisation, saisine des prud'hommes en référé possible"
+   ],
+   "bonne": 3,
    "reponse": "La mesure est **nulle** : un licenciement nul ouvre droit à la **réintégration** ou à une indemnisation. Le salarié peut saisir le conseil de prud'hommes **en référé**.",
    "source": "Art. 10-1 et 12 loi Sapin 2 ; art. L. 1121-2 et L. 1132-4 C. trav."
   },
   {
    "id": "ue1-ch05-048",
    "theme": "alerte",
-   "type": "regle",
+   "type": "qcm",
    "question": "Le lanceur d'alerte protégé engage-t-il sa responsabilité pour avoir signalé ?",
+   "choix": [
+    "Non, s'il avait des motifs raisonnables de croire le signalement nécessaire : irresponsabilité civile et pénale, même pour des documents obtenus licitement",
+    "Oui, toujours civilement",
+    "Oui, pénalement pour toute soustraction de documents",
+    "Non, quelle que soit sa bonne ou mauvaise foi"
+   ],
+   "bonne": 0,
    "reponse": "**Non**, s'il avait des **motifs raisonnables** de croire le signalement **nécessaire** à la sauvegarde des intérêts en cause : irresponsabilité **civile** pour les dommages causés, et **pénale**, même pour la soustraction de documents auxquels il avait **accès licitement**.",
    "source": "Art. 10-1 loi Sapin 2 ; art. 122-9 C. pén."
   },
   {
    "id": "ue1-ch05-049",
    "theme": "alerte",
-   "type": "regle",
+   "type": "qcm",
    "question": "Que risque celui qui fait obstacle à un signalement, ou qui poursuit abusivement un lanceur d'alerte ?",
+   "choix": [
+    "Obstacle : simple avertissement ; procédure abusive : rien",
+    "Obstacle : 1 an et 15 000 € ; procédure abusive : amende civile jusqu'à 60 000 € plus dommages-intérêts",
+    "Obstacle : 5 ans et 375 000 € ; procédure abusive : 1 000 €",
+    "Uniquement des dommages-intérêts dans les deux cas"
+   ],
+   "bonne": 1,
    "reponse": "Obstacle à la transmission : **1 an** d'emprisonnement et **15 000 €** d'amende.\nProcédure abusive ou dilatoire : **amende civile** jusqu'à **60 000 €**, en plus des dommages-intérêts.",
    "source": "Art. 13 loi Sapin 2"
   },
@@ -445,24 +753,45 @@
   {
    "id": "ue1-ch05-051",
    "theme": "alerte",
-   "type": "regle",
+   "type": "qcm",
    "question": "CEDH, Grande Chambre, 14 février 2023, Halet c. Luxembourg : quelle solution ?",
+   "choix": [
+    "La condamnation est justifiée : le secret fiscal prime",
+    "Le salarié perd toute protection car il a saisi la presse",
+    "La Cour se déclare incompétente",
+    "La condamnation pénale du salarié des LuxLeaks viole la liberté d'expression : disproportionnée au regard de l'intérêt public"
+   ],
+   "bonne": 3,
    "reponse": "La condamnation pénale du salarié qui avait transmis à la presse des documents fiscaux (LuxLeaks) viole la **liberté d'expression** : elle était **disproportionnée** au regard de l'**intérêt public** des informations.",
    "source": "CEDH, GC, 14 févr. 2023, Halet c. Luxembourg, n° 21884/18"
   },
   {
    "id": "ue1-ch05-052",
    "theme": "alerte",
-   "type": "regle",
+   "type": "qcm",
    "question": "CEDH, Grande Chambre, 12 février 2008, Guja c. Moldova : quel apport ?",
+   "choix": [
+    "Arrêt fondateur : intérêt public, authenticité, canaux, bonne foi, préjudice, proportionnalité, appréciés globalement",
+    "Il interdit toute divulgation d'informations professionnelles",
+    "Il crée le statut de lanceur d'alerte en droit français",
+    "Il limite la protection aux fonctionnaires"
+   ],
+   "bonne": 0,
    "reponse": "Arrêt **fondateur** : il pose la grille de protection de celui qui divulgue des informations professionnelles. **Intérêt public**, **authenticité**, **canaux** utilisés, **bonne foi**, **préjudice** pour l'employeur, **proportionnalité** de la sanction, appréciés globalement.",
    "source": "CEDH, GC, 12 févr. 2008, Guja c. Moldova, n° 14277/04"
   },
   {
    "id": "ue1-ch05-053",
    "theme": "alerte",
-   "type": "regle",
+   "type": "qcm",
    "question": "Conseil constitutionnel, 17 mars 2022, loi sur la protection des lanceurs d'alerte : que décide-t-il ?",
+   "choix": [
+    "Il censure toute la loi",
+    "Il censure un seul article (l'article 11) pour un motif de procédure, sans remettre en cause le régime de protection",
+    "Il valide expressément chaque disposition de la loi",
+    "Il étend la protection aux personnes morales"
+   ],
+   "bonne": 1,
    "reponse": "Il **censure un seul article** (l'article 11) pour un motif de **procédure** législative, sans remettre en cause le régime de protection. Ce n'est pas une validation de chaque disposition.",
    "source": "Cons. const., déc. n° 2022-839 DC du 17 mars 2022"
   },
@@ -506,8 +835,15 @@
   {
    "id": "ue1-ch05-059",
    "theme": "methode",
-   "type": "regle",
+   "type": "qcm",
    "question": "Plusieurs acteurs auraient pu agir : la responsabilité devient-elle collective ?",
+   "choix": [
+    "Oui : tous sont solidairement responsables",
+    "Oui : l'entreprise répond de tout",
+    "Non : personne n'est responsable si plusieurs pouvaient agir",
+    "Non : chacun répond dans son cadre (obligation, titulaire, comportement, régime)"
+   ],
+   "bonne": 3,
    "reponse": "**Non**. Chacun répond dans son cadre : identifie l'**obligation**, son **titulaire**, le **comportement** reproché et le **régime** de responsabilité. Jamais « l'entreprise est responsable parce que le conseil aurait dû agir ».",
    "source": "Cours, mise en perspective"
   }
