@@ -1352,7 +1352,10 @@ a.folder:hover { background: var(--wash); }
 /* Subjects tab: the UE header (tag + title) folds or unfolds its chapters. */
 .ue-fold { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; font: inherit; cursor: pointer; }
 .ue-fold-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.ue-fold-top h2 { min-width: 0; }
+.ue-fold-top { margin-top: 8px; }
+.ue-head.plain .ue-fold-top h2 { min-width: 0; margin: 0; }
+.ue-fold-top { align-items: flex-start; }
+.ue-fold-chevron { flex: none; display: flex; align-items: center; justify-content: center; width: 26px; height: 26.4px; font-size: 22px; line-height: 1; }
 .ue-fold-chevron { transition: transform .2s; transform: rotate(90deg); }
 .ue-fold[aria-expanded="false"] .ue-fold-chevron { transform: none; }
 .ue-fold[aria-expanded="false"] { margin-bottom: 0; }
