@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { chapterLabel, type UeNode } from '../cards/catalog.ts';
+import type { UeNode } from '../cards/catalog.ts';
 import { ueLabel, ueStyle } from '../components/ueColor.ts';
 import { useAppData } from '../data/AppData.tsx';
 import { flashUrl } from '../fiches/fiches.ts';
@@ -78,7 +78,6 @@ export function SubjectsScreen() {
                           <Link className="row" to={`/matieres/${deck.id}`}>
                             <span className="fiche-badge" aria-hidden="true">{deck.chapitre < 0 ? '★' : deck.chapitre}</span>
                             <span className="row-main">
-                              <span className="label">{chapterLabel(deck.chapitre)}</span>
                               <span className="row-title">{deck.titre}</span>
                             </span>
                             <span className="chevron" aria-hidden="true">›</span>

@@ -1355,3 +1355,6 @@ a.folder:hover { background: var(--wash); }
 .ue-fold-chevron { transition: transform .2s; transform: rotate(90deg); }
 .ue-fold[aria-expanded="false"] .ue-fold-chevron { transform: none; }
 .ue-fold[aria-expanded="false"] { margin-bottom: 0; }
+/* Subjects tab: hovering a chapter shades its whole white row, Flash button included. */
+.fiche-list .row-split:hover { background: var(--wash); }
+.fiche-list .row-split .row:hover { background: transparent; }
