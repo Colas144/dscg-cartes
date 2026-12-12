@@ -17,6 +17,8 @@ import { PROGRAMMES } from '../cards/programme.ts';
 import { programmeStatus, type DeckCounts } from '../scheduler/programme.ts';
 import { ueLabel, ueStyle } from '../components/ueColor.ts';
 import type { Projection } from '../scheduler/dashboard.ts';
+import type { UeNode } from '../cards/catalog.ts';
+import { UeMeter } from '../components/UeMeter.tsx';
 import { ScreenTitle } from '../components/ScreenTitle.tsx';
 
 const pct = (x: number) => `${Math.round(x * 100)} %`;
@@ -33,7 +35,13 @@ export function DashboardScreen() {
 
   return (
     <main className="screen dashboard">
-      <ScreenTitle eyebrow="Ta progression">Suivi</ScreenTitle>
+      <ScreenTitle>Suivi</ScreenTitle>
+      <section className="home-progress" aria-labelledby="progress-title">
+        <h2 id="progress-title" className="section-title">Ta progression</h2>
+        {data.catalog.tree.map((ue) => (
+          <UeProgress key={ue.ue} ue={ue} />
+        ))}
+      </section>
       <ProgrammePanel data={data} />
       <ProjectionPanel data={data} />
       <LoadPanel data={data} ids={ids} now={now} />
@@ -375,5 +383,25 @@ function WeakPanel({ data, ids, now }: { data: AppData; ids: string[]; now: Date
         </>
       )}
     </section>
+  );
+}
+
+/** One UE: share of its cards already seen, with the mastered / in progress / new split. */
+function UeProgress({ ue }: { ue: UeNode }) {
+  const data = useAppData();
+  const ids = ue.chapters.flatMap((ch) => ch.themes.flatMap((t) => t.cards.map((c) => c.id)));
+  const m = countMastery(ids, data.memory);
+  const seen = m.learning + m.mastered;
+  return (
+    <Link className="panel ue-progress" to="/paquets" style={ueStyle(data.catalog.tree, ue.ue)}>
+      <div className="ue-progress-head">
+        <span className="ue-progress-name">
+          <span className="ue-tag">{ueLabel(ue.ue)}</span>
+          {ue.ueTitre}
+        </span>
+        <span className="ue-progress-pct">{Math.round((seen / (ids.length || 1)) * 100)} %</span>
+      </div>
+      <UeMeter counts={m} />
+    </Link>
   );
 }

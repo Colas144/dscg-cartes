@@ -5,24 +5,13 @@ import { planFor } from '../data/useSession.ts';
 import { daysUntil, parseLocalDate } from '../scheduler/day.ts';
 import { formatDuration } from '../scheduler/format.ts';
 import { dayUsage, isPaused } from '../scheduler/plan.ts';
-import { countMastery, nextDue, weekProgress, type WeekProgress } from '../scheduler/stats.ts';
-import type { UeNode } from '../cards/catalog.ts';
-import { UeMeter } from '../components/UeMeter.tsx';
-import { ueLabel, ueStyle } from '../components/ueColor.ts';
+import { nextDue, weekProgress, type WeekProgress } from '../scheduler/stats.ts';
 
-const dayFmt = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
 const dateFmt = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
 const nextFmt = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 
 /** Seconds per answer when there is no history yet today. */
 const DEFAULT_ANSWER_MS = 15_000;
-
-function greeting(now: Date): string {
-  const h = now.getHours();
-  if (h >= 18 || h < 5) return 'Bonsoir';
-  if (h >= 12) return 'Bon après-midi';
-  return 'Bonjour';
-}
 
 export function TodayScreen() {
   const data = useAppData();
@@ -42,7 +31,7 @@ export function TodayScreen() {
 
   return (
     <main className="screen home">
-      <ScreenTitle eyebrow={dayFmt.format(now)}>{greeting(now)}</ScreenTitle>
+      <ScreenTitle>Aujourd’hui</ScreenTitle>
 
       {total > 0 ? (
         <Link className="hero" to="/session">
@@ -96,12 +85,6 @@ export function TodayScreen() {
         <WeekTile week={week} />
       </div>
 
-      <section className="home-progress" aria-labelledby="progress-title">
-        <h2 id="progress-title" className="home-h2">Ta progression</h2>
-        {data.catalog.tree.map((ue) => (
-          <UeProgress key={ue.ue} ue={ue} />
-        ))}
-      </section>
     </main>
   );
 }
@@ -121,25 +104,6 @@ function Ring({ value, label, sub }: { value: number; label: string; sub: string
         <span className="ring-sub">{sub}</span>
       </span>
     </div>
-  );
-}
-
-function UeProgress({ ue }: { ue: UeNode }) {
-  const data = useAppData();
-  const ids = ue.chapters.flatMap((ch) => ch.themes.flatMap((t) => t.cards.map((c) => c.id)));
-  const m = countMastery(ids, data.memory);
-  const seen = m.learning + m.mastered;
-  return (
-    <Link className="panel ue-progress" to="/paquets" style={ueStyle(data.catalog.tree, ue.ue)}>
-      <div className="ue-progress-head">
-        <span className="ue-progress-name">
-          <span className="ue-tag">{ueLabel(ue.ue)}</span>
-          {ue.ueTitre}
-        </span>
-        <span className="ue-progress-pct">{Math.round((seen / (ids.length || 1)) * 100)} %</span>
-      </div>
-      <UeMeter counts={m} />
-    </Link>
   );
 }
 

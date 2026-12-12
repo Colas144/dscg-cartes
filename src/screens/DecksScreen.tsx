@@ -111,7 +111,7 @@ export function DecksScreen() {
 
   return (
     <main className="screen">
-      <ScreenTitle eyebrow="Entraînement">Tests</ScreenTitle>
+      <ScreenTitle>Tests</ScreenTitle>
       {catalog.tree.map((ue) => {
         const open = subjectFold.isOpen(ue.ue);
         const panelId = `tests-${ue.ue}`;

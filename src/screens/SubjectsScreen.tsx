@@ -16,7 +16,7 @@ export function SubjectsScreen() {
 
   return (
     <main className="screen">
-      <ScreenTitle eyebrow="À relire">Matières</ScreenTitle>
+      <ScreenTitle>Matières</ScreenTitle>
       {list.length === 0 && <p className="muted">Les matières apparaîtront ici avec leurs chapitres.</p>}
       {list.map((s) => {
         const open = fold.isOpen(s.ue);
