@@ -21,6 +21,8 @@ export interface Deck {
   ueTitre: string;
   chapitre: number;
   titre: string;
+  /** Optional part of the UE (« Audit », « Fusions »…): groups the fiches under a subheading. */
+  partie?: string;
   themes: Theme[];
 }
 
@@ -45,6 +47,11 @@ export interface Card {
   bonne?: number;
   /** ecriture only (optional): the expected journal entry, balanced; shown as a table. */
   journal?: JournalLine[];
+  /**
+   * Kept out of the revision schedule: the card only appears in quizzes (the trap cases, saved for
+   * the last days before the exam). Never in sessions, mastery counts or the theme lists.
+   */
+  quizSeulement?: boolean;
 }
 
 export interface DeckFile {

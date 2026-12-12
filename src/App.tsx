@@ -8,8 +8,9 @@ import { DashboardScreen } from './screens/DashboardScreen.tsx';
 import { DecksScreen } from './screens/DecksScreen.tsx';
 import { FicheScreen } from './screens/FicheScreen.tsx';
 import { NotFound } from './screens/NotFound.tsx';
+import { CasQuizRoute } from './screens/CasQuizScreen.tsx';
 import { QuizRoute } from './screens/QuizScreen.tsx';
-import { DailySessionScreen, FreeSessionScreen } from './screens/SessionScreen.tsx';
+import { DailySessionScreen, FreeSessionScreen, TestRoute } from './screens/SessionScreen.tsx';
 import { SettingsScreen } from './screens/SettingsScreen.tsx';
 import { SubjectsScreen } from './screens/SubjectsScreen.tsx';
 import { ThemeScreen } from './screens/ThemeScreen.tsx';
@@ -42,10 +43,15 @@ const router = createHashRouter([
   // Sessions are full screen: no tab bar.
   { path: '/session', element: <DailySessionScreen /> },
   { path: '/session/libre/:deckId/:themeId', element: <FreeSessionScreen /> },
+  { path: '/test/:deckId', element: <TestRoute /> },
+  { path: '/test/:deckId/:themeId', element: <TestRoute /> },
   // A fiche is read full screen too.
   { path: '/matieres/:deckId/fiche', element: <FicheScreen /> },
+  { path: '/matieres/:deckId/flash', element: <FicheScreen mode="flash" /> },
+  { path: '/matieres/:deckId/exos', element: <FicheScreen mode="exos" /> },
   { path: '/matieres/:deckId/cours', element: <CoursScreen /> },
   { path: '/fiches/:deckId', element: <OldFicheRoute /> },
+  { path: '/cas/:scope', element: <CasQuizRoute /> },
   { path: '/quiz/matiere/:ue', element: <QuizRoute /> },
   { path: '/quiz/:deckId', element: <QuizRoute /> },
   {

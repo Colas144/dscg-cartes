@@ -1,14 +1,28 @@
 import { Link } from 'react-router-dom';
+import { ScreenTitle } from '../components/ScreenTitle.tsx';
 import { useAppData, useNow } from '../data/AppData.tsx';
 import { planFor } from '../data/useSession.ts';
 import { daysUntil, parseLocalDate } from '../scheduler/day.ts';
 import { formatDuration } from '../scheduler/format.ts';
 import { dayUsage, isPaused } from '../scheduler/plan.ts';
-import { nextDue, weekProgress, type WeekProgress } from '../scheduler/stats.ts';
-import { ScreenTitle } from '../components/ScreenTitle.tsx';
+import { countMastery, nextDue, weekProgress, type WeekProgress } from '../scheduler/stats.ts';
+import type { UeNode } from '../cards/catalog.ts';
+import { UeMeter } from '../components/UeMeter.tsx';
+import { ueLabel, ueStyle } from '../components/ueColor.ts';
 
-const dateFmt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const dayFmt = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+const dateFmt = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
 const nextFmt = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+
+/** Seconds per answer when there is no history yet today. */
+const DEFAULT_ANSWER_MS = 15_000;
+
+function greeting(now: Date): string {
+  const h = now.getHours();
+  if (h >= 18 || h < 5) return 'Bonsoir';
+  if (h >= 12) return 'Bon après-midi';
+  return 'Bonjour';
+}
 
 export function TodayScreen() {
   const data = useAppData();
@@ -22,48 +36,110 @@ export function TodayScreen() {
   const upcoming = total === 0 ? nextDue(data.cards.map((c) => c.id), data.memory) : null;
   const newLeft = data.cards.some((c) => !data.memory.has(c.id) && !isPaused(c, settings));
 
+  const perAnswer = usage.answers > 0 ? usage.timeMs / usage.answers : DEFAULT_ANSWER_MS;
+  const minutes = Math.max(1, Math.round((total * perAnswer) / 60_000));
+  const progress = usage.answers + total > 0 ? usage.answers / (usage.answers + total) : 1;
+
   return (
-    <main className="screen today">
-      <ScreenTitle>Aujourd’hui</ScreenTitle>
+    <main className="screen home">
+      <ScreenTitle eyebrow={dayFmt.format(now)}>{greeting(now)}</ScreenTitle>
 
       {total > 0 ? (
-        <Link className="panel start" to="/session">
-          <span className="start-main">
-            <span className="start-title">Réviser</span>
-            <span className="start-count">{total} carte{total > 1 ? 's' : ''}</span>
-          </span>
-          <span className="start-split">
-            <span><b>{plan.counts.due}</b> à revoir</span>
-            <span><b>{plan.counts.new}</b> nouvelles{plan.newUe && plan.counts.new > 0 ? ` en ${plan.newUe.replace(/^UE\s*/, 'UE ')}` : ''}</span>
-            <span><b>{plan.counts.learning}</b> en cours</span>
-          </span>
+        <Link className="hero" to="/session">
+          <div className="hero-body">
+            <p className="hero-label">Session du jour</p>
+            <p className="hero-title">{usage.answers > 0 ? 'Continuer' : 'Réviser'}</p>
+            <p className="hero-meta">environ {minutes} min</p>
+            <div className="hero-chips">
+              {plan.counts.due > 0 && <span className="hero-chip"><b>{plan.counts.due}</b> à revoir</span>}
+              {plan.counts.new > 0 && (
+                <span className="hero-chip">
+                  <b>{plan.counts.new}</b> nouvelle{plan.counts.new > 1 ? 's' : ''}
+                  {plan.newUe ? ` · ${plan.newUe.replace(/^UE\s*/, 'UE ')}` : ''}
+                </span>
+              )}
+              {plan.counts.learning > 0 && <span className="hero-chip"><b>{plan.counts.learning}</b> en cours</span>}
+            </div>
+          </div>
+          <Ring value={progress} label={String(total)} sub={total > 1 ? 'cartes' : 'carte'} />
+          <span className="hero-go" aria-hidden="true">→</span>
         </Link>
       ) : (
-        <div className="panel empty">
-          <div className="start-title">Rien à réviser aujourd’hui</div>
-          <p className="muted">
-            {upcoming && <>Prochaine révision : {nextFmt.format(upcoming)}. </>}
-            {newLeft && settings.newPerDay > 0 ? `De nouvelles cartes t’attendent demain dès ${settings.dayStartHour} h. ` : ''}
-            Pour avancer quand même, lance une session libre sur un thème.
-          </p>
-          <Link className="secondary block" to="/paquets">Choisir un thème</Link>
+        <div className="hero done">
+          <div className="hero-body">
+            <p className="hero-label">Session du jour</p>
+            <p className="hero-title">{usage.answers > 0 ? 'Bravo, c’est fait' : 'Rien à réviser'}</p>
+            <p className="hero-meta">
+              {usage.answers > 0
+                ? `${usage.answers} réponse${usage.answers > 1 ? 's' : ''} en ${formatDuration(usage.timeMs)} aujourd’hui.`
+                : 'Ta mémoire est à jour.'}
+              {upcoming && <> Prochaine carte {nextFmt.format(upcoming)}.</>}
+              {newLeft && settings.newPerDay > 0 ? ` Nouvelles cartes demain dès ${settings.dayStartHour} h.` : ''}
+            </p>
+            <Link className="hero-more" to="/paquets">Envie d’en faire plus ? Session libre ou quiz</Link>
+          </div>
+          <Ring value={1} label="✓" sub="à jour" />
         </div>
       )}
 
-      <div className="tiles two">
-        <WeekTile week={week} />
-        <div className="panel tile">
+      <div className="home-tiles">
+        <div className="panel tile exam-tile">
           <div className="label">Examen</div>
           <div className="tile-value">{days > 0 ? `J-${days}` : 'Jour J'}</div>
-          <div className="muted small">{dateFmt.format(parseLocalDate(settings.examDate))}</div>
+          <div className="muted small">Session {dateFmt.format(parseLocalDate(settings.examDate))}</div>
         </div>
         <div className="panel tile">
           <div className="label">Aujourd’hui</div>
           <div className="tile-value">{formatDuration(usage.timeMs)}</div>
           <div className="muted small">{usage.answers} réponse{usage.answers > 1 ? 's' : ''}</div>
         </div>
+        <WeekTile week={week} />
       </div>
+
+      <section className="home-progress" aria-labelledby="progress-title">
+        <h2 id="progress-title" className="home-h2">Ta progression</h2>
+        {data.catalog.tree.map((ue) => (
+          <UeProgress key={ue.ue} ue={ue} />
+        ))}
+      </section>
     </main>
+  );
+}
+
+/** A progress ring: the share of today's session already answered, with the remaining count inside. */
+function Ring({ value, label, sub }: { value: number; label: string; sub: string }) {
+  const r = 34;
+  const c = 2 * Math.PI * r;
+  return (
+    <div className="ring" role="img" aria-label={`${Math.round(value * 100)} % de la session du jour`}>
+      <svg viewBox="0 0 80 80" aria-hidden="true">
+        <circle className="ring-track" cx="40" cy="40" r={r} />
+        <circle className="ring-fill" cx="40" cy="40" r={r} strokeDasharray={c} strokeDashoffset={c * (1 - value)} />
+      </svg>
+      <span className="ring-text">
+        <span className="ring-num">{label}</span>
+        <span className="ring-sub">{sub}</span>
+      </span>
+    </div>
+  );
+}
+
+function UeProgress({ ue }: { ue: UeNode }) {
+  const data = useAppData();
+  const ids = ue.chapters.flatMap((ch) => ch.themes.flatMap((t) => t.cards.map((c) => c.id)));
+  const m = countMastery(ids, data.memory);
+  const seen = m.learning + m.mastered;
+  return (
+    <Link className="panel ue-progress" to="/paquets" style={ueStyle(data.catalog.tree, ue.ue)}>
+      <div className="ue-progress-head">
+        <span className="ue-progress-name">
+          <span className="ue-tag">{ueLabel(ue.ue)}</span>
+          {ue.ueTitre}
+        </span>
+        <span className="ue-progress-pct">{Math.round((seen / (ids.length || 1)) * 100)} %</span>
+      </div>
+      <UeMeter counts={m} />
+    </Link>
   );
 }
 

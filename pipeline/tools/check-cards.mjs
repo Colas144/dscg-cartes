@@ -61,14 +61,14 @@ cards.forEach((c, i) => {
   if (c.id !== want) errors.push(`carte n°${i + 1} : identifiant « ${c.id} », attendu « ${want} » (numérotation continue${base ? ` après ${highest}` : ' à partir de 001'})`);
   if (/\b(art\.|article)\s*\d/i.test(c.question ?? '')) warnings.push(`${c.id} : numéro d'article dans la question`);
   if (c.type !== 'cas' && (c.reponse ?? '').split(/\s+/).length > 45) warnings.push(`${c.id} : réponse longue (${c.reponse.split(/\s+/).length} mots)`);
-  if (c.type === 'cas' && !/^\*\*Problème\*\* : [^\n]+\n\*\*Règle\*\* : [^\n]+\n\*\*Application\*\* : [^\n]+\n\*\*Conclusion\*\* : [^\n]+$/.test(c.reponse ?? '')) warnings.push(`${c.id} : un cas répond en quatre lignes Problème / Règle / Application / Conclusion`);
+  if (c.type === 'cas' && !/^\*\*Problème\*\* : [^\n]+\n\*\*Règle\*\* : [^\n]+\n\*\*Application\*\* : [^\n]+\n\*\*Conclusion\*\* : [^\n]+(\n\*\*Piège\*\* : [^\n]+)?$/.test(c.reponse ?? '')) warnings.push(`${c.id} : un cas répond en quatre lignes Problème / Règle / Application / Conclusion (plus une ligne Piège pour un cas à pièges)`);
   if (c.type === 'cas' && !/\n\n\*\*[^\n]+\*\*$/.test(c.question ?? '')) warnings.push(`${c.id} : un cas finit par la question en gras, après une ligne vide`);
 });
 const n = cards.length;
-if (!base && (n < 60 || n > 140)) warnings.push(`${n} cartes (repère : 80 à 120, seulement l'essentiel)`);
+if (!base && n > 120) warnings.push(`${n} cartes : beaucoup. Aucun minimum, le volume suit le chapitre ; vérifie que chaque carte aide à résoudre un cas`);
 if (base && n === kept) warnings.push('aucune carte ajoutée');
 const casCount = cards.filter((c) => c.type === 'cas').length;
-if (!base && casCount < 6) warnings.push(`seulement ${casCount} vrais cas pratiques (repère : 6 à 10)`);
+if (!base && casCount === 0) warnings.push('aucun vrai cas pratique');
 
 for (const w of warnings) console.log(`! ${w}`);
 if (errors.length) {

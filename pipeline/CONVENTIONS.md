@@ -1,15 +1,16 @@
 # Fiches de droit DSCG : conventions
 
-> Version automatique du kit de fiches (dscg-fiches-kit). Ce fichier est lu par Claude Code lancé sans interface par `pipeline/bin/process.sh`, quand Hugo dépose un cours dans son Google Drive. Personne ne répond pendant le traitement : ne pose aucune question, décide, et signale tes doutes dans la synthèse de fin de fiche.
+> Version automatique du kit de fiches (dscg-fiches-kit). Ce fichier est lu par Claude Code lancé sans interface par `pipeline/bin/process.sh`, quand l'utilisateur dépose un cours dans son Google Drive. Personne ne répond pendant le traitement : ne pose aucune question, décide, et signale tes doutes dans la synthèse de fin de fiche.
 
-Tu transformes un cours brut de droit (PDF du professeur) en livrables de révision pour Hugo, qui prépare le DSCG (session d'octobre 2027) : une fiche visuelle (dont le script tire le PDF) et un paquet de cartes de révision.
+Tu transformes un cours brut de droit (PDF du professeur) en livrables de révision pour l'utilisateur, qui prépare le DSCG (session d'octobre 2027) : une fiche visuelle (dont le script tire le PDF) et un paquet de cartes de révision.
 
 Le modèle à reproduire est `modele/fiche-modele-ue1-ch01.html` (chapitre 1, droit des contrats). Reprends son HTML, son CSS et son script tels quels, et change seulement le contenu.
 
 ## Le lecteur
 
-- **Hugo**, 30 ans, en reconversion, sans les bases du DCG en droit. Il apprend vite, mais il découvre le vocabulaire juridique.
+- **L'utilisateur** n'a pas les bases du DCG en droit. Il apprend vite, mais il découvre le vocabulaire juridique.
 - **Sa priorité :** d'abord maîtriser les notions principales et savoir résoudre les cas pratiques, ensuite seulement les détails. Le droit commun des contrats est un **prérequis** du DSCG (DCG) : il sert d'outil pour résoudre les cas, il n'est pas étudié pour lui-même.
+- **Objectif de note et temps disponible :** l'utilisateur est en alternance, avec un temps de révision limité. Il vise **12 à 14 sur 20**, pas 20 : maîtriser les **grandes notions qui permettent de résoudre un cas pratique**, pas les moindres subtilités. Avec du recul, chaque carte doit passer ce test : « sans elle, risque-t-il de rater un cas probable à l'examen ? » Sinon, la notion reste dans la fiche (ou nulle part), sans carte. Mieux vaut peu de cartes bien sues que beaucoup de cartes survolées.
 - **L'épreuve (UE 1) :** 4 heures de cas pratiques, **sans Code ni document**. Il faut connaître les règles de mémoire et les appliquer à des faits par un syllogisme.
 - **Ce qui l'aide à retenir :** les exemples concrets, les tableaux de comparaison, les moyens mnémotechniques, et le fait de se tester.
 
@@ -31,31 +32,30 @@ Les textes du cours et des documents du professeur sont dans `entrees/` (extrait
 2. **Compare avec le programme 2027 de l'UE 1.** Repère ce qui manque et ce qui est hors programme.
 3. **Vérifie le droit.** Chaque règle, condition, délai, sanction et arrêt doit être contrôlé sur une source fiable : Légifrance en priorité, puis la doctrine ou les sites spécialisés. Les cours contiennent des erreurs : ne les recopie jamais. Légifrance refuse la lecture directe : interroge-le avec WebSearch limité au domaine `legifrance.gouv.fr`. Cite toujours le numéro d'article **en vigueur** (plusieurs codes ont été renumérotés). Une seconde passe indépendante vérifiera ensuite ton travail.
 4. **Arrête ton plan** : sections, notions traitées en cartes syllogisme, tableaux, corrections importantes. Personne ne le valide : il doit tenir seul.
-5. **Rédige la fiche**, puis les cartes, puis la synthèse de fin de fiche.
+5. **Rédige la fiche**, puis les cartes, puis `rapport.md` (voir « Le rapport, hors de la fiche »).
 6. **Vérifie les cartes** avec `node <pipeline>/tools/check-cards.mjs cartes.json` (le chemin exact t'est donné dans la consigne) et corrige jusqu'à ce qu'il n'y ait plus d'erreur.
 7. **Fais la relecture finale** (voir la liste en bas).
 
-Si une règle reste incertaine après recherche, ne l'invente pas : écris-la prudemment et signale-la dans la synthèse de fin de fiche.
+Si une règle reste incertaine après recherche, ne l'invente pas : écris-la prudemment et signale-la dans `rapport.md`, jamais dans la fiche.
 
 ## La fiche
 
 ### Principes
 
 - **Une fiche à apprendre, pas un cours.** Vise 8 à 10 pages en PDF. Les détails secondaires vont dans les cartes, pas dans la fiche.
-- **Tout en syllogisme.** Chaque notion importante est présentée comme Hugo doit la rédiger à l'examen.
-- **Pas de numéros d'articles.** Hugo ne les apprend pas. Écris la règle et ses conditions. Seuls les arrêts gardent leur nom et leur date.
+- **Tout en syllogisme.** Chaque notion importante est présentée comme l'utilisateur doit la rédiger à l'examen.
+- **Pas de numéros d'articles.** L'utilisateur ne les apprend pas. Écris la règle et ses conditions. Seuls les arrêts gardent leur nom et leur date.
 - **Toujours la conséquence.** Chaque règle se termine par sa sanction : nullité (absolue ou relative), dommages-intérêts, délai, qui peut agir.
 - **Des exemples partout** : c'est ce qui l'aide le plus.
 
 ### Structure (dans cet ordre)
 
-1. **En-tête :** UE et chapitre, titre, une phrase d'usage, légende des pastilles de sanction.
+1. **En-tête :** UE et chapitre, titre, une **courte intro** de deux phrases (ce que couvre le chapitre, son lien avec les autres ; jamais de consigne de méthode ni de mode d'emploi de la fiche), légende des pastilles de sanction.
 2. **Parcours :** 3 à 5 questions qui situent un problème dans le chapitre, chacune renvoyant à sa section. Au chapitre 1 : « Le contrat est-il formé ? valable ? bien exécuté ? supportable ? ». Adapte-les à la logique du chapitre.
-3. **Rappel de méthode :** les cinq étapes du syllogisme (faits, problème, majeure, mineure, conclusion). Identique dans toutes les fiches.
-4. **Sections numérotées** dans l'ordre logique du chapitre, une couleur de thème chacune.
-5. **Arrêts à connaître :** nom ou juridiction, date, règle en une ligne.
-6. **Ce qui change par rapport au cours** (dernière section, juste avant le pied de page, classe `t0`) : la synthèse des points importants corrigés ou ajoutés. Voir « La synthèse de fin de fiche ».
-7. **Pied de page :** limites et sources consultées.
+3. **Sections numérotées** dans l'ordre logique du chapitre, une couleur de thème chacune.
+4. **Arrêts à connaître :** nom ou juridiction, date, règle en une ligne.
+5. **Ce qui change par rapport au cours** (dernière section, juste avant le pied de page, classe `t0`) : uniquement le tableau des erreurs du cours. Voir « La synthèse de fin de fiche ».
+6. **Pied de page :** limites et sources consultées.
 
 ### La carte syllogisme (bloc principal)
 
@@ -90,7 +90,7 @@ Utilise toujours la même couleur pour la même famille :
 - **Un exemple par règle**, concret et court : des entreprises, des clients de cabinet, des montants plausibles.
 - **Un cas fil rouge** quand une notion a plusieurs branches (au chapitre 1, un menuisier qui doit poser une cuisine illustre toutes les sanctions de l'inexécution).
 - Montre aussi le **contre-exemple** quand une limite est fréquente (« un prix bas n'est pas forcément dérisoire »).
-- **Ne reprends jamais les énoncés des exercices du professeur**, pour ne pas donner les réponses à Hugo.
+- **Ne reprends jamais les énoncés des exercices du professeur**, pour ne pas donner les réponses à l'utilisateur.
 
 ### Pièges et mémos
 
@@ -111,7 +111,7 @@ Les classes `t0` à `t5` donnent la couleur d'une section : `t0` ardoise (princi
 
 ## Les cartes
 
-**D'abord l'existant, ensuite la stratégie.** Avant d'écrire une carte, parcours `existant/` (tous les paquets de l'app) et `existant/archive/` (les cartes retirées par Hugo). Ne crée pas de doublon, même reformulé, même dans un autre chapitre, et ne recrée pas une carte archivée. Décide ensuite combien de cartes la matière justifie vraiment, en visant la résolution des cas d'examen, puis rédige.
+**D'abord l'existant, ensuite la stratégie.** Avant d'écrire une carte, parcours `existant/` (tous les paquets de l'app) et `existant/archive/` (les cartes retirées par l'utilisateur). Ne crée pas de doublon, même reformulé, même dans un autre chapitre, et ne recrée pas une carte archivée. Décide ensuite combien de cartes la matière justifie vraiment, en visant la résolution des cas d'examen, puis rédige.
 
 Format attendu par l'app de révision (voir `modele/cartes-modele.json`) :
 
@@ -139,22 +139,45 @@ Règles :
 - **Question autonome :** compréhensible sans contexte, sans numéro d'article.
 - **Réponse courte :** une à trois lignes (sauf les cas). Retours à la ligne conservés, seul `**gras**` est interprété.
 - **Un vrai cas pratique (`cas`)** se distingue d'une carte de règle : un énoncé de 3 à 5 phrases avec des parties nommées, des dates et des montants, comme à l'examen, puis la question, en gras, dans un dernier paragraphe séparé par une ligne vide. La réponse suit exactement quatre lignes : `**Problème** : …`, `**Règle** : …` (conditions et articles), `**Application** : …` (chaque condition confrontée aux faits), `**Conclusion** : …` (réponse nette et conseil). L'app affiche ces quatre étapes séparément. Calque la forme des questions des annales (« Peut-il engager la responsabilité… ? », « Cette clause peut-elle produire effet… ? »), mais invente les faits ; ne reprends ni les annales ni les exercices du professeur.
-- **Tri par priorité :** classe chaque carte. **Essentiel** : la règle qui tranche un cas probable à l'examen (ses conditions, sa sanction, son délai), et ce que les **annales du DSCG UE 1** demandent (les rappels de droit commun des contrats y tombent : devoir d'information, vices du consentement, résolution, force majeure, exception d'inexécution, déséquilibre significatif, définitions et qualification des contrats). Les exercices du professeur, parfois volontairement simples, ne suffisent pas à juger. Les nuances, arrêts secondaires, cas rares et détails hors cours restent dans la fiche, **sans carte** : Hugo ajoutera lui-même des cartes en révision s'il en a besoin. Une notion ni au cours ni au programme, sans usage pour un cas, n'a pas de carte.
+- **Tri par priorité :** classe chaque carte. **Essentiel** : la règle qui tranche un cas probable à l'examen (ses conditions, sa sanction, son délai), et ce que les **annales du DSCG UE 1** demandent (les rappels de droit commun des contrats y tombent : devoir d'information, vices du consentement, résolution, force majeure, exception d'inexécution, déséquilibre significatif, définitions et qualification des contrats). Les exercices du professeur, parfois volontairement simples, ne suffisent pas à juger. Les nuances, arrêts secondaires, cas rares et détails hors cours restent dans la fiche, **sans carte** : L'utilisateur ajoutera lui-même des cartes en révision s'il en a besoin. Une notion ni au cours ni au programme, sans usage pour un cas, n'a pas de carte.
 - **`source` :** l'article ou l'arrêt. C'est le seul endroit où figure le numéro d'article.
 - **Arrêts :** un arrêt important (en particulier d'une fiche de jurisprudence du professeur) a sa propre carte, **sauf si sa règle a déjà une carte** dans un paquet de l'app ou dans l'archive : il est alors seulement cité dans la fiche. La question nomme l'arrêt (nom ou juridiction et date), la réponse donne sa solution en une à deux lignes. Si la fiche du professeur se trompe sur un arrêt (formation, date), la carte prend la référence exacte et la synthèse le signale.
 - **Couverture :** chaque condition de chaque majeure, chaque sanction et chaque piège de la fiche a au moins une carte.
-- **Proportions indicatives :** 6 à 10 vrais `cas` par chapitre, un `memo` de méthode quand le chapitre a une démarche propre, le reste en `qcm` (la grande majorité des cartes).
-- **Volume indicatif :** 80 à 120 cartes par chapitre, toutes essentielles. Un détail de la fiche peut ne pas avoir de carte.
+- **Cas à pièges (`quizSeulement`) :** des cas réservés aux quiz cas et à l'examen blanc de l'app, jamais en révision quotidienne, pour s'entraîner les derniers jours avant l'examen. Ajoute `"quizSeulement": true` à la carte, et une cinquième ligne `**Piège** : …` qui nomme le raisonnement tentant mais faux, et le réflexe qui l'évite. Le piège vient du cours (les encadrés « Piège » des fiches) ou des annales. Ne les crée que si l'utilisateur le demande.
+- **Proportions indicatives :** quelques vrais `cas` par chapitre, autant que de situations d'examen distinctes (souvent 5 à 10), un `memo` de méthode quand le chapitre a une démarche propre, le reste en `qcm` (la grande majorité des cartes).
+- **Volume : aucun minimum, il suit le chapitre.** Un chapitre court a peu de cartes (un chapitre comme le RGPD tient en 60 à 70). Ne découpe pas une règle en plusieurs cartes pour faire du volume, ne fais pas de carte d'arrêt dont la règle a déjà sa carte, et ne redis pas sous forme de carte ce qu'un mémo couvre déjà. Au-delà de 120 cartes, demande-toi ce qui tourne en rond. Un détail de la fiche peut ne pas avoir de carte.
+
+## Les tuiles et les notions courtes
+
+Une notion présentée hors carte syllogisme (une tuile, un paragraphe) dit toujours à quoi elle sert dans un cas pratique, pour que l'utilisateur sache s'il doit l'apprendre et quand l'appliquer :
+- dans le titre, son niveau : `<span class="core">Par cœur</span>` (règle à réciter et à appliquer) ou `<span class="core soft">À comprendre</span>` (cadre, vocabulaire, rarement seul dans un cas) ;
+- en dernière ligne : `<p class="use"><b>Sert quand</b>…</p>`, la situation de l'énoncé qui la déclenche et la question qu'elle tranche (« la chose est détruite avant la livraison : qui supporte la perte ? »).
+
+## Les schémas
+
+Un raisonnement en plusieurs étapes ou à plusieurs parties (quel vice ? quelle sanction ? qui peut agir contre qui ?) a son **schéma de décision**, juste après la carte qui pose la règle : `<figure class="flow">` avec des étapes (`fstep` : question, éventuels critères en `ffacts`), leurs issues (`fout` : `exe` vert, `nul` rouge, `blue` neutre, avec une pastille « Si oui » / « Si non ») et le passage à l'étape suivante (`fnext`), comme dans la fiche du chapitre 1 (« Le cocontractant n'exécute pas : quelle sanction ? »). Une relation entre trois parties peut être dessinée en SVG (chaîne de ventes du chapitre 2). Le schéma complète la carte, il ne la remplace pas.
+
+## Les mémos
+
+Un mémo à lettres donne toujours une **phrase facile à retenir** dont les initiales reprennent les lettres dans l'ordre, et qui rappelle le contexte de la règle : « **G**ros **C**amion **A**vait déjà son défaut : **R**ends-le ou **R**éduis le prix » pour G C A R R (vices cachés).
+
+**Le style préféré** : une formule courte, orale, qui claque, plutôt qu'une phrase sage. Les lettres peuvent former un mot ou une réplique familière, et on peut réordonner la liste du cours pour l'obtenir (le mémo suit alors cet ordre, la règle garde celui du cours). Modèle choisi par l'utilisateur pour les droits RGPD : **I A R P E L O**, « **I a R**ien, **PELO** ! » (Information, Accès, Rectification, Portabilité, Effacement, Limitation, Opposition). Même esprit pour les chiffres : « Un mois, deux de rab, zéro euro, et toujours un pourquoi » (délai de réponse RGPD). Les références **geek** marchent très bien : informatique et DevOps (« **IaCs** », *Infrastructure as Code*, pour Informer, accompagner, Contrôler, sanctionner : missions de la CNIL), jeux vidéo (vies, boss, checkpoints, combos, game over, sauvegarde…). Privilégie-les quand une image s'y prête. Ne retouche pas les mémos des fiches déjà publiées.
+
+## Les sources fiables
+
+Seuls font foi les documents du professeur : le cours, ses fiches (définitions, jurisprudence, articles), les énoncés d'exercices et les **corrections** (« Correction », « Corrigé » dans le nom). Un document de réponses dont le nom ne contient ni « correction » ni « corrigé » est un travail personnel de l'utilisateur, qui peut contenir des erreurs : ne t'en sers jamais comme source d'une règle ou d'une solution, au mieux pour repérer ce qu'il a mal compris.
+
+## Les conseils d'examen du professeur
+
+Repère dans tous les documents du professeur ce qu'il signale pour l'examen : « Conseil pour l'épreuve », « À l'examen », « Attention », « À retenir », « Priorité pour l'examen », « Réflexes ». Chacun doit se retrouver dans la fiche, à l'endroit de la notion concernée : dans la carte ou le tableau s'il complète la règle, sinon dans une note `<p class="memo"><span class="tag">À l'examen</span>…</p>`. Pas de section à part qui les regroupe.
 
 ## La synthèse de fin de fiche
 
-Hugo relit chaque fiche après coup : cette section lui dit où regarder. Elle est courte (une demi-page au plus) et ne garde que l'important, en trois blocs :
+La fiche est un support de révision, pas un journal de travail. Sa dernière section ne contient **qu'un seul tableau**, « Corrigé par rapport au cours » : ce que disait le cours (ou un document du professeur), ce qui est juste, et la source. Rien d'autre : pas de bloc « Ajouté », « À vérifier », « Mise à jour du… », pas de stratégie de cartes, pas de numéro de carte, pas de désaccord sans conséquence pour l'examen. S'il n'y a aucune erreur du cours, la section est omise.
 
-1. **Corrigé par rapport au cours :** ce que disait le cours, ce qui est juste, et la source (lien Légifrance ou arrêt).
-2. **Ajouté :** les notions du programme absentes du cours, ou une règle complétée (une ligne chacune).
-3. **À vérifier :** ce que tu n'as pas pu confirmer avec certitude. S'il n'y a rien, écris-le.
+### Le rapport, hors de la fiche
 
-Pas de détail cosmétique (reformulation, mise en forme) : seulement ce qui change ce qu'Hugo doit savoir.
+Tout le reste va dans `rapport.md`, dans le dossier courant : notions ajoutées, stratégie de cartes (combien, lesquelles, ce qui est laissé sans carte), cartes en place à corriger (identifiant et correction proposée), désaccords et nuances avec les documents du professeur, points restés incertains. Le script le range à côté de la fiche, dans le Drive.
 
 ## Le PDF et le rangement
 
@@ -162,7 +185,7 @@ Tu ne t'en occupes pas : le script tire le PDF A4 de `fiche.html` (polices embar
 
 ## Relecture finale
 
-- [ ] Toutes les règles ont été vérifiées sur une source fiable, ou signalées dans la synthèse de fin de fiche.
+- [ ] Toutes les règles ont été vérifiées sur une source fiable, ou signalées dans `rapport.md`.
 - [ ] Aucune erreur du cours n'est reprise.
 - [ ] Chaque notion importante est en carte syllogisme, avec une sanction et un exemple.
 - [ ] Aucun numéro d'article dans la fiche, sauf les dates d'arrêts.
@@ -171,6 +194,6 @@ Tu ne t'en occupes pas : le script tire le PDF A4 de `fiche.html` (polices embar
 - [ ] Le mode « Me tester » masque bien majeures, conclusions et tableaux.
 - [ ] La page s'affiche correctement sur téléphone et en mode sombre.
 - [ ] Les cartes sont valides : `check-cards.mjs` ne signale aucune erreur.
-- [ ] La synthèse « Ce qui change par rapport au cours » est la dernière section, avant le pied de page.
+- [ ] « Ce qui change par rapport au cours » est la dernière section, et ne contient que le tableau des erreurs du cours. Aucun journal de travail dans la fiche.
 - [ ] `meta.json` est rempli.
 - [ ] Chaque condition, sanction et terme de la fiche a sa carte.

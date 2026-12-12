@@ -10,10 +10,12 @@ import {
   successRate,
   weakCards,
   weakCardsText,
-  type ActivityDay,
   type LoadDay,
 } from '../scheduler/dashboard.ts';
 import { countMastery } from '../scheduler/stats.ts';
+import { PROGRAMMES } from '../cards/programme.ts';
+import { programmeStatus, type DeckCounts } from '../scheduler/programme.ts';
+import { ueLabel, ueStyle } from '../components/ueColor.ts';
 import type { Projection } from '../scheduler/dashboard.ts';
 import { ScreenTitle } from '../components/ScreenTitle.tsx';
 
@@ -31,13 +33,70 @@ export function DashboardScreen() {
 
   return (
     <main className="screen dashboard">
-      <ScreenTitle>Suivi</ScreenTitle>
+      <ScreenTitle eyebrow="Ta progression">Suivi</ScreenTitle>
+      <ProgrammePanel data={data} />
       <ProjectionPanel data={data} />
       <LoadPanel data={data} ids={ids} now={now} />
       <ActivityPanel data={data} now={now} />
       <MasteryPanel data={data} />
       <WeakPanel data={data} ids={ids} now={now} />
     </main>
+  );
+}
+
+// ---------- Programme ----------
+
+/** Where the learner stands on each UE, weighted by the hours of the official programme. */
+function ProgrammePanel({ data }: { data: AppData }) {
+  const status = useMemo(() => {
+    const decks = new Map<string, DeckCounts>();
+    for (const ue of data.catalog.tree)
+      for (const ch of ue.chapters) {
+        const ids = ch.themes.flatMap((t) => t.cards.map((c) => c.id));
+        decks.set(ch.deck.id, { total: ids.length, mastered: countMastery(ids, data.memory).mastered });
+      }
+    return PROGRAMMES.filter((p) => data.catalog.tree.some((u) => u.ue === p.ue)).map((p) => programmeStatus(p, decks));
+  }, [data.catalog, data.memory]);
+  if (status.length === 0) return null;
+  return (
+    <section aria-labelledby="prog-title">
+      <h2 className="section-title" id="prog-title">Ta matière</h2>
+      {status.map((st) => {
+        const ue = data.catalog.tree.find((u) => u.ue === st.ue);
+        return (
+          <div key={st.ue} className="panel prog-panel" style={ueStyle(data.catalog.tree, st.ue)}>
+            <div className="prog-head">
+              <span className="ue-tag">{ueLabel(st.ue)}</span>
+              <span className="prog-name">{ue?.ueTitre}</span>
+            </div>
+            <div className="prog-figures">
+              <div><span className="prog-big">{pct(st.covered)}</span><span className="muted small">du programme dans l'app</span></div>
+              <div><span className="prog-big strong">{pct(st.mastered)}</span><span className="muted small">maîtrisé</span></div>
+            </div>
+            <div className="prog-bar" aria-hidden="true">
+              <span className="prog-bar-covered" style={{ width: `${st.covered * 100}%` }} />
+              <span className="prog-bar-mastered" style={{ width: `${st.mastered * 100}%` }} />
+            </div>
+            <details className="prog-details">
+              <summary>Le programme, partie par partie ({st.heures} h, prérequis compris)</summary>
+              <ul>
+                {st.parts.map((p) => (
+                  <li key={p.code} className={p.covered === 0 ? 'todo' : undefined}>
+                    <span className="prog-code">{p.code}</span>
+                    <span className="prog-part">{p.titre}</span>
+                    <span className="prog-h">{p.heures} h</span>
+                    <span className="prog-pc">{p.covered === 0 ? 'à venir' : pct(p.covered)}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </div>
+        );
+      })}
+      <p className="muted small hint">
+        Chaque partie pèse ses heures dans le programme officiel 2027. Les prérequis du DCG, sur lesquels tu peux être interrogé, comptent comme une partie de 20 h (estimation). La part couverte par chaque chapitre est aussi une estimation.
+      </p>
+    </section>
   );
 }
 
@@ -167,9 +226,10 @@ function LoadPanel({ data, ids, now }: { data: AppData; ids: string[]; now: Date
 
 function ActivityPanel({ data, now }: { data: AppData; now: Date }) {
   const success = useMemo(() => successRate(data.log, now), [data.log, now]);
-  const grid = useMemo(() => activityGrid(data.log, now, data.settings.dayStartHour), [data.log, now, data.settings.dayStartHour]);
-  const [sel, setSel] = useState<ActivityDay | null>(null);
-  const activeDays = grid.flat().filter((d) => d.answers > 0).length;
+  const activeDays = useMemo(
+    () => activityGrid(data.log, now, data.settings.dayStartHour).flat().filter((d) => d.answers > 0).length,
+    [data.log, now, data.settings.dayStartHour],
+  );
 
   return (
     <section aria-labelledby="act-title">
@@ -184,35 +244,6 @@ function ActivityPanel({ data, now }: { data: AppData; now: Date }) {
           <div className="label">Jours actifs</div>
           <div className="tile-value">{activeDays}</div>
           <div className="muted small">sur les 12 dernières semaines</div>
-        </div>
-      </div>
-      <div className="panel chart-panel">
-        <p className="chart-caption" aria-live="polite">
-          {sel ? <><b>{fmtDay.format(sel.date)}</b> : {sel.answers} réponse{sel.answers > 1 ? 's' : ''}</> : 'Une case par jour, d’autant plus marquée que tu as révisé.'}
-        </p>
-        <div className="heatmap" onPointerLeave={() => setSel(null)}>
-          <div className="heat-days" aria-hidden="true">
-            <span>L</span><span /><span>M</span><span /><span>V</span><span /><span>D</span>
-          </div>
-          {grid.map((week) => (
-            <div key={week[0]?.key} className="heat-week">
-              {week.map((d) => (
-                <button
-                  key={d.key}
-                  type="button"
-                  className={`heat-cell l${d.level}${d.future ? ' future' : ''}`}
-                  aria-label={`${fmtDay.format(d.date)} : ${d.answers} réponses`}
-                  disabled={d.future}
-                  onPointerEnter={() => setSel(d)}
-                  onFocus={() => setSel(d)}
-                  onClick={() => setSel(d)}
-                />
-              ))}
-            </div>
-          ))}
-        </div>
-        <div className="heat-legend" aria-hidden="true">
-          Moins <span className="heat-cell l0" /><span className="heat-cell l1" /><span className="heat-cell l2" /><span className="heat-cell l3" /><span className="heat-cell l4" /> Plus
         </div>
       </div>
     </section>

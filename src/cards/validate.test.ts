@@ -17,6 +17,11 @@ const card = (id: string, extra: Record<string, unknown> = {}) => ({
 });
 
 describe('validateDeckFile', () => {
+  it('accepts an optional deck part, but not an empty one', () => {
+    expect(validateDeckFile({ name: 'a.json', data: deck([card('c1')], { partie: 'Audit' }) })).toEqual([]);
+    expect(validateDeckFile({ name: 'a.json', data: deck([card('c1')], { partie: ' ' }) }).join('\n')).toMatch(/« partie »/);
+  });
+
   it('accepts a qcm and a balanced journal entry', () => {
     const qcm = card('q1', { type: 'qcm', choix: ['Actif', 'Passif'], bonne: 1 });
     const entry = card('e1', {
@@ -50,6 +55,12 @@ describe('validateDeckFile', () => {
     }).join('\n');
     expect(errors).toMatch(/e1.*déséquilibrée/);
     expect(errors).toMatch(/e2\) ligne 1.*soit « debit », soit « credit »/);
+  });
+
+  it('accepts quizSeulement: true and nothing else', () => {
+    expect(validateDeckFile({ name: 'a.json', data: deck([card('c1', { quizSeulement: true })]) })).toEqual([]);
+    const errors = validateDeckFile({ name: 'a.json', data: deck([card('c2', { quizSeulement: 'oui' })]) }).join('\n');
+    expect(errors).toMatch(/c2.*quizSeulement/);
   });
 
   it('accepts a valid file', () => {

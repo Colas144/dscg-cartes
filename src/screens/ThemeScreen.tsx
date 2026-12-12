@@ -6,6 +6,7 @@ import { useAppData } from '../data/AppData.tsx';
 import { countMastery } from '../scheduler/stats.ts';
 import { themeStyle } from '../components/themeStyle.ts';
 import { NotFound } from './NotFound.tsx';
+import { TestEntry } from '../components/TestEntry.tsx';
 
 export function ThemeScreen() {
   const { deckId = '', themeId = '' } = useParams();
@@ -20,15 +21,16 @@ export function ThemeScreen() {
   return (
     <main className="screen" style={themeStyle(theme.couleur)}>
       <Link className="back" to="/paquets">‹ Tests</Link>
-      <header className="theme-head">
-        <div className="label">{deck.ue} · {chapterLabel(deck.chapitre)} · {deck.titre}</div>
-        <h1 className="screen-title">{theme.titre}</h1>
+      <header className="theme-hero">
+        <p className="theme-hero-eyebrow">{deck.ue.replace(/^UE\s*/, 'UE ')} · {chapterLabel(deck.chapitre)} · {deck.titre}</p>
+        <h1 className="theme-hero-title">{theme.titre}</h1>
         <MasteryCounts counts={countMastery(cards.map((c) => c.id), memory)} />
+        <Link className="theme-hero-go" to={`/session/libre/${deck.id}/${theme.id}`}>
+          Session libre sur ce thème <span aria-hidden="true">→</span>
+        </Link>
+        <TestEntry deckId={deck.id} themeId={theme.id} cardIds={cards.map((c) => c.id)} what="thème" variant="hero" />
       </header>
-      <Link className="secondary block" to={`/session/libre/${deck.id}/${theme.id}`}>
-        Session libre sur ce thème
-      </Link>
-      <p className="muted small hint">20 cartes au plus : celles que tu risques le plus d’avoir oubliées, puis des nouvelles. Ne compte pas dans tes limites du jour.</p>
+      <p className="muted small hint">Session libre : 20 cartes au plus, celles que tu risques le plus d’avoir oubliées, puis des nouvelles. Le test passe toutes les cartes du thème, une fois chacune. Aucun des deux ne compte dans tes limites du jour.</p>
       <input
         className="search"
         type="search"

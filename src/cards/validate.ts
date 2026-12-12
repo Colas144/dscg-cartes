@@ -10,9 +10,9 @@ type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '';
 
-const DECK_KEYS = ['id', 'ue', 'ueTitre', 'chapitre', 'titre', 'themes'];
+const DECK_KEYS = ['id', 'ue', 'ueTitre', 'chapitre', 'titre', 'partie', 'themes'];
 const THEME_KEYS = ['id', 'titre', 'couleur', 'ordre'];
-const CARD_KEYS = ['id', 'theme', 'type', 'question', 'reponse', 'source', 'choix', 'bonne', 'journal'];
+const CARD_KEYS = ['id', 'theme', 'type', 'question', 'reponse', 'source', 'choix', 'bonne', 'journal', 'quizSeulement'];
 const LINE_KEYS = ['compte', 'intitule', 'debit', 'credit'];
 const isAmount = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0;
 
@@ -42,6 +42,7 @@ export function validateDeckFile(file: SourceFile): string[] {
       if (!isText(deck[k])) errors.push(`${at} deck : « ${k} » doit être un texte non vide`);
     }
     if (!Number.isInteger(deck.chapitre)) errors.push(`${at} deck : « chapitre » doit être un entier`);
+    if (deck.partie !== undefined && !isText(deck.partie)) errors.push(`${at} deck : « partie » doit être un texte non vide`);
     if (!Array.isArray(deck.themes) || deck.themes.length === 0) {
       errors.push(`${at} deck : « themes » doit être une liste non vide`);
     } else {
@@ -78,6 +79,9 @@ export function validateDeckFile(file: SourceFile): string[] {
       }
       if (!isText(c.question)) errors.push(`${w} : « question » doit être un texte non vide`);
       if (!isText(c.reponse)) errors.push(`${w} : « reponse » doit être un texte non vide`);
+      if (c.quizSeulement !== undefined && c.quizSeulement !== true) {
+        errors.push(`${w} : « quizSeulement » vaut true ou est absent`);
+      }
       if (c.source !== undefined && typeof c.source !== 'string') {
         errors.push(`${w} : « source » doit être un texte`);
       }

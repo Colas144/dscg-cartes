@@ -151,6 +151,8 @@ body.test tbody tr:not(.shown) td{background:repeating-linear-gradient(135deg,tr
 body.test .hid:not(.shown){cursor:pointer}
 body.test .hid:not(.shown) .v{visibility:hidden}
 .teststate{display:none}
+body.test .fout,body.test .ng-outs li,body.test .chain-case{cursor:pointer}body.test .fout:not(.shown) p{visibility:hidden}body.test .fout:not(.shown){background:repeating-linear-gradient(135deg,transparent 0 7px,var(--wash) 7px 9px)}body.test .ng-outs li:not(.shown) .chip,body.test .ng-outs li:not(.shown) .ng-why{visibility:hidden}body.test .ng-outs li:not(.shown){border:1.5px dashed var(--line);border-radius:8px;padding-bottom:6px}body.test .chain-case:not(.shown) .act,body.test .chain-case:not(.shown) .lbl.ok,body.test .chain-case:not(.shown) .lbl.ko{visibility:hidden}
+body.test .tl-row{cursor:pointer}body.test .tl-row:not(.shown) .tl-what{visibility:hidden}
 body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14px;color:var(--muted)}
 
 @media (max-width:820px){
@@ -173,6 +175,38 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
   .stage>h2{break-after:avoid}
   body.test .hideable>.zbody,body.test td *{visibility:visible!important}
 }
+.tile ul{list-style:disc;padding-left:1.2em;display:flex;flex-direction:column;gap:3px;font-size:15.5px}.tile ul li::marker{color:var(--h)}
+.tw td ul{list-style:disc;padding-left:1.1em;margin:4px 0 0;display:flex;flex-direction:column;gap:4px}.tw td ul li::marker{color:var(--h)}
+.flow{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.flow figcaption{font-family:var(--display);font-weight:600;font-size:19px;margin-bottom:14px}
+.frow,.fnext{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:44px}
+.frow{align-items:stretch}
+.fstep{border:2px solid var(--h);border-radius:10px;overflow:hidden;background:var(--surface)}
+.fn{background:var(--h);color:var(--surface);font-family:var(--mono);font-weight:500;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px}
+.fq{padding:10px 12px 4px;font-weight:700}
+.ffacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 12px 6px}
+.ffacts li{background:var(--hs);border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.3;text-align:center}
+.ffacts li b{display:block;font-size:19px;color:var(--h);font-family:var(--display)}
+.fsrc{padding:0 12px 10px;font-size:13.5px;color:var(--muted);font-style:italic}
+.fouts{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.fout{position:relative;border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:baseline;border:1.5px solid currentColor}
+.fout::before{content:"";position:absolute;right:100%;top:50%;width:44px;height:2px;margin-top:-1px;background:currentColor}
+.fout::after{content:"";position:absolute;right:100%;top:50%;margin-top:-6px;border-left:9px solid currentColor;border-block:6px solid transparent}
+.fout p{color:var(--ink);font-size:15.5px}
+.fout.nul{background:var(--nuls);color:var(--nul)} .fout.exe{background:var(--exes);color:var(--exe)} .fout.blue{background:var(--s2s);color:var(--s2)}
+.fchip{font-family:var(--mono);font-weight:500;font-size:12px;border:1.5px solid currentColor;border-radius:6px;padding:1px 6px;white-space:nowrap;background:var(--surface)}
+.fnext>div{display:flex;flex-direction:column;align-items:center;padding-top:14px;color:var(--h);background:linear-gradient(currentColor,currentColor) center top/2px calc(100% - 8px) no-repeat}
+.fnext>div::after{content:"";margin-top:6px;border-top:9px solid currentColor;border-inline:6px solid transparent}
+.fnote{margin-top:16px;background:var(--wash);border-radius:10px;padding:10px 12px;font-size:15px}
+@media (max-width:640px){
+  .frow,.fnext{grid-template-columns:1fr}
+  .fouts{margin-top:20px}
+  .fout::before,.fout::after{display:none}
+  .fout:first-child::before{display:block;right:auto;left:31px;top:auto;bottom:100%;width:2px;height:20px;margin:0 0 1px}
+  .fout:first-child::after{display:block;right:auto;left:26px;top:auto;bottom:100%;margin:0;border:0;border-top:9px solid currentColor;border-inline:6px solid transparent}
+}
+@media print{.flow{break-inside:avoid}}
+.tile .use{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}.tile .use b{color:var(--h);font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-right:6px}.core.soft{color:var(--muted);border-color:var(--line)}
 </style>
 
 <div class="wrap">
@@ -180,7 +214,7 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
 <header class="top">
   <p class="eyebrow">DSCG · UE 1 · Chapitre 1</p>
   <h1>Droit des contrats</h1>
-  <p class="lede">Chaque notion est rédigée comme à l'examen : la règle à gauche, ce qu'il faut chercher dans les faits au milieu, la solution à droite. Apprends la colonne de gauche par cœur, entraîne les deux autres sur les exercices.</p>
+  <p class="lede">Le droit commun du contrat, de la négociation jusqu'à l'inexécution : comment il se forme, à quelles conditions il est valable, quels effets il produit envers les parties et les tiers, et ce que peut faire le créancier quand il est mal exécuté. Tous les contrats spéciaux du chapitre 2 reposent sur ces règles.</p>
   <div class="legend">
     <span>Sanctions :</span>
     <span class="chip nul">Le contrat disparaît</span>
@@ -198,21 +232,13 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
   <a class="t4" href="#imprevision"><span class="no">Question 4</span><b>Reste-t-il supportable ?</b><span>Non : clause d'adaptation ou imprévision.</span></a>
 </nav>
 
-<ol class="method" aria-label="Le syllogisme en cinq étapes">
-  <li><i>1</i><b>Faits</b><span>Parties, contrat, dates.</span></li>
-  <li><i>2</i><b>Problème</b><span>La question de droit, en une phrase.</span></li>
-  <li><i>3</i><b>Majeure</b><span>La règle, l'article, les conditions.</span></li>
-  <li><i>4</i><b>Mineure</b><span>Chaque condition face aux faits.</span></li>
-  <li><i>5</i><b>Conclusion</b><span>La réponse, puis la sanction.</span></li>
-</ol>
-
 <!-- 1 -->
 <section class="stage t0" id="principes">
   <h2><span class="n">1</span>Principes et qualification</h2>
   <div class="tiles">
-    <div class="tile"><h3>Liberté contractuelle <span class="art">Art. 1102</span></h3><p>Contracter ou non, choisir son cocontractant, fixer le contenu. Limite : l'ordre public.</p><p class="eg"><b>Ex.</b> Une entreprise choisit librement son fournisseur.</p></div>
-    <div class="tile"><h3>Force obligatoire <span class="art">Art. 1103</span></h3><p>Le contrat s'impose aux parties comme une loi. Il ne change que d'un commun accord.</p><p class="eg"><b>Ex.</b> Le prix convenu reste dû, même si l'affaire devient moins rentable.</p></div>
-    <div class="tile"><h3>Bonne foi <span class="art">Art. 1104</span></h3><p>Exigée à la négociation, à la formation et à l'exécution. D'ordre public.</p><p class="eg"><b>Ex.</b> Négocier dans le seul but d'obtenir les secrets d'un concurrent est déloyal.</p></div>
+    <div class="tile"><h3>Liberté contractuelle <span class="art">Art. 1102</span><span class="core soft">À comprendre</span></h3><p>Contracter ou non, choisir son cocontractant, fixer le contenu. Limite : l'ordre public.</p><p class="eg"><b>Ex.</b> Une entreprise choisit librement son fournisseur.</p><p class="use"><b>Sert quand</b>une partie veut imposer un cocontractant ou une clause. Rarement seule : elle appuie un autre raisonnement.</p></div>
+    <div class="tile"><h3>Force obligatoire <span class="art">Art. 1103</span><span class="core">Par cœur</span></h3><p>Le contrat s'impose aux parties comme une loi. Il ne change que d'un commun accord.</p><p class="eg"><b>Ex.</b> Le prix convenu reste dû, même si l'affaire devient moins rentable.</p><p class="use"><b>Sert quand</b>une partie veut changer le prix ou sortir seule du contrat. Impossible sans accord, sauf clause ou imprévision.</p></div>
+    <div class="tile"><h3>Bonne foi <span class="art">Art. 1104</span><span class="core">Par cœur</span></h3><p>Exigée à la négociation, à la formation et à l'exécution. D'ordre public.</p><p class="eg"><b>Ex.</b> Négocier dans le seul but d'obtenir les secrets d'un concurrent est déloyal.</p><p class="use"><b>Sert quand</b>une partie exerce un droit de façon déloyale (rupture, clause invoquée par surprise). Elle sanctionne la manière, pas le contenu.</p></div>
   </div>
   <div class="card"><div class="foot">
     <p class="trap"><span class="tag">Piège</span>La bonne foi sanctionne la <b>manière</b> d'exercer un droit, jamais le <b>contenu</b> du contrat (Les Maréchaux). Le juge peut écarter une clause résolutoire invoquée pour un jour de retard après un an de tolérance. Il ne peut pas baisser un prix.</p>
@@ -228,6 +254,9 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
       <tr><th>Contrat-cadre <span class="art">1111</span></th><td>Il fixe les règles de relations futures.</td><td>Prix fixé par une seule partie, sous contrôle de l'abus.</td></tr>
     </tbody>
   </table></div>
+  <div class="card"><div class="foot">
+    <p class="memo"><span class="tag">À l'examen</span>Justifie toute qualification par les faits. Contrat d'adhésion : conditions générales imposées, aucune marge de négociation, une seule partie peut modifier. Pour une formalité, dis à quoi elle sert : condition de <b>validité</b> (nullité si elle manque), simple condition de <b>preuve</b>, ou modalité pratique.</p>
+  </div></div>
 </section>
 
 <!-- 2 -->
@@ -250,12 +279,13 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
     <p class="q">Une partie devait-elle révéler une information avant la signature ?</p>
     <div class="syl">
       <div class="zone maj hideable"><h4><b>Majeure</b> la règle</h4><div class="zbody"><p>Celui qui connaît une information <b>déterminante</b> doit la donner à l'autre, si celui-ci l'<b>ignore légitimement</b> ou lui fait confiance.</p><p>Exclu : l'estimation de la valeur (Baldus). Règle d'ordre public.</p></div></div>
-      <div class="zone"><h4><b>Mineure</b> dans les faits</h4><div class="zbody"><ul class="check"><li>Information connue de l'autre partie</li><li>Déterminante pour le consentement</li><li>Ignorance légitime</li><li>Preuve : la victime prouve que l'information était due, l'autre qu'il l'a donnée</li></ul></div></div>
+      <div class="zone"><h4><b>Mineure</b> dans les faits</h4><div class="zbody"><ul class="check"><li>Information connue de l'autre partie</li><li>Déterminante pour le consentement</li><li>En lien direct et nécessaire avec le contenu du contrat ou la qualité des parties</li><li>Ignorance légitime</li><li>Preuve : la victime prouve que l'information était due, l'autre qu'il l'a donnée</li></ul></div></div>
       <div class="zone hideable"><h4><b>Conclusion</b> la sanction</h4><div class="zbody"><div class="chips"><span class="chip di">Dommages-intérêts</span></div><p>Et, seulement en cas de dol :</p><div class="chips"><span class="chip nul">Nullité relative</span></div></div></div>
     </div>
     <div class="foot">
       <p class="ex"><span class="tag">Exemple</span>Le vendeur d'un fonds de commerce tait le départ de son principal client. Simple oubli : dommages-intérêts. Silence volontaire pour conclure : dol, donc nullité possible.</p>
       <p class="trap"><span class="tag">À côté</span>Les informations confidentielles reçues en négociant ne peuvent être ni utilisées ni divulguées sans autorisation.</p>
+      <p class="memo"><span class="tag">À l'examen</span>Vérifie les quatre conditions une à une : information connue, déterminante, ignorée légitimement, en lien direct avec le contenu du contrat ou la qualité des parties. Le devoir n'oblige pas à tout communiquer. Distingue aussi le devoir légal de confidentialité des négociations, qui existe sans clause, d'une clause ou d'un accord de confidentialité signé par les parties.</p>
     </div>
   </article>
 
@@ -288,6 +318,24 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
       <div class="zone hideable"><h4><b>Conclusion</b> la solution</h4><div class="zbody"><p>Contrat formé ou non, <b>à telle date</b>.</p><p>S'il ne l'est pas, vérifie si des <span class="chip di">Dommages-intérêts</span> sont dus.</p></div></div>
     </div>
   </article>
+  <figure class="flow">
+    <figcaption>Un contrat est-il formé ?</figcaption>
+    <div class="frow">
+      <div class="fstep"><p class="fn">Étape 1</p><p class="fq">Le premier message est-il une <b>offre</b> ?</p><ul class="ffacts"><li>Éléments <b>essentiels</b></li><li>Volonté d'être <b>lié</b></li></ul></div>
+      <div class="fouts"><div class="fout nul"><span class="fchip">Si non</span><p><b>Invitation à négocier</b> : l'accepter ne forme pas le contrat.</p></div></div>
+    </div>
+    <div class="fnext"><div><span class="fchip">Si oui</span></div></div>
+    <div class="frow">
+      <div class="fstep"><p class="fn">Étape 2</p><p class="fq">L'offre tenait-elle encore quand l'acceptation est arrivée ?</p><p class="fsrc">Pas rétractée, pas caduque, délai non expiré</p></div>
+      <div class="fouts"><div class="fout nul"><span class="fchip">Si non</span><p><b>Pas de contrat</b>. Retrait pendant le délai fixé : dommages-intérêts, sans le gain attendu du contrat.</p></div></div>
+    </div>
+    <div class="fnext"><div><span class="fchip">Si oui</span></div></div>
+    <div class="frow">
+      <div class="fstep"><p class="fn">Étape 3</p><p class="fq">La réponse accepte-t-elle l'offre <b>telle quelle</b> ?</p></div>
+      <div class="fouts"><div class="fout nul"><span class="fchip">Si non</span><p><b>Contre-proposition</b> : c'est une nouvelle offre.</p></div><div class="fout exe"><span class="fchip">Si oui</span><p><b>Contrat formé</b>, quand l'acceptation parvient à l'offrant.</p></div></div>
+    </div>
+    <p class="fnote">Reconstitue toujours la <b>chronologie</b> des messages avant de répondre.</p>
+  </figure>
   <div class="tw"><table>
     <caption>Les règles à réciter</caption>
     <thead><tr><th>Notion</th><th>Règle</th><th>Exemple</th></tr></thead>
@@ -307,7 +355,7 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
 <!-- 4 -->
 <section class="stage t3" id="validite">
   <h2><span class="n">4</span>Validité du contrat</h2>
-  <div class="card"><div class="foot"><p class="memo"><span class="tag">Mémo</span><b>3 C</b> : <b>C</b>onsentement, <b>C</b>apacité, <b>C</b>ontenu licite et certain. S'il en manque un : nullité.</p></div></div>
+  <div class="card"><div class="foot"><p class="memo"><span class="tag">Mémo</span><b>3 C</b> : <b>C</b>onsentement, <b>C</b>apacité, <b>C</b>ontenu licite et certain. S'il en manque un : nullité. « Pour <b>C</b>ontracter, il faut <b>C</b>onsentir, être <b>C</b>apable, et un <b>C</b>ontenu clair. »</p></div></div>
 
   <article class="card">
     <header><h3>Vices du consentement</h3><span class="art">Art. 1130 à 1144</span><span class="core">Par cœur</span></header>
@@ -317,8 +365,26 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
       <div class="zone"><h4><b>Mineure</b> dans les faits</h4><div class="zbody"><ul class="check"><li>Qualifie le vice</li><li>Vérifie ses conditions propres</li><li>Démontre le caractère déterminant</li><li>Calcule le délai</li></ul></div></div>
       <div class="zone hideable"><h4><b>Conclusion</b> la sanction</h4><div class="zbody"><div class="chips"><span class="chip nul">Nullité relative</span></div><p>Dans les 5 ans. Avec <span class="chip di">Dommages-intérêts</span> si l'autre partie a commis une faute.</p></div></div>
     </div>
-    <div class="foot"><p class="memo"><span class="tag">Mémo</span><b>E D V</b> : je me trompe (<b>E</b>rreur), on me trompe (<b>D</b>ol), on me force (<b>V</b>iolence).</p></div>
+    <div class="foot"><p class="memo"><span class="tag">Mémo</span><b>E D V</b> : je me trompe (<b>E</b>rreur), on me trompe (<b>D</b>ol), on me force (<b>V</b>iolence). « <b>E</b>ncore <b>D</b>es <b>V</b>ices ! », les trois vices du consentement.</p></div>
   </article>
+  <figure class="flow">
+    <figcaption>Quel vice du consentement ?</figcaption>
+    <div class="frow">
+      <div class="fstep"><p class="fn">Question 1</p><p class="fq">La victime s'est-elle trompée <b>seule</b> ?</p></div>
+      <div class="fouts"><div class="fout blue"><span class="fchip">Si oui</span><p><b>Erreur</b> : sur une qualité essentielle, excusable. Jamais sur la seule valeur.</p></div></div>
+    </div>
+    <div class="fnext"><div><span class="fchip">Si non</span></div></div>
+    <div class="frow">
+      <div class="fstep"><p class="fn">Question 2</p><p class="fq">L'autre partie l'a-t-elle <b>trompée volontairement</b> ?</p><p class="fsrc">Mensonge, manœuvre, silence intentionnel</p></div>
+      <div class="fouts"><div class="fout blue"><span class="fchip">Si oui</span><p><b>Dol</b> : prouver l'intention. Même sur la valeur. Nullité et dommages-intérêts.</p></div></div>
+    </div>
+    <div class="fnext"><div><span class="fchip">Si non</span></div></div>
+    <div class="frow">
+      <div class="fstep"><p class="fn">Question 3</p><p class="fq">L'a-t-on <b>contrainte</b> ?</p><p class="fsrc">Menace, ou abus d'un état de dépendance</p></div>
+      <div class="fouts"><div class="fout blue"><span class="fchip">Si oui</span><p><b>Violence</b> : nullité et dommages-intérêts.</p></div><div class="fout exe"><span class="fchip">Si non</span><p><b>Pas de vice</b> : le contrat tient. Un simple déséquilibre ne suffit pas.</p></div></div>
+    </div>
+    <p class="fnote">Dans tous les cas, le vice doit être <b>déterminant</b>, et l'action en nullité relative se prescrit par <b>5 ans</b>.</p>
+  </figure>
 
   <div class="tw"><table>
     <caption>Les trois vices, côte à côte</caption>
@@ -335,17 +401,20 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
   </table></div>
 
   <div class="tiles two">
-    <div class="tile"><h3>Excusable</h3><p>L'erreur que la victime ne pouvait pas facilement éviter. On excuse un profane, rarement un professionnel dans son métier.</p><p class="eg"><b>Ex.</b> L'antiquaire qui achète un tableau sans l'examiner : inexcusable.</p></div>
-    <div class="tile"><h3>Motif</h3><p>La raison personnelle de contracter, comme une mutation espérée. Il ne compte que s'il figure au contrat ou s'il est provoqué par un dol.</p><p class="eg"><b>Ex.</b> Acheter à Lyon pour une mutation finalement annulée : pas de nullité.</p></div>
-    <div class="tile"><h3>Dol</h3><p>Il faut prouver l'<b>intention</b> de tromper. Un manquement au devoir d'information ne suffit pas. Taire sa propre estimation de la valeur n'est pas un dol.</p><p class="eg"><b>Ex.</b> Le vendeur cache volontairement que le terrain est inconstructible.</p></div>
-    <div class="tile"><h3>Abus de dépendance <span class="art">Art. 1143</span></h3><p>Dépendance, abus, engagement qui n'aurait pas été pris autrement, avantage manifestement excessif. Aucune menace n'est exigée.</p><p class="eg"><b>Ex.</b> Un salarié aux abois cède ses droits à son employeur pour un prix dérisoire.</p></div>
+    <div class="tile"><h3>Excusable<span class="core">Par cœur</span></h3><p>L'erreur que la victime ne pouvait pas facilement éviter. On excuse un profane, rarement un professionnel dans son métier.</p><p class="eg"><b>Ex.</b> L'antiquaire qui achète un tableau sans l'examiner : inexcusable.</p><p class="use"><b>Sert quand</b>la victime d'une erreur est un professionnel, ou n'a pas vérifié ce qu'elle pouvait vérifier.</p></div>
+    <div class="tile"><h3>Motif<span class="core soft">À comprendre</span></h3><p>La raison personnelle de contracter, comme une mutation espérée. Il ne compte que s'il figure au contrat ou s'il est provoqué par un dol.</p><p class="eg"><b>Ex.</b> Acheter à Lyon pour une mutation finalement annulée : pas de nullité.</p><p class="use"><b>Sert quand</b>le client s'est trompé sur sa raison personnelle de contracter (une mutation, un projet). Pas de nullité, sauf motif entré dans le contrat ou dol.</p></div>
+    <div class="tile"><h3>Dol<span class="core">Par cœur</span></h3><p>Il faut prouver l'<b>intention</b> de tromper. Un manquement au devoir d'information ne suffit pas. Taire sa propre estimation de la valeur n'est pas un dol.</p><p class="eg"><b>Ex.</b> Le vendeur cache volontairement que le terrain est inconstructible.</p><p class="use"><b>Sert quand</b>le cocontractant a menti ou caché sciemment une information. Cherche la preuve de l'intention de tromper.</p></div>
+    <div class="tile"><h3>Abus de dépendance <span class="art">Art. 1143</span><span class="core">Par cœur</span></h3><p>Dépendance, abus, engagement qui n'aurait pas été pris autrement, avantage manifestement excessif. Aucune menace n'est exigée.</p><p class="eg"><b>Ex.</b> Un salarié aux abois cède ses droits à son employeur pour un prix dérisoire.</p><p class="use"><b>Sert quand</b>une partie en position de faiblesse a accepté un contrat très déséquilibré, sans menace.</p></div>
   </div>
 
   <div class="tiles two">
-    <div class="tile"><h3>Capacité <span class="art">Art. 1146 · 1147</span></h3><p>L'aptitude à contracter. Mineur non émancipé ou majeur protégé : <span class="chip nul">Nullité relative</span></p><p class="eg"><b>Ex.</b> Un mineur de 16 ans achète seul une moto.</p></div>
-    <div class="tile"><h3>Pouvoir <span class="art">Art. 1156</span></h3><p>Le droit d'agir pour autrui, comme un dirigeant pour sa société. Acte sans pouvoir : <span class="chip cl">Inopposable</span> au représenté, sauf apparence légitime.</p><p class="eg"><b>Ex.</b> Un salarié signe un bail au nom de la société, sans y être autorisé.</p></div>
+    <div class="tile"><h3>Capacité <span class="art">Art. 1146 · 1147</span><span class="core soft">À comprendre</span></h3><p>L'aptitude à contracter. Mineur non émancipé ou majeur protégé : <span class="chip nul">Nullité relative</span></p><p class="eg"><b>Ex.</b> Un mineur de 16 ans achète seul une moto.</p><p class="use"><b>Sert quand</b>le contractant est mineur ou majeur protégé.</p></div>
+    <div class="tile"><h3>Pouvoir <span class="art">Art. 1156</span><span class="core">Par cœur</span></h3><p>Le droit d'agir pour autrui, comme un dirigeant pour sa société. Acte sans pouvoir : <span class="chip cl">Inopposable</span> au représenté, sauf apparence légitime.</p><p class="eg"><b>Ex.</b> Un salarié signe un bail au nom de la société, sans y être autorisé.</p><p class="use"><b>Sert quand</b>un salarié ou un dirigeant a signé pour la société au-delà de ses pouvoirs.</p></div>
   </div>
 
+  <div class="card"><div class="foot">
+    <p class="memo"><span class="tag">À l'examen</span>Ne qualifie pas d'incapacité ce qui est un défaut de pouvoir : le salarié ou le dirigeant qui dépasse ses pouvoirs n'est pas incapable. L'acte est inopposable à la société, il n'est pas nul pour incapacité.</p>
+  </div></div>
   <div class="tw"><table>
     <caption>Contenu licite et certain</caption>
     <thead><tr><th>Exigence</th><th>Règle</th><th>Contre-exemple</th></tr></thead>
@@ -372,6 +441,9 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
       <div class="zone"><h4><b>Mineure</b> dans les faits</h4><div class="zbody"><ul class="check"><li>Quelle règle est violée ?</li><li>Qui protège-t-elle : tout le monde ou une seule partie ?</li><li>Le contrat a-t-il été exécuté en connaissance du vice ?</li></ul></div></div>
       <div class="zone hideable"><h4><b>Conclusion</b> les effets</h4><div class="zbody"><div class="chips"><span class="chip nul">Contrat effacé</span></div><p>Depuis l'origine : chacun restitue ce qu'il a reçu. Délai : 5 ans. Dommages-intérêts possibles en plus.</p></div></div>
     </div>
+  <div class="foot">
+      <p class="memo"><span class="tag">À l'examen</span>Raisonne en trois temps : établir la nullité (condition manquante, nullité absolue ou relative, délai), puis ses effets, puis les restitutions.</p>
+    </div>
   </article>
   <div class="tw"><table>
     <thead><tr><th>Critère</th><th>Nullité absolue</th><th>Nullité relative</th></tr></thead>
@@ -392,6 +464,7 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
       <tr><th>Caducité <span class="art">1186</span></th><td>Un élément essentiel disparaît après la formation.</td><td>Fin du contrat.</td><td class="eg">Le crédit-bail tombe quand la vente du matériel financé est anéantie.</td></tr>
     </tbody>
   </table></div>
+  <div class="card"><div class="foot"><p class="memo"><span class="tag">Réflexe</span>Date le problème. Né à la <b>formation</b> : nullité. Né pendant l'<b>exécution</b> : sanctions de l'inexécution. Né <b>avant tout contrat</b> (pourparlers) ou causé à un tiers : responsabilité extracontractuelle.</p></div></div>
 </section>
 
 <!-- 6 -->
@@ -431,6 +504,7 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
     </div>
     <div class="foot">
       <p class="ex"><span class="tag">Exemple</span>Un fournisseur s'est engagé à prix fixe sur cinq ans. Une crise imprévisible triple le coût de sa matière première : il peut demander la renégociation, sans suspendre ses livraisons.</p>
+      <p class="memo"><span class="tag">Mémo</span><b>I O R</b> : « <b>I</b>mprévu, <b>O</b>néreux, <b>R</b>isque pas pris. » Pendant la renégo, le serveur tourne : on continue d'exécuter.</p>
       <p class="trap"><span class="tag">À côté</span>Rompre une relation commerciale établie sans préavis écrit suffisant engage la responsabilité de son auteur (Code de commerce). C'est un autre texte.</p>
     </div>
   </article>
@@ -447,7 +521,24 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
       <div class="zone"><h4><b>Mineure</b> dans les faits</h4><div class="zbody"><ul class="check"><li>Quelle obligation est inexécutée ?</li><li>L'inexécution est-elle grave ?</li><li>Une mise en demeure a-t-elle été envoyée ?</li><li>Une clause s'applique-t-elle ?</li></ul></div></div>
       <div class="zone hideable"><h4><b>Conclusion</b> le conseil</h4><div class="zbody"><p>Pars de <b>ce que veut le client</b>, puis propose la sanction adaptée.</p></div></div>
     </div>
+    <div class="foot">
+      <p class="memo"><span class="tag">Mémo</span><b>Combo E-E-R-R-R !</b>, comme sur une manette de jeu de baston : <b>E</b>xception d'inexécution, <b>E</b>xécution forcée, <b>R</b>éduction du prix, <b>R</b>ésolution, <b>R</b>éparation.</p>
+      <p class="trap"><span class="tag">Piège</span>L'exception d'inexécution <b>suspend</b> le contrat, elle n'y met pas fin. Pour sortir du contrat, il faut la résolution.</p>
+    </div>
   </article>
+  <figure class="flow">
+    <figcaption>Le cocontractant n'exécute pas : quelle sanction ?</figcaption>
+    <div class="frow">
+      <div class="fstep"><p class="fn">Étape 1</p><p class="fq">L'inexécution vient-elle d'une <b>force majeure</b> ?</p><ul class="ffacts"><li><b>Incontrôlable</b></li><li><b>Imprévisible</b></li><li><b>Inévitable</b></li></ul></div>
+      <div class="fouts"><div class="fout nul"><span class="fchip">Si oui</span><p><b>Pas de dommages-intérêts</b>. Empêchement temporaire : exécution suspendue. Définitif : contrat résolu de plein droit.</p></div></div>
+    </div>
+    <div class="fnext"><div><span class="fchip">Si non</span></div></div>
+    <div class="frow">
+      <div class="fstep"><p class="fn">Étape 2</p><p class="fq">Le client veut-il <b>garder</b> le contrat ?</p></div>
+      <div class="fouts"><div class="fout exe"><span class="fchip">Si oui</span><p><b>Exécution forcée</b> ou remplacement aux frais du débiteur, <b>réduction du prix</b>, ou <b>exception d'inexécution</b> pour faire pression.</p></div><div class="fout blue"><span class="fchip">Si non</span><p><b>Résolution</b>, si l'inexécution est suffisamment grave : clause résolutoire, notification ou juge.</p></div></div>
+    </div>
+    <p class="fnote">Dans tous les cas, des <b>dommages-intérêts</b> s'ajoutent si les trois conditions sont réunies (inexécution, préjudice, lien), après mise en demeure.</p>
+  </figure>
   <div class="tw"><table>
     <caption>Que veut le client ? Fil rouge : un menuisier doit poser une cuisine</caption>
     <thead><tr><th>Le client veut…</th><th>Sanction</th><th>Conditions</th><th>Dans le fil rouge</th></tr></thead>
@@ -468,7 +559,7 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
       <tr><th>Juge <span class="art">1227</span></th><td>Il apprécie la gravité et peut aussi accorder un délai au débiteur.</td><td class="eg">Le client assigne le menuisier et demande la résolution.</td></tr>
     </tbody>
   </table></div>
-  <div class="card"><div class="foot"><p class="trap"><span class="tag">Effets</span>Restitution intégrale si le contrat n'avait d'utilité qu'exécuté en entier. Sinon, il prend fin pour l'avenir seulement : c'est la <b>résiliation</b>.</p></div></div>
+  <div class="card"><div class="foot"><p class="memo"><span class="tag">Mémo</span><b>Trois façons de quitter la partie</b> : la clause, sortie de secours prévue d'avance ; la notification, le <i>rage quit</i>, à tes risques ; le juge, l'arbitre qui tranche.</p><p class="trap"><span class="tag">Effets</span>Restitution intégrale si le contrat n'avait d'utilité qu'exécuté en entier. Sinon, il prend fin pour l'avenir seulement : c'est la <b>résiliation</b>.</p></div></div>
 
   <article class="card">
     <header><h3>Dommages-intérêts</h3><span class="art">Art. 1231 à 1231-3</span><span class="core">Par cœur</span></header>
@@ -478,8 +569,20 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
       <div class="zone"><h4><b>Mineure</b> dans les faits</h4><div class="zbody"><ul class="check"><li>Obligation de résultat : l'absence de résultat suffit</li><li>Obligation de moyens : prouver un manque de diligence</li><li>Chiffrer la perte subie et le gain manqué</li></ul></div></div>
       <div class="zone hideable"><h4><b>Conclusion</b> l'étendue</h4><div class="zbody"><div class="chips"><span class="chip di">Dommages-intérêts</span></div><p>Limités au dommage <b>prévisible</b> à la conclusion, sauf faute lourde ou dolosive.</p></div></div>
     </div>
-    <div class="foot"><p class="ex"><span class="tag">Exemple</span>Cuisine livrée avec deux mois de retard malgré une mise en demeure : le client obtient ses deux mois de loyer supplémentaires, pas le manque à gagner d'un projet dont le menuisier ignorait tout.</p><p class="memo"><span class="tag">Mémo</span><b>I P L</b> : <b>I</b>nexécution, <b>P</b>réjudice, <b>L</b>ien de causalité.</p></div>
+    <div class="foot"><p class="ex"><span class="tag">Exemple</span>Cuisine livrée avec deux mois de retard malgré une mise en demeure : le client obtient ses deux mois de loyer supplémentaires, pas le manque à gagner d'un projet dont le menuisier ignorait tout.</p><p class="memo"><span class="tag">Mémo</span><b>I P L</b> : <b>I</b>nexécution, <b>P</b>réjudice, <b>L</b>ien de causalité. « <b>I</b>l <b>P</b>aie <b>L</b>a casse. » : les trois conditions pour que le débiteur indemnise.</p>  <p class="memo"><span class="tag">À l'examen</span>Ne conclus jamais « inexécution, donc dommages-intérêts ». Vérifie les trois conditions, puis les causes d'exonération : force majeure, faute de la victime, fait d'un tiers. Le fait d'un tiers ne libère le débiteur que s'il a les caractères de la force majeure. La faute de la victime, sinon, ne fait que réduire l'indemnité.</p>
+    </div>
   </article>
+
+  <div class="tw"><table>
+    <caption>Moyens ou résultat ? À qualifier avant de chercher la faute</caption>
+    <thead><tr><th>Critère</th><th>Obligation de moyens</th><th>Obligation de résultat</th></tr></thead>
+    <tbody>
+      <tr><th>Quand</th><td>Le résultat est <b>aléatoire</b>, ou le créancier joue un <b>rôle actif</b> dans l'exécution.</td><td>Le résultat est <b>maîtrisé</b> par le débiteur, le créancier reste passif.</td></tr>
+      <tr><th>Le client prouve</th><td>Une faute : le débiteur n'a pas été assez diligent.</td><td>Seulement que le résultat n'est pas atteint.</td></tr>
+      <tr><th>Le débiteur s'en sort</th><td>Si le client ne prouve pas sa faute : il n'a pas à prouver lui-même sa diligence.</td><td>Seulement par une cause d'exonération, comme la force majeure.</td></tr>
+      <tr><th>Exemple</th><td class="eg">Un avocat ne garantit pas de gagner le procès.</td><td class="eg">Un transporteur doit livrer la marchandise intacte à destination.</td></tr>
+    </tbody>
+  </table></div>
 
   <article class="card">
     <header><h3>Force majeure</h3><span class="art">Art. 1218</span><span class="core">Par cœur</span></header>
@@ -491,8 +594,9 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
     </div>
     <div class="foot">
       <p class="ex"><span class="tag">Exemple</span>Une inondation détruit l'atelier du menuisier : exécution suspendue, sans dommages-intérêts. Le prix du bois augmente de 30 % : pas de force majeure.</p>
-      <p class="memo"><span class="tag">Mémo</span><b>3 I</b> : <b>I</b>ncontrôlable, <b>I</b>mprévisible, <b>I</b>névitable.</p>
+      <p class="memo"><span class="tag">Mémo</span><b>3 I</b> : <b>I</b>ncontrôlable, <b>I</b>mprévisible, <b>I</b>névitable. « La tempête : on ne la contrôle pas, on ne la prévoit pas, on ne l'évite pas. »</p>
       <p class="trap"><span class="tag">Piège</span>Une exécution seulement plus coûteuse n'est pas un empêchement. Pense alors à l'imprévision.</p>
+      <p class="trap"><span class="tag">Piège</span>« Mon fournisseur m'a lâché » n'est pas une force majeure : le débiteur répond de ceux qu'il a choisis pour exécuter. Il faut prouver que leur défaillance était irrésistible, par exemple sans autre fournisseur possible (1re civ., 12 juillet 2001). Il se retourne ensuite contre son fournisseur.</p>
     </div>
   </article>
 </section>
@@ -512,6 +616,7 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
   <div class="card"><div class="foot">
     <p class="memo"><span class="tag">Réflexe</span>Une clause n'est jamais la réponse à elle seule : énonce-la, puis vérifie sa validité et ses conditions.</p>
     <p class="ex"><span class="tag">Lecture</span>Clause ambiguë : le juge recherche la commune intention des parties. Clause claire et précise : il l'applique sans l'interpréter.</p>
+    <p class="memo"><span class="tag">À l'examen</span>Ne confonds pas clause pénale et clause limitative : la première fixe à l'avance une somme forfaitaire due pour un manquement, la seconde plafonne la réparation du préjudice.</p>
   </div></div>
 </section>
 
@@ -527,6 +632,7 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
       <tr><th>3e civ. <span class="art">23 juin 2021</span></th><td>Promesse unilatérale : la rétractation du promettant n'empêche pas la vente.</td></tr>
       <tr><th>3e civ. <span class="art">4 juin 2026</span></th><td>Abus de dépendance : aucune menace exigée, une vulnérabilité connue peut suffire.</td></tr>
       <tr><th>Les Maréchaux <span class="art">2007</span></th><td>La bonne foi sanctionne l'usage déloyal d'un droit, pas le contenu du contrat.</td></tr>
+      <tr><th>1re civ. <span class="art">12 juillet 2001</span></th><td>La défaillance du fournisseur du débiteur n'est pas une force majeure si son caractère irrésistible n'est pas démontré.</td></tr>
       <tr><th>Chronopost <span class="art">1996</span> Faurecia II <span class="art">2010</span></th><td>La clause limitative tombe si elle vide l'obligation essentielle de sa substance.</td></tr>
       <tr><th>Boot shop <span class="art">2006</span> Bois rouge <span class="art">2020</span></th><td>Le tiers peut invoquer un manquement contractuel qui lui cause un dommage.</td></tr>
     </tbody>
@@ -536,7 +642,7 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
 
 <footer>
   <p>En cas d'écart avec le support de cours, cette fiche prime sur le dol, la force majeure, la nullité, la confirmation et les dommages-intérêts. Les numéros d'articles sont volontairement absents. Pour vérifier une règle, consulte <a href="https://www.legifrance.gouv.fr/">Légifrance</a>.</p>
-  <p>Sources : <a href="https://idai.pantheonsorbonne.fr/sites/default/files/inline-files/21-22%20TD%20Droit%20des%20obligations%201%20s%C3%A9ance%209.pdf">art. 1217 à 1231-7</a> · <a href="https://www.labase-lextenso.fr/ouvrages/droit-des-obligations-9782275160986/3-le-dol-9782275160986-44">art. 1137 à 1139</a> · <a href="https://jcl06.fr/la-nullite-du-contrat/">art. 1178 à 1185</a> · <a href="https://www.dalloz-actualite.fr/document/com-22-mars-2016-fs-pb-n-14-14218">Com., 22 mars 2016</a> · <a href="https://actu.dalloz-etudiant.fr/fileadmin/actualites/pdfs/MAI_2014/mix_26_mai_2006.pdf">Ch. mixte, 26 mai 2006</a> · <a href="https://www.legifrance.gouv.fr/juri/id/JURITEXT000054218401">3e civ., 4 juin 2026</a></p>
+  <p>Sources : <a href="https://idai.pantheonsorbonne.fr/sites/default/files/inline-files/21-22%20TD%20Droit%20des%20obligations%201%20s%C3%A9ance%209.pdf">art. 1217 à 1231-7</a> · <a href="https://www.labase-lextenso.fr/ouvrages/droit-des-obligations-9782275160986/3-le-dol-9782275160986-44">art. 1137 à 1139</a> · <a href="https://jcl06.fr/la-nullite-du-contrat/">art. 1178 à 1185</a> · <a href="https://www.dalloz-actualite.fr/document/com-22-mars-2016-fs-pb-n-14-14218">Com., 22 mars 2016</a> · <a href="https://actu.dalloz-etudiant.fr/fileadmin/actualites/pdfs/MAI_2014/mix_26_mai_2006.pdf">Ch. mixte, 26 mai 2006</a> · <a href="https://www.legifrance.gouv.fr/juri/id/JURITEXT000054218401">3e civ., 4 juin 2026</a> · <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032041431">art. 1218</a> · <a href="https://www.legifrance.gouv.fr/juri/id/JURITEXT000007044516">1re civ., 12 juillet 2001</a></p>
 </footer>
 
 </div>
@@ -554,19 +660,19 @@ body.test .teststate{display:block;position:fixed;z-index:20;left:calc(16px + en
     btn.setAttribute('aria-pressed',on?'true':'false');
     btn.textContent=on?'Tout afficher':'Me tester';
     document.querySelectorAll('.shown').forEach(function(e){e.classList.remove('shown')});
-    document.querySelectorAll('.hideable, tbody tr').forEach(function(e){
+    document.querySelectorAll('.hideable, tbody tr, .fout, .ng-outs li, .chain-case, .tl-row').forEach(function(e){
       if(on){e.setAttribute('tabindex','0')}else{e.removeAttribute('tabindex')}
     });
   });
   document.addEventListener('click',function(ev){
     if(!document.body.classList.contains('test'))return;
-    var t=ev.target.closest('.hideable, tbody tr');
+    var t=ev.target.closest('.hideable, tbody tr, .fout, .ng-outs li, .chain-case, .tl-row');
     if(t)reveal(t);
   });
   document.addEventListener('keydown',function(ev){
     if(!document.body.classList.contains('test'))return;
     if(ev.key!=='Enter'&&ev.key!==' ')return;
-    var t=ev.target.closest&&ev.target.closest('.hideable, tbody tr');
+    var t=ev.target.closest&&ev.target.closest('.hideable, tbody tr, .fout, .ng-outs li, .chain-case, .tl-row');
     if(t&&t===ev.target){ev.preventDefault();reveal(t)}
   });
 })();

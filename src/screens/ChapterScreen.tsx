@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { chapterLabel } from '../cards/catalog.ts';
 import { cachedCoursList, refreshCoursList } from '../cours/cours.ts';
 import { useAppData } from '../data/AppData.tsx';
-import { hasFiche } from '../fiches/fiches.ts';
+import { exosUrl, flashUrl, hasFiche } from '../fiches/fiches.ts';
 import { findChapter, subjects } from '../fiches/library.ts';
 import { useSync } from '../sync/SyncProvider.tsx';
 import { NotFound } from './NotFound.tsx';
@@ -64,11 +64,18 @@ export function ChapterScreen() {
         ) : (
           <Folder title="Cours" hint={email ? 'Pas encore de cours pour ce chapitre' : 'Connecte-toi (Réglages) pour voir le cours'} />
         )}
-        <Folder title="Exercices" hint="Bientôt disponible" />
+        {exosUrl(chapter.deckId) ? (
+          <Folder title="Exercices" hint="Les exercices du professeur, avec leurs corrigés" to={`/matieres/${chapter.deckId}/exos`} />
+        ) : (
+          <Folder title="Exercices" hint="Pas encore d’exercices pour ce chapitre" />
+        )}
         {chapter.hasFiche ? (
           <Folder title="Fiche" hint="La fiche de révision du chapitre" to={`/matieres/${chapter.deckId}/fiche`} />
         ) : (
           <Folder title="Fiche" hint="Pas encore de fiche pour ce chapitre" />
+        )}
+        {flashUrl(chapter.deckId) && (
+          <Folder title="Fiche flash" hint="L’essentiel en une page, à relire avant l’examen" to={`/matieres/${chapter.deckId}/flash`} />
         )}
       </div>
     </main>
